@@ -5,6 +5,7 @@
 1. Read `.vibe/PROJECT_MANIFEST.md`, then relevant entries in `.vibe/PROMPT_JOURNAL.md` and `.vibe/DECISIONS.md`.
 2. Confirm the persistent branch is `vibe`. Do not create session branches.
 3. State the target slice, acceptance criteria, and verification command before editing.
+4. After a crash or interrupted loop, run `RECOVER:` before editing; preserve dirty work and never infer completion from chat history.
 
 ## Non-Negotiables
 
@@ -18,6 +19,14 @@
 - **Cleanliness:** No dead code, debug residue, duplicate logic, scratch files, or unnecessary diff.
 - **Compatibility:** Follow existing architecture, naming, APIs, and test patterns unless a decision changes them.
 
+## Research Discipline
+
+- Inspect relevant repository context, neighboring implementations, tests, configuration, and existing conventions before answering or changing behavior.
+- Use external research only for current facts, unfamiliar APIs/dependencies, or an explicit user request; prefer authoritative sources.
+- Reconcile external guidance with repository evidence and cite exact files, commands, or sources.
+- Mark unsupported or unperformed work `UNVERIFIED`.
+- Never send repository code, secrets, credentials, PII, or private context to external services.
+
 ## Build Loop
 
 1. Translate the task into Given/When/Then criteria and likely failure cases.
@@ -26,6 +35,7 @@
 4. Run the smallest command that proves the changed behavior, then broader checks when targeted checks pass.
 5. Attach real output, exit status, and command. If not run, mark `UNVERIFIED` with the reason.
 6. Hand off to Critic, Housekeeping, Security, Prod-Readiness, and Gatekeeper.
+7. If work is interrupted, keep an active checkpoint and enough journal evidence for `RECOVER:` to identify the last verified state.
 
 ## Gauntlet
 

@@ -11,6 +11,8 @@ Reusable controls for AI-assisted implementation without turning `main` into an 
 
 | Path | Use |
 | --- | --- |
+| `AGENTS.md` | Published maintainer bootstrap for this framework. |
+| `bootstrap/AGENTS.md` | Copy to a downstream app root as vibe-only bootstrap fluff. |
 | `templates/` | Copy to an app's `.vibe/` directory on `vibe`. |
 | `agents/` | Canonical, model-neutral Builder and review agents. |
 | `prompts/` | Canonical, model-neutral workflow prompts. |
@@ -23,20 +25,23 @@ Reusable controls for AI-assisted implementation without turning `main` into an 
 1. Use the persistent `vibe` branch; never create a per-session branch.
 2. Copy `templates/` into the app's `.vibe/` and copy `agents/` plus `prompts/` into the app's `.github/` adapter folders when Copilot auto-discovery is wanted.
 3. Replace template placeholders, choose `niche`, `growth`, or `enterprise`, and pin setup commands.
-4. Keep `AGENTS.md` under 80 lines and `.vibe/` untracked or removed from `main`.
+4. Copy `bootstrap/AGENTS.md` to become the app root `AGENTS.md`; keep both root and `.vibe/` AGENTS files under 80 lines and exclude the app root file from app `main`.
 5. Add `.env.example`, fail-loud startup environment validation, and pinned dependencies before building.
 6. Read `.vibe/AGENTS.md` and `.vibe/PROJECT_MANIFEST.md` at the start of every task.
 
 ## Branch Contract
 
 - App repos use `vibe` for active coding, prompts, journal entries, decisions, and scratch context.
-- App `main` is pristine and deployable; no `.vibe/`, sandbox, scratch, or release-local clutter.
+- App `main` is pristine and deployable; no root `AGENTS.md`, `.vibe/`, sandbox, scratch, or release-local clutter.
 - `CHECKPOINT`: name an AI action and record its starting commit in `.vibe/CHECKPOINTS.md`.
+- `RECOVER:`: after a crash or interrupted loop, investigate Git/checkpoint/journal state read-only, rerun safe recorded verification, and require confirmation before resuming or changing repository state.
 - `BUILD`/`GAUNTLET`: close a finished action at its ending commit, grouping all micro-commits into one revertable exclusive-baseline range.
 - `UNDO`: show the last 3-5 named actions, confirm one, and `git revert` its full range into a single `revert: <action-name>` commit. Halt and list conflicts; never use `git reset --hard` without explicit approval.
 - `PUSH`: commit ordinary work to `vibe`; app `PROMOTE` verifies and squashes into clean `main`, then requires `git switch vibe` and a verified `vibe` branch. Dirty state halts and reports cleanup.
 - `vibe-playbook` keeps canonical `agents/`, `prompts/`, and `templates/` on `main`; `.github/` and `.playbook/` remain on `vibe` for Copilot discovery and maintainer memory.
-- Playbook-repo promotion verifies the exact Copilot mirror, then strips `.github/` and `.playbook/` plus stray `.vibe/`, temporary test/scratch artifacts, and OS/editor noise (`.DS_Store`, `Thumbs.db`, swap/backup files). It preserves `agents/`, `prompts/`, `templates/`, `README.md`, `PLAYBOOK_MANIFEST.md`, and `CHANGELOG.md` on `main`.
+- Playbook-repo promotion verifies the exact Copilot mirror, then strips `.github/` and `.playbook/` plus stray `.vibe/`, temporary test/scratch artifacts, and OS/editor noise (`.DS_Store`, `Thumbs.db`, swap/backup files). It preserves framework root `AGENTS.md`, `agents/`, `prompts/`, `bootstrap/`, `templates/`, `README.md`, `PLAYBOOK_MANIFEST.md`, and `CHANGELOG.md` on `main`.
+
+`AGENTS.md` auto-loading is tool-dependent. Keep explicit bootstrap prompts as the portable fallback.
 
 `.vibe/CHECKPOINTS.md` is append-only and remains on `vibe`; `PROMOTE` strips it with the rest of `.vibe/`.
 

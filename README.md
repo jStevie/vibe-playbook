@@ -6,6 +6,8 @@ A modular operating model for strict AI-assisted coding: active work and `.vibe/
 
 The branch and `.vibe/` stripping model is for apps using this playbook. This `vibe-playbook` framework publishes model-neutral `agents/` and `prompts/` on `main`; `.github/` is an exact Copilot mirror retained on `vibe`, and `.playbook/` is vibe-only maintainer memory.
 
+Auto-loading of `AGENTS.md` is tool-dependent. The framework root `AGENTS.md` is retained on `main`; downstream apps copy `bootstrap/AGENTS.md` to become the app root `AGENTS.md`, keep that app file on `vibe`, and strip it from app `main`. Explicit prompts remain the portable fallback.
+
 ## Session Starters
 
 ### Playbook Development / Maintainer Opener
@@ -30,6 +32,7 @@ Use `push`, `push it up`, and `push up` for `origin/vibe`. Match `push vibe to m
 
 ```text
 .
+|-- AGENTS.md                     # framework maintainer bootstrap; main + vibe
 |-- agents/                       # canonical; published
 |   |-- 01-builder.md
 |   |-- 02-critic.md
@@ -43,7 +46,8 @@ Use `push`, `push it up`, and `push up` for `origin/vibe`. Match `push vibe to m
 |   |-- git-checkpoint-undo.prompt.md
 |   |-- git-promote.prompt.md
 |   |-- git-push.prompt.md
-|   `-- plan-and-build.prompt.md
+|   |-- plan-and-build.prompt.md
+|   `-- recover.prompt.md
 |-- .github/                      # exact Copilot mirror; vibe only
 |   |-- agents/
 |   |   |-- 01-builder.md
@@ -58,11 +62,14 @@ Use `push`, `push it up`, and `push up` for `origin/vibe`. Match `push vibe to m
 |       |-- git-checkpoint-undo.prompt.md
 |       |-- git-promote.prompt.md
 |       |-- git-push.prompt.md
-|       `-- plan-and-build.prompt.md
+|       |-- plan-and-build.prompt.md
+|       `-- recover.prompt.md
 |-- .playbook/                     # maintainer memory; vibe only
 |   |-- DECISIONS.md
 |   |-- JOURNAL.md
 |   `-- ORIGIN_SPEC.md
+|-- bootstrap/
+|   `-- AGENTS.md                 # copy to downstream app root; app vibe only
 |-- templates/
 |   |-- AGENTS.md
 |   |-- CHECKPOINTS.md
@@ -71,7 +78,8 @@ Use `push`, `push it up`, and `push up` for `origin/vibe`. Match `push vibe to m
 |   |-- PROMPT_JOURNAL.md
 |   `-- smoke.sh
 |-- scripts/
-|   `-- sync-copilot-mirror.sh
+|   |-- sync-copilot-mirror.sh
+|   `-- verify-recovery.sh
 |-- CHANGELOG.md
 |-- PLAYBOOK_MANIFEST.md
 `-- README.md
@@ -83,13 +91,14 @@ Use `push`, `push it up`, and `push up` for `origin/vibe`. Match `push vibe to m
 Bootstrap this repository with the Vibe Coding Playbook from:
 https://github.com/jStevie/vibe-playbook
 
-1. Copy the source repo's `templates/` contents into this app's `.vibe/`.
+1. Copy the source repo's `bootstrap/AGENTS.md` to this app's root as `AGENTS.md`; this app-root file remains vibe-only.
+2. Copy the source repo's `templates/` contents into this app's `.vibe/`.
    Move/copy `.vibe/smoke.sh` to `scripts/smoke.sh`.
-2. Copy the source repo's canonical `agents/` and `prompts/` into the app's `.github/agents/` and `.github/prompts/` folders for Copilot. Other models can read the same Markdown directly from the canonical folders.
-3. Inspect this app's real files, configuration, scripts, and git state. Fill `.vibe/PROJECT_MANIFEST.md` with evidenced facts only. Never invent commands, architecture, invariants, risks, or setup details; mark anything unavailable `UNVERIFIED`.
-4. Ask me for `scale_tier` only if `niche | growth | enterprise` is genuinely unclear. Do not ask unrelated setup questions.
-5. Run `git checkout -b vibe && git push -u origin vibe`. Do not create per-session branches. Report any git/precondition failure instead of bypassing it.
-6. Read `.vibe/AGENTS.md` after bootstrap, then report created files, unverified fields, current branch, and exact verification performed.
+3. Copy the source repo's canonical `agents/` and `prompts/` into the app's `.github/agents/` and `.github/prompts/` folders for Copilot. Other models can read the same Markdown directly from the canonical folders.
+4. Inspect this app's real files, configuration, scripts, and git state. Fill `.vibe/PROJECT_MANIFEST.md` with evidenced facts only. Never invent commands, architecture, invariants, risks, or setup details; mark anything unavailable `UNVERIFIED`.
+5. Ask me for `scale_tier` only if `niche | growth | enterprise` is genuinely unclear. Do not ask unrelated setup questions.
+6. Run `git switch vibe` or create/push it from the verified baseline. Do not create per-session branches.
+7. Read `.vibe/AGENTS.md` after bootstrap, then report created files, unverified fields, current branch, and exact verification performed.
 ```
 
 ## Everyday Prompting Cheat Sheet
@@ -100,6 +109,7 @@ https://github.com/jStevie/vibe-playbook
 | `PLAN:` | A slice needs scope and proof criteria before code | Outputs files, schema, edge cases, Given/When/Then, verification, and rollback scope. |
 | `BUILD:` | Plan and acceptance criteria are clear | Builder implements one vertical slice and attaches real output or `UNVERIFIED`. |
 | `GAUNTLET:` | A slice is ready for review | Runs four reviewers in parallel, or sequentially in order when unavailable, then Gatekeeper; cap is 2 remediation cycles. |
+| `RECOVER:` | A crash, loop failure, or interrupted action occurs | Inspects Git/worktree/checkpoint state, reruns safe recorded verification, and recommends a non-destructive resume path. |
 | `CHECKPOINT:` | Starting a meaningful AI action | Records a human-readable action label and starting hash for all action micro-commits. |
 | `UNDO:` | Reverting one completed named action | Shows recent actions, asks for confirmation, and reverts the full range in one commit; conflicts halt and are listed. |
 | `push vibe to main` | Release the current saved `vibe` state | Defluffs and pushes clean `main`, then switches back to `vibe`. |
@@ -125,6 +135,12 @@ BUILD: Use the Builder agent and the approved plan to implement one complete sli
 
 ```text
 GAUNTLET: Run Critic, Housekeeping, Security, and Prod-Readiness in parallel. If the harness cannot do that, run those roles sequentially in the same order and document the manual fallback. Require `PASS | PASS WITH NITS | BLOCK` verdicts with `file:line` evidence, then run Gatekeeper. Permit at most 2 remediation cycles before human escalation and update `.vibe/PROJECT_MANIFEST.md` plus `.vibe/PROMPT_JOURNAL.md`.
+```
+
+### Recover interrupted work
+
+```text
+RECOVER: Investigate read-only after the interruption. Inspect branch/status, staged and unstaged diffs, unmerged/rebase state, the active `.vibe/CHECKPOINTS.md` action, and the latest manifest/journal context. Re-run safe recorded verification, separate completed/interrupted/dirty/conflicting/UNVERIFIED work, and propose the last-verified resume point without resetting, discarding, or resolving anything silently.
 ```
 
 ### Save work
