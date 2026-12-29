@@ -21,9 +21,11 @@ Do not edit or generate production code. Return:
 
 - Confirm branch is persistent `vibe`.
 - Build only the approved slice and use Given/When/Then criteria.
+- If a named action is active in `.vibe/CHECKPOINTS.md`, keep all micro-commits within it.
 - Preserve `.env.example`, fail-loud env validation, pins, and backward-compatible migrations.
 - Run targeted verification, then report command, exit status, and relevant output.
 - Mark any unrun or unsupported result `UNVERIFIED`.
+- When this command completes the action, close its ledger entry at the final content commit before committing the closure update. If GAUNTLET is the remaining phase, leave it active for GAUNTLET to close.
 - Hand results to the gauntlet.
 
 ## SPIKE

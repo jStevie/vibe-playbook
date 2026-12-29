@@ -26,7 +26,12 @@ Reusable controls for AI-assisted implementation without turning `main` into an 
 
 - `vibe`: all active coding, prompts, journal entries, decisions, and scratch context.
 - `main`: pristine and deployable; no `.vibe/`, sandbox, scratch, or release-local clutter.
+- `CHECKPOINT`: name an AI action and record its starting commit in `.vibe/CHECKPOINTS.md`.
+- `BUILD`/`GAUNTLET`: close a finished action at its ending commit, grouping all micro-commits into one revertable range.
+- `UNDO`: show the last 3-5 named actions, confirm one, and `git revert` its full range into a single `revert: <action-name>` commit.
 - `PUSH`: commit ordinary work to `vibe`; `PROMOTE`: verify and squash selected work into `main`.
+
+`.vibe/CHECKPOINTS.md` is append-only and remains on `vibe`; `PROMOTE` strips it with the rest of `.vibe/`.
 
 ## Update and Prune
 

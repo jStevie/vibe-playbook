@@ -18,7 +18,7 @@ Run the release `PROMOTE` workflow. Stop on any failed or `UNVERIFIED` required 
 
 1. Choose the intended release version only after pre-flight.
 2. Squash `vibe` changes into one deployable commit on `main`.
-3. Ensure `main` contains **zero** `.vibe/`, sandbox, scratch, prompt-journal, secret, or local-state files. Never delete those files from `vibe`.
+3. Ensure `main` contains **zero** `.vibe/` files—including `CHECKPOINTS.md`—plus no sandbox, scratch, prompt-journal, secret, or local-state files. Never delete those files from `vibe`.
 4. Re-run verification on `main`.
 5. Create the release tag on the verified commit and push `origin/main` and the tag.
 6. Regardless of success or failure after switching away, immediately switch back to `vibe`; preserve and report cleanup blockers.
