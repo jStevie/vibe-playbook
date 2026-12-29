@@ -34,6 +34,7 @@ Reusable controls for AI-assisted implementation without turning `main` into an 
 - `UNDO`: show the last 3-5 named actions, confirm one, and `git revert` its full range into a single `revert: <action-name>` commit. Halt and list conflicts; never use `git reset --hard` without explicit approval.
 - `PUSH`: commit ordinary work to `vibe`; app `PROMOTE` verifies and squashes into clean `main`, then requires `git switch vibe` and a verified `vibe` branch. Dirty state halts and reports cleanup.
 - `vibe-playbook` stays on `main` for framework maintenance and commits directly there; its app-oriented `PROMOTE` stripping does not apply here.
+- Playbook-repo janitorial defluff strips/excludes stray `.vibe/`, temporary test/scratch artifacts, and OS/editor noise (`.DS_Store`, `Thumbs.db`, swap/backup files), while preserving `.playbook/`, `templates/`, `.github/`, `README.md`, `PLAYBOOK_MANIFEST.md`, and `CHANGELOG.md` on `main`.
 
 `.vibe/CHECKPOINTS.md` is append-only and remains on `vibe`; `PROMOTE` strips it with the rest of `.vibe/`.
 

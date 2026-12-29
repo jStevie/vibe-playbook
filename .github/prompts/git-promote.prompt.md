@@ -29,6 +29,8 @@ Prefer a throwaway index/worktree technique for constructing `main`; do not merg
 
 This `PROMOTE` workflow is for app repositories using the persistent `vibe`/clean `main` model. Do not apply its `.vibe/` stripping to the `vibe-playbook` framework repository.
 
+For `vibe-playbook` itself, janitorial defluff excludes stray `.vibe/` runtime folders, temporary test/scratch artifacts, and OS/editor noise (`.DS_Store`, `Thumbs.db`, swap/backup files) while keeping `.playbook/`, `templates/`, `.github/`, `README.md`, `PLAYBOOK_MANIFEST.md`, and `CHANGELOG.md` on `main`.
+
 ## Natural-Language Routes
 
 - `push to main`: first run the everyday `PUSH` workflow and halt if `origin/vibe` is not updated; then defluff and promote to `origin/main`, and finally switch back to `vibe`.
