@@ -31,6 +31,6 @@ This `PROMOTE` workflow is for app repositories using the persistent `vibe`/clea
 
 ## Natural-Language Routes
 
-- `push`, `push it up`, or `push up`: use the everyday `PUSH` workflow to `origin/vibe` only.
-- `push vibe to main`: defluff and promote the existing `vibe` work to `origin/main`, then switch back to `vibe`.
 - `push to main`: first run the everyday `PUSH` workflow and halt if `origin/vibe` is not updated; then defluff and promote to `origin/main`, and finally switch back to `vibe`.
+- `push vibe to main`: defluff and promote the existing `vibe` work to `origin/main`, then switch back to `vibe`.
+- `push`, `push it up`, or `push up`: after evaluating the two routes above, use the everyday `PUSH` workflow to `origin/vibe` only.

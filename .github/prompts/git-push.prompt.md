@@ -3,7 +3,9 @@ description: Save the current implementation and .vibe context on persistent vib
 agent: Builder
 ---
 
-Run the everyday `PUSH` workflow.
+Treat `push`, `push it up`, and `push up` as aliases for the everyday `PUSH` workflow. Evaluate `push to main` and `push vibe to main` first in any shared router so those promotion phrases are never shadowed.
+
+Run the everyday `PUSH` workflow to `origin/vibe`.
 
 1. Confirm the repository is on `vibe`; do not create or switch to a session branch.
 2. Inspect status and diff, excluding no relevant `.vibe/` file.
