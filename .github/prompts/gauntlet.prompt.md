@@ -33,3 +33,5 @@ Reviewers test different concerns but share these constraints:
 ## Gate
 
 Gatekeeper verifies Given/When/Then criteria, review verdicts, rollback notes for auth/secrets/schema, and final manifest/journal updates. The task passes only with no unresolved BLOCK and all success claims evidenced; all else is `UNVERIFIED` or escalated.
+
+If a named action is active in `.vibe/CHECKPOINTS.md`, capture the final content commit after successful verification, close the ledger range, and commit the closure with `checkpoint: close <action-name>`. Do not close a blocked or escalated action as complete.

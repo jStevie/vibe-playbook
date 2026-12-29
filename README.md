@@ -1,0 +1,101 @@
+# Vibe Coding Playbook
+
+## What This Repo Is
+
+A modular operating model for strict AI-assisted coding: active work and `.vibe/` memory live on the persistent `vibe` branch, while `PROMOTE` produces a clean, deployable `main`. Builder and reviewer agents form a capped gauntlet, with `.vibe/PROMPT_JOURNAL.md` and `.vibe/PROJECT_MANIFEST.md` preserving session-independent context.
+
+## Repository Layout
+
+```text
+.
+|-- .github/
+|   |-- agents/
+|   |   |-- 01-builder.md
+|   |   |-- 02-critic.md
+|   |   |-- 03-housekeeping.md
+|   |   |-- 04-security.md
+|   |   |-- 05-prod-readiness.md
+|   |   `-- 06-gatekeeper.md
+|   `-- prompts/
+|       |-- gauntlet.prompt.md
+|       |-- git-checkpoint-undo.prompt.md
+|       |-- git-promote.prompt.md
+|       |-- git-push.prompt.md
+|       `-- plan-and-build.prompt.md
+|-- templates/
+|   |-- AGENTS.md
+|   |-- CHECKPOINTS.md
+|   |-- DECISIONS.md
+|   |-- PROJECT_MANIFEST.md
+|   |-- PROMPT_JOURNAL.md
+|   `-- smoke.sh
+|-- CHANGELOG.md
+|-- PLAYBOOK_MANIFEST.md
+`-- README.md
+```
+
+## Bootstrap Prompt (Copy-Paste Into Any App)
+
+```text
+Bootstrap this repository with the Vibe Coding Playbook from:
+https://github.com/jStevie/vibe-playbook
+
+1. Copy the source repo's `templates/` contents into this app's `.vibe/`.
+   Move/copy `.vibe/smoke.sh` to `scripts/smoke.sh`.
+2. Copy the source repo's `.github/agents/` and `.github/prompts/` into this app's `.github/` folder.
+3. Inspect this app's real files, configuration, scripts, and git state. Fill `.vibe/PROJECT_MANIFEST.md` with evidenced facts only. Never invent commands, architecture, invariants, risks, or setup details; mark anything unavailable `UNVERIFIED`.
+4. Ask me for `scale_tier` only if `niche | growth | enterprise` is genuinely unclear. Do not ask unrelated setup questions.
+5. Run `git checkout -b vibe && git push -u origin vibe`. Do not create per-session branches. Report any git/precondition failure instead of bypassing it.
+6. Read `.vibe/AGENTS.md` after bootstrap, then report created files, unverified fields, current branch, and exact verification performed.
+```
+
+## Everyday Prompting Cheat Sheet
+
+| Trigger | When to use | What it does |
+| --- | --- | --- |
+| `SPIKE:` | Technical uncertainty needs a bounded experiment | Creates throwaway evidence without entering production or `main`. |
+| `PLAN:` | A slice needs scope and proof criteria before code | Outputs files, schema, edge cases, Given/When/Then, verification, and rollback scope. |
+| `BUILD:` | Plan and acceptance criteria are clear | Builder implements one vertical slice and attaches real output or `UNVERIFIED`. |
+| `GAUNTLET:` | A slice is ready for review | Runs Critic, Housekeeping, Security, and Prod-Readiness in parallel, then Gatekeeper. |
+| `CHECKPOINT:` | Starting a meaningful AI action | Records a human-readable action label and starting hash for all action micro-commits. |
+| `UNDO:` | Reverting one completed named action | Shows recent actions, asks for confirmation, and reverts the full recorded range in one revert commit. |
+| `push` | Save completed work on the persistent branch | Verifies and commits code plus `.vibe/` context to `vibe`. |
+| `promote` | Release verified work | Runs pre-flight checks, squashes to clean `main`, strips `.vibe/` and scratch files, tags, then returns to `vibe`. |
+
+## Copy-Paste Prompts for Using `.vibe/` During a Session
+
+### Start a task
+
+```text
+PLAN: Read `.vibe/AGENTS.md`, `.vibe/PROJECT_MANIFEST.md`, and recent `.vibe/PROMPT_JOURNAL.md` entries. Inspect the app, then plan the smallest vertical slice for: <TASK>. Return files/schema, edge cases, Given/When/Then, blast radius, rollback notes, and exact verification commands. Do not write production code or invent unverified facts.
+```
+
+### Execute a slice
+
+```text
+BUILD: Use the Builder agent and the approved plan to implement one complete slice. Follow existing patterns, preserve documented invariants, and run the smallest exact verification command that proves it. Attach command output; otherwise mark the claim `UNVERIFIED`.
+```
+
+### Run the gauntlet
+
+```text
+GAUNTLET: Run Critic, Housekeeping, Security, and Prod-Readiness in parallel. Require `PASS | PASS WITH NITS | BLOCK` verdicts with `file:line` evidence, then run Gatekeeper. Permit at most 2 remediation cycles before human escalation and update `.vibe/PROJECT_MANIFEST.md` plus `.vibe/PROMPT_JOURNAL.md`.
+```
+
+### Save work
+
+```text
+push: Verify the slice, commit code and `.vibe/` context to persistent `vibe`, and push `origin/vibe`. Never switch to or create a per-session branch; report exact verification output and any `UNVERIFIED` items.
+```
+
+### Release
+
+```text
+promote: Run verification and the gauntlet, then squash the approved work into clean `main`. Strip `.vibe/`, sandbox, and scratch files from `main` only; tag and push the verified release, then immediately switch back to `vibe`.
+```
+
+## Keeping the Playbook Lean
+
+- Remove stale, duplicate, stack-specific, or unused rules; put optional procedures in prompts instead of always-on instructions.
+- Re-audit after stack, scale, security, or branch-workflow changes and preserve only evidence-backed invariants.
+- Update `CHANGELOG.md` whenever a rule, agent, prompt, or branch contract changes.

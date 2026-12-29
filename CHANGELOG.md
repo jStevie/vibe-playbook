@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Action-based checkpoints and confirmed full-range undo workflow.
+- `CHECKPOINTS.md` append-only action ledger and checkpoint/undo prompt.
+
 ## [1.0.0] - 2026-12-29
 
 ### Added
