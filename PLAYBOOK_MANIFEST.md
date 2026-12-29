@@ -39,6 +39,8 @@ Reusable controls for AI-assisted implementation without turning `main` into an 
 
 Claims without exact command/output or inspected `file:line` evidence are `UNVERIFIED`. Set `scale_tier` to `niche`, `growth`, or `enterprise`; use bounded `SPIKE:` work for uncertainty. The six-agent gauntlet has a 2-remediation-cycle cap and a documented sequential fallback when parallel invocation is unavailable.
 
+Natural-language route order: `push to main` saves/pushes `vibe` first (halting on failure) and then promotes; `push vibe to main` promotes the existing saved state. Only after those matches, `push`, `push it up`, and `push up` target `origin/vibe`.
+
 ## Update and Prune
 
 1. Record changed behavior in `CHANGELOG.md`.

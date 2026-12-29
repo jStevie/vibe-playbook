@@ -28,3 +28,9 @@ Run the release `PROMOTE` workflow. Stop on any failed or `UNVERIFIED` required 
 Prefer a throwaway index/worktree technique for constructing `main`; do not merge noisy `vibe` history or leak flavor-only files.
 
 This `PROMOTE` workflow is for app repositories using the persistent `vibe`/clean `main` model. Do not apply its `.vibe/` stripping to the `vibe-playbook` framework repository.
+
+## Natural-Language Routes
+
+- `push to main`: first run the everyday `PUSH` workflow and halt if `origin/vibe` is not updated; then defluff and promote to `origin/main`, and finally switch back to `vibe`.
+- `push vibe to main`: defluff and promote the existing `vibe` work to `origin/main`, then switch back to `vibe`.
+- `push`, `push it up`, or `push up`: after evaluating the two routes above, use the everyday `PUSH` workflow to `origin/vibe` only.

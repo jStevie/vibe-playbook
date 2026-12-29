@@ -76,7 +76,9 @@ https://github.com/jStevie/vibe-playbook
 | `GAUNTLET:` | A slice is ready for review | Runs four reviewers in parallel, or sequentially in order when unavailable, then Gatekeeper; cap is 2 remediation cycles. |
 | `CHECKPOINT:` | Starting a meaningful AI action | Records a human-readable action label and starting hash for all action micro-commits. |
 | `UNDO:` | Reverting one completed named action | Shows recent actions, asks for confirmation, and reverts the full range in one commit; conflicts halt and are listed. |
-| `push` | Save completed work on the persistent branch | Verifies and commits code plus `.vibe/` context to `vibe`. |
+| `push vibe to main` | Release the current saved `vibe` state | Defluffs and pushes clean `main`, then switches back to `vibe`. |
+| `push to main` | Save and then release | Pushes `vibe` first, halts on failure, then promotes clean `main` and switches back to `vibe`. |
+| `push` / `push it up` / `push up` | Save completed work on the persistent branch | Verifies and commits code plus `.vibe/` context to `origin/vibe`; use only after excluding the two `main` routes above. |
 | `promote` | Release verified work | Runs pre-flight checks, squashes to clean `main`, strips `.vibe/` and scratch files, tags, then returns to `vibe`. |
 
 ## Copy-Paste Prompts for Using `.vibe/` During a Session

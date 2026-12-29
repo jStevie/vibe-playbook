@@ -12,3 +12,7 @@
 
 - Found `.playbook/ORIGIN_SPEC.md` described undo as generic `git revert`, while the live prompt uses `git revert --no-commit <start-hash>..<end-hash>`, captures conflicts before aborting, and reports the file list.
 - Updated the origin record to match the real command and conflict workflow. Verified the branch exception, sequential-review fallback, quality gates, ADRs, filenames, and manifest cross-reference already agree.
+
+## 2026-12-29 - Push Trigger Aliases
+
+- Added `push it up` and `push up` as aliases for the default `origin/vibe` push workflow, evaluated after `push to main` and `push vibe to main` to prevent promotion-shadowing.
