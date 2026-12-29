@@ -1,5 +1,8 @@
 # Vibe Coding Playbook
 
+Maintainers: read `.playbook/ORIGIN_SPEC.md` before evolving the framework.
+Meta-memory rationale and decisions intentionally stay separate from app bootstrap templates.
+
 ## Purpose
 
 Reusable controls for AI-assisted implementation without turning `main` into an AI-workspace dump.
@@ -24,19 +27,22 @@ Reusable controls for AI-assisted implementation without turning `main` into an 
 
 ## Branch Contract
 
-- `vibe`: all active coding, prompts, journal entries, decisions, and scratch context.
-- `main`: pristine and deployable; no `.vibe/`, sandbox, scratch, or release-local clutter.
+- App repos use `vibe` for active coding, prompts, journal entries, decisions, and scratch context.
+- App `main` is pristine and deployable; no `.vibe/`, sandbox, scratch, or release-local clutter.
 - `CHECKPOINT`: name an AI action and record its starting commit in `.vibe/CHECKPOINTS.md`.
-- `BUILD`/`GAUNTLET`: close a finished action at its ending commit, grouping all micro-commits into one revertable range.
-- `UNDO`: show the last 3-5 named actions, confirm one, and `git revert` its full range into a single `revert: <action-name>` commit.
-- `PUSH`: commit ordinary work to `vibe`; `PROMOTE`: verify and squash selected work into `main`.
+- `BUILD`/`GAUNTLET`: close a finished action at its ending commit, grouping all micro-commits into one revertable exclusive-baseline range.
+- `UNDO`: show the last 3-5 named actions, confirm one, and `git revert` its full range into a single `revert: <action-name>` commit. Halt and list conflicts; never use `git reset --hard` without explicit approval.
+- `PUSH`: commit ordinary work to `vibe`; app `PROMOTE` verifies and squashes into clean `main`, then requires `git switch vibe` and a verified `vibe` branch. Dirty state halts and reports cleanup.
+- `vibe-playbook` stays on `main` for framework maintenance and commits directly there; its app-oriented `PROMOTE` stripping does not apply here.
 
 `.vibe/CHECKPOINTS.md` is append-only and remains on `vibe`; `PROMOTE` strips it with the rest of `.vibe/`.
+
+Claims without exact command/output or inspected `file:line` evidence are `UNVERIFIED`. Set `scale_tier` to `niche`, `growth`, or `enterprise`; use bounded `SPIKE:` work for uncertainty. The six-agent gauntlet has a 2-remediation-cycle cap and a documented sequential fallback when parallel invocation is unavailable.
 
 ## Update and Prune
 
 1. Record changed behavior in `CHANGELOG.md`.
-2. Put durable, irreversible choices in `DECISIONS.md`, not prose agents.
+2. Put app decisions in `.vibe/DECISIONS.md` and playbook-maintenance decisions in `.playbook/DECISIONS.md`.
 3. Remove duplicate, unused, or environment-specific rules quarterly or when they obstruct work.
 4. Re-audit after framework, stack, security, or scale changes.
 5. Keep always-on guidance short; move optional procedures into prompts.

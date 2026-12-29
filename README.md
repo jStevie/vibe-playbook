@@ -4,6 +4,16 @@
 
 A modular operating model for strict AI-assisted coding: active work and `.vibe/` memory live on the persistent `vibe` branch, while `PROMOTE` produces a clean, deployable `main`. Builder and reviewer agents form a capped gauntlet, with `.vibe/PROMPT_JOURNAL.md` and `.vibe/PROJECT_MANIFEST.md` preserving session-independent context.
 
+The branch and `.vibe/` stripping model is for apps using this playbook. This `vibe-playbook` framework repository stays on `main` and commits directly there.
+
+## Session Opener for Extending This Playbook
+
+```text
+Before editing this playbook, read `.playbook/ORIGIN_SPEC.md`, `.playbook/DECISIONS.md`, the latest entries in `.playbook/JOURNAL.md`, `PLAYBOOK_MANIFEST.md`, and `CHANGELOG.md`.
+
+Summarize the current constraints and conventions. Keep `templates/` free of playbook-only meta-notes, and keep `vibe-playbook` itself on direct `main` commits with no `PROMOTE` stripping. Then ask which rule, agent, or prompt is being adapted, and wait for that answer before editing files.
+```
+
 ## Repository Layout
 
 ```text
@@ -17,11 +27,16 @@ A modular operating model for strict AI-assisted coding: active work and `.vibe/
 |   |   |-- 05-prod-readiness.md
 |   |   `-- 06-gatekeeper.md
 |   `-- prompts/
+|       |-- adopt-existing.prompt.md
 |       |-- gauntlet.prompt.md
 |       |-- git-checkpoint-undo.prompt.md
 |       |-- git-promote.prompt.md
 |       |-- git-push.prompt.md
 |       `-- plan-and-build.prompt.md
+|-- .playbook/
+|   |-- DECISIONS.md
+|   |-- JOURNAL.md
+|   `-- ORIGIN_SPEC.md
 |-- templates/
 |   |-- AGENTS.md
 |   |-- CHECKPOINTS.md
@@ -33,6 +48,8 @@ A modular operating model for strict AI-assisted coding: active work and `.vibe/
 |-- PLAYBOOK_MANIFEST.md
 `-- README.md
 ```
+
+For an existing project rather than a new app, use `.github/prompts/adopt-existing.prompt.md` to adopt the workflow gradually without rewriting `main`.
 
 ## Bootstrap Prompt (Copy-Paste Into Any App)
 
@@ -56,9 +73,9 @@ https://github.com/jStevie/vibe-playbook
 | `SPIKE:` | Technical uncertainty needs a bounded experiment | Creates throwaway evidence without entering production or `main`. |
 | `PLAN:` | A slice needs scope and proof criteria before code | Outputs files, schema, edge cases, Given/When/Then, verification, and rollback scope. |
 | `BUILD:` | Plan and acceptance criteria are clear | Builder implements one vertical slice and attaches real output or `UNVERIFIED`. |
-| `GAUNTLET:` | A slice is ready for review | Runs Critic, Housekeeping, Security, and Prod-Readiness in parallel, then Gatekeeper. |
+| `GAUNTLET:` | A slice is ready for review | Runs four reviewers in parallel, or sequentially in order when unavailable, then Gatekeeper; cap is 2 remediation cycles. |
 | `CHECKPOINT:` | Starting a meaningful AI action | Records a human-readable action label and starting hash for all action micro-commits. |
-| `UNDO:` | Reverting one completed named action | Shows recent actions, asks for confirmation, and reverts the full recorded range in one revert commit. |
+| `UNDO:` | Reverting one completed named action | Shows recent actions, asks for confirmation, and reverts the full range in one commit; conflicts halt and are listed. |
 | `push` | Save completed work on the persistent branch | Verifies and commits code plus `.vibe/` context to `vibe`. |
 | `promote` | Release verified work | Runs pre-flight checks, squashes to clean `main`, strips `.vibe/` and scratch files, tags, then returns to `vibe`. |
 
@@ -79,7 +96,7 @@ BUILD: Use the Builder agent and the approved plan to implement one complete sli
 ### Run the gauntlet
 
 ```text
-GAUNTLET: Run Critic, Housekeeping, Security, and Prod-Readiness in parallel. Require `PASS | PASS WITH NITS | BLOCK` verdicts with `file:line` evidence, then run Gatekeeper. Permit at most 2 remediation cycles before human escalation and update `.vibe/PROJECT_MANIFEST.md` plus `.vibe/PROMPT_JOURNAL.md`.
+GAUNTLET: Run Critic, Housekeeping, Security, and Prod-Readiness in parallel. If the harness cannot do that, run those roles sequentially in the same order and document the manual fallback. Require `PASS | PASS WITH NITS | BLOCK` verdicts with `file:line` evidence, then run Gatekeeper. Permit at most 2 remediation cycles before human escalation and update `.vibe/PROJECT_MANIFEST.md` plus `.vibe/PROMPT_JOURNAL.md`.
 ```
 
 ### Save work
@@ -91,7 +108,7 @@ push: Verify the slice, commit code and `.vibe/` context to persistent `vibe`, a
 ### Release
 
 ```text
-promote: Run verification and the gauntlet, then squash the approved work into clean `main`. Strip `.vibe/`, sandbox, and scratch files from `main` only; tag and push the verified release, then immediately switch back to `vibe`.
+promote: Run verification and the gauntlet, then squash the approved work into clean `main`. Strip `.vibe/`, sandbox, and scratch files from `main` only; tag and push the verified release, then run `git switch vibe` and verify that `git branch --show-current` equals `vibe`. If dirty state blocks the switch, halt, list cleanup, and report that the final branch remains `main`.
 ```
 
 ## Keeping the Playbook Lean

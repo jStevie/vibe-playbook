@@ -1,0 +1,14 @@
+# Playbook Journal
+
+## 2026-12-29 - v1.0.0 and Action Memory
+
+- Scaffolded the reusable `templates/`, six-agent gauntlet, and plan/build, gauntlet, push, and promote prompts.
+- Added action-based `CHECKPOINT:` and `UNDO:` ranges through `.vibe/CHECKPOINTS.md`, exclusive clean baselines, full-range `git revert`, and conflict-file hard stops.
+- Added explicit app-only post-`PROMOTE` return to `vibe` with branch verification and dirty-tree halt behavior; retained direct-`main` maintenance for `vibe-playbook`.
+- Documented sequential reviewer fallback, `UNVERIFIED`, `scale_tier`, `SPIKE:`, and the 2-cycle gauntlet cap.
+- Captured this origin rationale, decisions, and edge-case rules in `.playbook/` so future maintenance does not depend on chat history.
+
+## 2026-12-29 - Meta-Memory Reconciliation
+
+- Found `.playbook/ORIGIN_SPEC.md` described undo as generic `git revert`, while the live prompt uses `git revert --no-commit <start-hash>..<end-hash>`, captures conflicts before aborting, and reports the file list.
+- Updated the origin record to match the real command and conflict workflow. Verified the branch exception, sequential-review fallback, quality gates, ADRs, filenames, and manifest cross-reference already agree.

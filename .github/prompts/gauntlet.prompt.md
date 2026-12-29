@@ -7,7 +7,7 @@ Run this loop against the specified slice, diff, or pending promotion.
 
 ## Review Round
 
-Run Critic, Housekeeping, Security, and Prod-Readiness in parallel. Each returns:
+Run Critic, Housekeeping, Security, and Prod-Readiness in parallel. If the harness cannot invoke subagents in parallel, run them sequentially in that order and document the exact manual fallback. Each returns:
 
 ```text
 VERDICT: PASS | PASS WITH NITS | BLOCK
