@@ -20,8 +20,9 @@ Run the release `PROMOTE` workflow. Stop on any failed or `UNVERIFIED` required 
 2. Squash `vibe` changes into one deployable commit on `main`.
 3. Ensure `main` contains **zero** `.vibe/` files—including `CHECKPOINTS.md`—plus no sandbox, scratch, prompt-journal, secret, or local-state files. Never delete those files from `vibe`.
 4. Re-run verification on `main`.
-5. Create the release tag on the verified commit and push `origin/main` and the tag.
-6. Regardless of success or failure after switching away, immediately switch back to `vibe`; preserve and report cleanup blockers.
-7. Verify the current branch is `vibe` and report commit, tag, commands, and outputs.
+5. Create the release tag on the verified commit, run `git push origin main`, then push the tag if one was created.
+6. After every successful push, always run `git switch vibe`. If dirty state prevents switching, halt the workflow, preserve and list the dirty/conflicting files plus required cleanup, and report that the final branch is still `main`; do not continue or report success.
+7. Run `git branch --show-current` and require the exact output `vibe`.
+8. Report commit, tag, commands, outputs, and final branch `vibe`.
 
 Prefer a throwaway index/worktree technique for constructing `main`; do not merge noisy `vibe` history or leak flavor-only files.

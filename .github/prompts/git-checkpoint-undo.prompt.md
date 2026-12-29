@@ -37,6 +37,7 @@ When `BUILD:` or `GAUNTLET:` finishes the named action:
 4. If named, refetch the ledger entry and verify the range exists, is contiguous on `vibe`, and has not already been reverted.
 5. Require a clean worktree. Stop on conflicts or ambiguity; do not partially apply the revert.
 6. Run `git revert --no-commit <start-hash>..<end-hash>` so the complete action is staged in reverse chronological order.
+   - Hard stop on any merge conflict: abort the revert, or leave it clearly marked and unresolved; list every conflicting file and never resolve silently.
 7. Change the selected ledger entry's status to `reverted` and include the revert timestamp/reason in its files summary.
 8. Commit all staged revert changes as exactly one `revert: <action-name>` commit.
 9. If conflict-free verification succeeds, report the revert commit and affected range. If conflicts occur, abort the revert, leave the action `active`, and report `UNVERIFIED`.
