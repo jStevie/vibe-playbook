@@ -7,6 +7,12 @@
 3. State the target slice, acceptance criteria, and verification command before editing.
 4. After a crash or interrupted loop, run `RECOVER:` before editing; preserve dirty work and never infer completion from chat history.
 
+## Instruction Precedence
+
+- Read project-owned and directory-local instructions before playbook guidance; they govern architecture, conventions, and business rules.
+- Playbook evidence, security, Git-safety, and human-only boundaries remain mandatory.
+- Never silently choose between conflicting instructions. Record options in `.vibe/DECISIONS.md` and ask the project owner.
+
 ## Non-Negotiables
 
 - **Evidence:** Never claim tests pass, endpoints exist, or changes are safe without the exact command run or file/symbol inspected. Otherwise write `UNVERIFIED`.

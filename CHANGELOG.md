@@ -14,6 +14,7 @@
 - Root AGENTS pointer bootstrap with clean promotion stripping.
 - Machine-wide heavy-command lock helpers, explicit-path Git safety, comment hygiene, and irreversible-action guards.
 - Copilot-native `.agent.md` agent filenames and optional frontend design/capture discipline.
+- Project instruction discovery, scoped inventory, precedence, and conflict escalation.
 
 ## [1.0.0] - 2026-12-29
 

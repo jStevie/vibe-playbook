@@ -9,7 +9,7 @@ Build only the selected vertical slice.
 
 ## Before
 
-- Read `.vibe/AGENTS.md`, `.vibe/PROJECT_MANIFEST.md`, and relevant journal/decision entries.
+- Inventory project-owned root and directory-local instruction files from the instruction table, then read `.vibe/AGENTS.md`, `.vibe/PROJECT_MANIFEST.md`, and relevant journal/decision entries.
 - Restate Given/When/Then criteria, touched surfaces, edge cases, blast radius, and verification command.
 - Inspect existing code and adjacent tests before editing.
 
@@ -23,6 +23,7 @@ Build only the selected vertical slice.
 - Roll back only inspected paths with `git restore --staged -- <paths>` or `git restore --worktree -- <paths>`; preserve parallel edits and never use `git checkout <path>`, blanket restore, or reset.
 - Default to minimal comments that explain only non-obvious *why*, constraints, or constants; remove narration and "before/now" comments before commit.
 - Stop and report conflicts instead of silently weakening a constraint.
+- On a direct conflict between project instructions and playbook rules, preserve both, record options in `.vibe/DECISIONS.md`, and ask the project owner before continuing.
 
 ## Verify and Report
 

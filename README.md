@@ -23,7 +23,7 @@ On `vibe`, summarize the current constraints and conventions. Keep `templates/` 
 ```text
 Work in this app repository. The canonical playbook source is https://github.com/jStevie/vibe-playbook, branch `main`; its portable assets are `templates/`, `agents/`, and `prompts/`. Do not expect `.github/` or `.playbook/` at that source because those are vibe-only framework folders.
 
-If this app has no `.vibe/` yet, load `prompts/adopt-existing.prompt.md` from that source and follow it to install `.vibe/` and persistent `vibe`; for Copilot, copy canonical `agents/` and `prompts/` into this app's `.github/agents/` and `.github/prompts/`; for other tools, read/load the canonical Markdown directly. If `.vibe/` already exists, read `.vibe/AGENTS.md`, `.vibe/PROJECT_MANIFEST.md`, and recent `.vibe/PROMPT_JOURNAL.md` entries. Use gradual conformance: apply `PLAN:` / `BUILD:` / `GAUNTLET:` only to new or modified slices and record untouched legacy issues as known debt.
+If this app has no `.vibe/` yet, load `prompts/adopt-existing.prompt.md` from that source and follow it to inventory and preserve project-owned instruction files, install `.vibe/`, and create persistent `vibe`; for Copilot, copy canonical `agents/` and `prompts/` into this app's `.github/agents/` and `.github/prompts/`; for other tools, read/load the canonical Markdown directly. If `.vibe/` already exists, read project-owned and directory-local instructions first, then `.vibe/AGENTS.md`, `.vibe/PROJECT_MANIFEST.md`, and recent `.vibe/PROMPT_JOURNAL.md`. Use gradual conformance and escalate direct rule conflicts through `.vibe/DECISIONS.md` instead of silently choosing.
 
 Use `push`, `push it up`, and `push up` for `origin/vibe`. Match `push vibe to main` before the default push, and match `push to main` first so it saves/pushes `vibe` before promotion. After any promotion, defluff `main`, return with `git switch vibe`, halt on dirty-tree failure, and verify the final branch is `vibe`. On permission denial, preserve local work, never force-push, and follow the confirmed PR/fork/patch fallback.
 ```
@@ -100,7 +100,7 @@ https://github.com/jStevie/vibe-playbook
    Move/copy `.vibe/smoke.sh` to `scripts/smoke.sh`.
 3. Copy the source repo's canonical `agents/` and `prompts/` into the app's `.github/agents/` and `.github/prompts/` folders for Copilot. Other models can read the same Markdown directly from the canonical folders.
    Copy `scripts/heavy-run.sh` and `scripts/heavy-run.ps1` into the app's `scripts/` unless already present.
-4. Inspect this app's real files, configuration, scripts, and git state. Fill `.vibe/PROJECT_MANIFEST.md` with evidenced facts only. Never invent commands, architecture, invariants, risks, or setup details; mark anything unavailable `UNVERIFIED`.
+4. Inventory project instruction files and inspect this app's real files, configuration, scripts, and git state. Preserve project-owned guidance and record source paths/scopes in `.vibe/PROJECT_MANIFEST.md`; never invent facts, and mark anything unavailable `UNVERIFIED`.
 5. Ask me for `scale_tier` only if `niche | growth | enterprise` is genuinely unclear. Do not ask unrelated setup questions.
 6. Run `git switch vibe` or create/push it from the verified baseline. Do not create per-session branches.
 7. Read `.vibe/AGENTS.md` after bootstrap, then report created files, unverified fields, current branch, and exact verification performed.

@@ -31,6 +31,8 @@ Reusable controls for AI-assisted implementation without turning `main` into an 
 6. Copy `scripts/heavy-run.sh` and `scripts/heavy-run.ps1`; serialize heavy commands through the machine-wide `~/.vibe-heavy-lock`.
 7. Read `.vibe/AGENTS.md` and `.vibe/PROJECT_MANIFEST.md` at the start of every task.
 
+Project-owned root and directory-local instructions govern architecture and implementation conventions. Playbook evidence, security, Git-safety, and human-only boundaries remain mandatory; unresolved direct conflicts are recorded in `.vibe/DECISIONS.md` and escalated to the project owner.
+
 ## Branch Contract
 
 - App repos use `vibe` for active coding, prompts, journal entries, decisions, and scratch context.

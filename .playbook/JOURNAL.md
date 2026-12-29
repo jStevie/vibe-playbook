@@ -26,3 +26,4 @@
 - Documented that `AGENTS.md` auto-loading is tool-dependent and explicit bootstrap prompts remain the fallback.
 - Added permission-safe contribution routing: preserve work on denied pushes, prefer confirmed PRs, then offer fork + informal issue, patch, message, or stop without publishing.
 - Added thin root AGENTS pointer installation/stripping, heavy-command locks, explicit staging/rollback, comment hygiene, and human-only irreversible guards; agent mirrors now use `.agent.md`.
+- Added project instruction discovery, scoped manifest inventory, implementation precedence, and explicit owner escalation for direct rule conflicts.
