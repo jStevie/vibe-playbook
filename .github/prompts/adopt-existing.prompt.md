@@ -18,9 +18,10 @@ Adopt this existing repository into the Vibe Coding Playbook with gradual confor
 2. Copy the playbook's `templates/` contents into `.vibe/`, merging with any existing `.vibe/` files and preserving project-specific content.
 3. Move/copy `.vibe/smoke.sh` to `scripts/smoke.sh` only when `scripts/smoke.sh` is absent. Never overwrite an existing harness silently.
 4. Copy the playbook's canonical `agents/` and `prompts/` into the app's `.github/agents/` and `.github/prompts/` folders when Copilot auto-discovery is wanted. Report name collisions and require confirmation before replacing customized files.
-5. Inspect verified repository files, scripts, configuration, architecture, tests, and git state. Populate `.vibe/PROJECT_MANIFEST.md` from that evidence only; mark unknowns `UNVERIFIED`.
-6. Ask for `scale_tier` only if `niche | growth | enterprise` is genuinely unclear. Do not ask unrelated questions.
-7. Add an initial `baseline-adopted` entry to `.vibe/CHECKPOINTS.md` containing the timestamp, current commit baseline, files/scope summary, and `active` status.
+5. Copy `bootstrap/AGENTS.md` to the app root as `AGENTS.md`, merging only after reporting any collision. This root file is vibe-only app fluff and must be stripped from app `main`.
+6. Inspect verified repository files, scripts, configuration, architecture, tests, and git state. Populate `.vibe/PROJECT_MANIFEST.md` from that evidence only; mark unknowns `UNVERIFIED`.
+7. Ask for `scale_tier` only if `niche | growth | enterprise` is genuinely unclear. Do not ask unrelated questions.
+8. Add an initial `baseline-adopted` entry to `.vibe/CHECKPOINTS.md` containing the timestamp, current commit baseline, files/scope summary, and `active` status.
 
 ## Gradual Conformance
 
@@ -31,3 +32,5 @@ Adopt this existing repository into the Vibe Coding Playbook with gradual confor
 - Report copied/merged files, verified manifest facts, `UNVERIFIED` fields, known debt, branch, and exact verification commands.
 
 Never claim adoption is complete without evidence. Stop on conflicts, suspected untracked secrets, ambiguous overwrites, or an unavailable safe `vibe` baseline.
+
+`AGENTS.md` auto-loading is tool-dependent. Keep the explicit adoption prompt as the fallback for tools that do not load it.

@@ -20,3 +20,7 @@
 - Added distinct maintainer and app-development session starters in `README.md`, including adoption, gradual conformance, promotion routing, and final `vibe` return.
 - Added canonical top-level `agents/` and `prompts/`; `.github/` is now an exact vibe-only Copilot mirror and `.playbook/` remains vibe-only maintainer memory.
 - Fixed the README session starters so app sessions identify the public canonical source and do not assume source `.github/`; maintainer sessions switch to `vibe` before reading `.playbook/`.
+- Added `RECOVER:` for crash-safe reconstruction from Git state, active checkpoints, and journal/manifest evidence without destructive or silent recovery.
+- Added proportional repository/external research discipline to the always-on constitution, with evidence citations and privacy boundaries.
+- Added a published framework maintainer `AGENTS.md` and copyable `bootstrap/AGENTS.md`; downstream app-root copies are stripped from app `main`, while framework root guidance remains on framework `main`.
+- Documented that `AGENTS.md` auto-loading is tool-dependent and explicit bootstrap prompts remain the fallback.

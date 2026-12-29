@@ -1,0 +1,38 @@
+---
+description: Reconstruct and safely resume interrupted AI work after a crash.
+agent: Gatekeeper
+---
+
+Run `RECOVER:` as a read-only investigation first. Preserve the repository until the human approves a continuation plan.
+
+## Inspect
+
+1. Run `git branch --show-current` and `git status --short --branch`; halt if the current branch is not `vibe`.
+2. Run `git diff` and `git diff --cached` to classify unstaged and staged work.
+3. Run `git diff --name-only --diff-filter=U`.
+4. Detect merge/rebase state with `git rev-parse --git-path MERGE_HEAD`, `git rev-parse --git-path rebase-merge`, and `git rev-parse --git-path rebase-apply`; inspect each returned path and report only states that exist.
+5. Read active entries in `.vibe/CHECKPOINTS.md`, then the latest relevant `.vibe/PROJECT_MANIFEST.md` and `.vibe/PROMPT_JOURNAL.md` context.
+6. Identify the action's last verified commit and recorded verification command from the ledger, manifest, or journal. If a command is available and safe to rerun, run it and cite the exact output; otherwise mark it `UNVERIFIED`.
+
+Do not use raw commit history as the action model. Do not reset, discard, overwrite, stage, commit, abort, continue, or silently resolve interrupted work during investigation.
+
+## Report
+
+Return separate sections:
+
+```text
+COMPLETED: evidence-backed outcomes and last verified commit
+INTERRUPTED: unfinished acceptance criteria or active action range
+DIRTY: unstaged and staged files
+CONFLICTING: unmerged files plus merge/rebase state
+UNVERIFIED: missing or failed evidence
+RECOVERY OPTIONS: safe choices in risk order, including no-change
+RECOMMENDED: one choice and why
+```
+
+## Resume
+
+- Prefer continuing the active action from its last verified commit plus preserved working-tree changes when the diffs are coherent and attributable.
+- If recorded evidence and the working tree disagree, stop and ask the human to choose among preserving/saving work, resolving a documented conflict, re-running verification, or reverting a recorded action.
+- Never resume from an unverified commit as if it were safe.
+- Ask for confirmation before any destructive or state-changing recovery step. Then apply the normal `BUILD:` or `GAUNTLET:` workflow and update the active checkpoint/journal with the recovery outcome.

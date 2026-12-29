@@ -18,7 +18,7 @@ Run the release `PROMOTE` workflow. Stop on any failed or `UNVERIFIED` required 
 
 1. Choose the intended release version only after pre-flight.
 2. Squash `vibe` changes into one deployable commit on `main`.
-3. Ensure `main` contains **zero** `.vibe/` files—including `CHECKPOINTS.md`—plus no sandbox, scratch, prompt-journal, secret, or local-state files. Never delete those files from `vibe`.
+3. Ensure app `main` contains **zero** `.vibe/` files—including `CHECKPOINTS.md`—and excludes the app root `AGENTS.md` bootstrap plus sandbox, scratch, prompt-journal, secret, or local-state files. Never delete these files from `vibe`.
 4. Re-run verification on `main`.
 5. Create the release tag on the verified commit, run `git push origin main`, then push the tag if one was created.
 6. After all required pushes succeed, always run `git switch vibe`. If dirty state prevents switching, halt the workflow, preserve and list the dirty/conflicting files plus required cleanup, and report that the final branch is still `main`; do not continue or report success.
@@ -29,7 +29,7 @@ Prefer a throwaway index/worktree technique for constructing `main`; do not merg
 
 This `PROMOTE` workflow is for app repositories using the persistent `vibe`/clean `main` model. The `vibe-playbook` framework has its own canonical `agents/` and `prompts/` on `main`, with a Copilot-only `.github/` mirror retained on `vibe`.
 
-For `vibe-playbook` itself, require `sh scripts/sync-copilot-mirror.sh --check`, strip `.github/` and `.playbook/` from `main`, exclude stray `.vibe/`, temporary test/scratch artifacts, and OS/editor noise (`.DS_Store`, `Thumbs.db`, swap/backup files), and preserve `agents/`, `prompts/`, `templates/`, `README.md`, `PLAYBOOK_MANIFEST.md`, and `CHANGELOG.md` on `main`.
+For `vibe-playbook` itself, require `sh scripts/sync-copilot-mirror.sh --check`, strip `.github/` and `.playbook/` from `main`, exclude stray `.vibe/`, temporary test/scratch artifacts, and OS/editor noise (`.DS_Store`, `Thumbs.db`, swap/backup files), and preserve the framework root `AGENTS.md`, `agents/`, `prompts/`, `bootstrap/`, `templates/`, `README.md`, `PLAYBOOK_MANIFEST.md`, and `CHANGELOG.md` on `main`.
 
 ## Natural-Language Routes
 
