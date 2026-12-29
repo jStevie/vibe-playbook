@@ -11,7 +11,7 @@ The branch and `.vibe/` stripping model is for apps using this playbook. This `v
 ### Playbook Development / Maintainer Opener
 
 ```text
-Before editing this playbook, read `.playbook/ORIGIN_SPEC.md`, `.playbook/DECISIONS.md`, the latest entries in `.playbook/JOURNAL.md`, `PLAYBOOK_MANIFEST.md`, and `CHANGELOG.md`.
+Work in a clone of https://github.com/jStevie/vibe-playbook. Fetch `origin`, switch to `vibe`, and then read `.playbook/ORIGIN_SPEC.md`, `.playbook/DECISIONS.md`, the latest entries in `.playbook/JOURNAL.md`, `PLAYBOOK_MANIFEST.md`, and `CHANGELOG.md`.
 
 On `vibe`, summarize the current constraints and conventions. Keep `templates/` free of playbook-only meta-notes. Edit canonical `agents/` and `prompts/`, then run `sh scripts/sync-copilot-mirror.sh --sync` and `--check`. Promotion to `main` strips `.github/` and `.playbook/`; confirm which rule, agent, or prompt is in scope before editing.
 ```
@@ -19,7 +19,9 @@ On `vibe`, summarize the current constraints and conventions. Keep `templates/` 
 ### App Development / Adoption Opener
 
 ```text
-For an existing app, follow `prompts/adopt-existing.prompt.md` from this playbook, or the copied `.github/prompts/adopt-existing.prompt.md` in a Copilot app. For an initialized app, read `.vibe/AGENTS.md`, `.vibe/PROJECT_MANIFEST.md`, and recent `.vibe/PROMPT_JOURNAL.md` entries. Use gradual conformance: apply `PLAN:` / `BUILD:` / `GAUNTLET:` to new or modified slices and record untouched legacy issues as known debt, not an adoption blocker.
+Work in this app repository. The canonical playbook source is https://github.com/jStevie/vibe-playbook, branch `main`; its portable assets are `templates/`, `agents/`, and `prompts/`. Do not expect `.github/` or `.playbook/` at that source because those are vibe-only framework folders.
+
+If this app has no `.vibe/` yet, load `prompts/adopt-existing.prompt.md` from that source and follow it to install `.vibe/` and persistent `vibe`; for Copilot, copy canonical `agents/` and `prompts/` into this app's `.github/agents/` and `.github/prompts/`; for other tools, read/load the canonical Markdown directly. If `.vibe/` already exists, read `.vibe/AGENTS.md`, `.vibe/PROJECT_MANIFEST.md`, and recent `.vibe/PROMPT_JOURNAL.md` entries. Use gradual conformance: apply `PLAN:` / `BUILD:` / `GAUNTLET:` only to new or modified slices and record untouched legacy issues as known debt.
 
 Use `push`, `push it up`, and `push up` for `origin/vibe`. Match `push vibe to main` before the default push, and match `push to main` first so it saves/pushes `vibe` before promotion. After any promotion, defluff `main`, return with `git switch vibe`, halt on dirty-tree failure, and verify the final branch is `vibe`.
 ```

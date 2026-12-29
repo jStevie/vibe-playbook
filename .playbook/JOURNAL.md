@@ -19,3 +19,4 @@
 - Defined `vibe-playbook` janitorial defluff: remove runtime/scratch/editor noise while preserving the framework files on `main`.
 - Added distinct maintainer and app-development session starters in `README.md`, including adoption, gradual conformance, promotion routing, and final `vibe` return.
 - Added canonical top-level `agents/` and `prompts/`; `.github/` is now an exact vibe-only Copilot mirror and `.playbook/` remains vibe-only maintainer memory.
+- Fixed the README session starters so app sessions identify the public canonical source and do not assume source `.github/`; maintainer sessions switch to `vibe` before reading `.playbook/`.
