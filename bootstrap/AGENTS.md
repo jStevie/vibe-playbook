@@ -23,6 +23,7 @@ Read `.vibe/AGENTS.md`, `.vibe/PROJECT_MANIFEST.md`, recent `.vibe/PROMPT_JOURNA
 - Mark missing or unperformed evidence `UNVERIFIED`.
 - Preserve existing work; halt on secrets, conflicts, ambiguous overwrites, or destructive-history requirements.
 - Use gradual conformance: govern new or modified slices without mass-refactoring untouched legacy code.
+- If pushing is permission-denied, follow `prompts/git-push.prompt.md`; never force-push or publish through a fork/PR/issue without explicit confirmation.
 
 ## Branch Rule
 

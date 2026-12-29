@@ -49,6 +49,8 @@ Claims without exact command/output or inspected `file:line` evidence are `UNVER
 
 Natural-language route order: `push to main` saves/pushes `vibe` first (halting on failure) and then promotes; `push vibe to main` promotes the existing saved state. Only after those matches, `push`, `push it up`, and `push up` target `origin/vibe`.
 
+If permissions or branch protection block a direct push, preserve local work and never force-push or bypass protection. Use a confirmed authorized fork/writable remote for a PR when possible; otherwise ask before fork + PR, fork + issue marked **informal contribution**, patch export, maintainer summary, or stop. Public fork/PR/issue and private attachment steps require explicit confirmation. No accepted route means `CONTRIBUTION UNAVAILABLE` plus exact error and manual next steps.
+
 ## Update and Prune
 
 1. Record changed behavior in `CHANGELOG.md`.

@@ -10,6 +10,7 @@
 - Crash-safe `RECOVER:` workflow with non-destructive inspection and focused verification.
 - Always-on proportional repository and authoritative external research discipline.
 - Published framework-root and app-root `AGENTS.md` bootstrap strategy; app copies stay vibe-only.
+- Permission-safe PR, fork/issue, patch, and maintainer-message contribution fallbacks.
 
 ## [1.0.0] - 2026-12-29
 

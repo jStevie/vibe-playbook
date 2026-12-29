@@ -22,6 +22,7 @@ Adopt this existing repository into the Vibe Coding Playbook with gradual confor
 6. Inspect verified repository files, scripts, configuration, architecture, tests, and git state. Populate `.vibe/PROJECT_MANIFEST.md` from that evidence only; mark unknowns `UNVERIFIED`.
 7. Ask for `scale_tier` only if `niche | growth | enterprise` is genuinely unclear. Do not ask unrelated questions.
 8. Add an initial `baseline-adopted` entry to `.vibe/CHECKPOINTS.md` containing the timestamp, current commit baseline, files/scope summary, and `active` status.
+9. If this app's canonical remote is read-only, follow the permission-safe `git-push` fallback: preserve work, prefer a confirmed writable fork/remote PR, or ask before an informal fork issue, patch export, maintainer summary, or stop.
 
 ## Gradual Conformance
 

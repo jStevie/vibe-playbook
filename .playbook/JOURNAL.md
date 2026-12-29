@@ -24,3 +24,4 @@
 - Added proportional repository/external research discipline to the always-on constitution, with evidence citations and privacy boundaries.
 - Added a published framework maintainer `AGENTS.md` and copyable `bootstrap/AGENTS.md`; downstream app-root copies are stripped from app `main`, while framework root guidance remains on framework `main`.
 - Documented that `AGENTS.md` auto-loading is tool-dependent and explicit bootstrap prompts remain the fallback.
+- Added permission-safe contribution routing: preserve work on denied pushes, prefer confirmed PRs, then offer fork + informal issue, patch, message, or stop without publishing.

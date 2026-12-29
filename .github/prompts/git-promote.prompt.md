@@ -25,6 +25,10 @@ Run the release `PROMOTE` workflow. Stop on any failed or `UNVERIFIED` required 
 7. Run `git branch --show-current` and require the exact output `vibe`.
 8. Report commit, tag, commands, outputs, and final branch `vibe`.
 
+If direct `origin/vibe` or `origin/main` push is denied, use the permission-safe fallback in `prompts/git-push.prompt.md`: preserve local work, never force-push or bypass protection, prefer a confirmed fork/writable-remote PR, and otherwise ask about fork + issue marked **informal contribution**, `git format-patch`/patch export, maintainer-ready summary, or stop without publishing.
+
+When a PR is opened, report PR URL, base, head, commit SHA, and verification status. Require explicit human confirmation before any fork, public publication, PR/issue, or sensitive/private attachment. If no route is accepted, report `CONTRIBUTION UNAVAILABLE` with the exact error and keep local work intact.
+
 Prefer a throwaway index/worktree technique for constructing `main`; do not merge noisy `vibe` history or leak flavor-only files.
 
 This `PROMOTE` workflow is for app repositories using the persistent `vibe`/clean `main` model. The `vibe-playbook` framework has its own canonical `agents/` and `prompts/` on `main`, with a Copilot-only `.github/` mirror retained on `vibe`.

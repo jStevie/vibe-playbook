@@ -25,7 +25,7 @@ Work in this app repository. The canonical playbook source is https://github.com
 
 If this app has no `.vibe/` yet, load `prompts/adopt-existing.prompt.md` from that source and follow it to install `.vibe/` and persistent `vibe`; for Copilot, copy canonical `agents/` and `prompts/` into this app's `.github/agents/` and `.github/prompts/`; for other tools, read/load the canonical Markdown directly. If `.vibe/` already exists, read `.vibe/AGENTS.md`, `.vibe/PROJECT_MANIFEST.md`, and recent `.vibe/PROMPT_JOURNAL.md` entries. Use gradual conformance: apply `PLAN:` / `BUILD:` / `GAUNTLET:` only to new or modified slices and record untouched legacy issues as known debt.
 
-Use `push`, `push it up`, and `push up` for `origin/vibe`. Match `push vibe to main` before the default push, and match `push to main` first so it saves/pushes `vibe` before promotion. After any promotion, defluff `main`, return with `git switch vibe`, halt on dirty-tree failure, and verify the final branch is `vibe`.
+Use `push`, `push it up`, and `push up` for `origin/vibe`. Match `push vibe to main` before the default push, and match `push to main` first so it saves/pushes `vibe` before promotion. After any promotion, defluff `main`, return with `git switch vibe`, halt on dirty-tree failure, and verify the final branch is `vibe`. On permission denial, preserve local work, never force-push, and follow the confirmed PR/fork/patch fallback.
 ```
 
 ## Repository Layout
@@ -112,10 +112,14 @@ https://github.com/jStevie/vibe-playbook
 | `RECOVER:` | A crash, loop failure, or interrupted action occurs | Inspects Git/worktree/checkpoint state, reruns safe recorded verification, and recommends a non-destructive resume path. |
 | `CHECKPOINT:` | Starting a meaningful AI action | Records a human-readable action label and starting hash for all action micro-commits. |
 | `UNDO:` | Reverting one completed named action | Shows recent actions, asks for confirmation, and reverts the full range in one commit; conflicts halt and are listed. |
-| `push vibe to main` | Release the current saved `vibe` state | Defluffs and pushes clean `main`, then switches back to `vibe`. |
-| `push to main` | Save and then release | Pushes `vibe` first, halts on failure, then promotes clean `main` and switches back to `vibe`. |
-| `push` / `push it up` / `push up` | Save completed work on the persistent branch | Verifies and commits code plus `.vibe/` context to `origin/vibe`; use only after excluding the two `main` routes above. |
+| `push vibe to main` | Release the current saved `vibe` state | Defluffs and pushes clean `main`, then switches back to `vibe`; permission denial routes to a confirmed PR fallback. |
+| `push to main` | Save and then release | Pushes `vibe` first, halts on failure, then promotes clean `main`; permission denial routes to a confirmed PR fallback. |
+| `push` / `push it up` / `push up` | Save completed work on the persistent branch | Pushes to `origin/vibe`; on denial, preserve work and use a confirmed fork/PR or other non-destructive contribution option. |
 | `promote` | Release verified work | Runs pre-flight checks, squashes to clean `main`, strips `.vibe/` and scratch files, tags, then returns to `vibe`. |
+
+## Permission-Safe Contribution Fallback
+
+Direct push remains the first attempt. On permission or branch-protection failure, never force-push or bypass controls. Prefer a confirmed writable fork/remote PR and report its URL, base, head, commit SHA, and verification status. If no PR path exists, ask before choosing fork + PR, fork + issue marked **informal contribution**, `git format-patch`/patch export, maintainer-ready summary, or stop. Creating a fork, publishing publicly, opening an issue/PR, or attaching private files always requires confirmation. If no route is accepted, report `CONTRIBUTION UNAVAILABLE` with the exact error and preserve all local work.
 
 ## Copy-Paste Prompts for Using `.vibe/` During a Session
 
