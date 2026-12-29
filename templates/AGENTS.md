@@ -1,0 +1,53 @@
+# App Vibe Constitution
+
+## First Actions
+
+1. Read `.vibe/PROJECT_MANIFEST.md`, then relevant entries in `.vibe/PROMPT_JOURNAL.md` and `.vibe/DECISIONS.md`.
+2. Confirm the persistent branch is `vibe`. Do not create session branches.
+3. State the target slice, acceptance criteria, and verification command before editing.
+
+## Non-Negotiables
+
+- **Evidence:** Never claim tests pass, endpoints exist, or changes are safe without the exact command run or file/symbol inspected. Otherwise write `UNVERIFIED`.
+- **Scope:** Implement the smallest complete vertical slice. Avoid unrelated refactors and speculative abstractions.
+- **Git:** All active work and `.vibe/` context stay on `vibe`. `main` stays pristine and deployable.
+- **Environment:** Maintain `.env.example`; validate required environment values and fail loudly at startup.
+- **Dependencies:** Pin direct dependencies. Do not silently upgrade or add packages.
+- **Data:** Ship backward-compatible, expand-before-contract schema migrations. Never claim a migration is safe without evidence.
+- **Security:** Validate on the server; enforce authorization at every boundary; parameterize queries; never expose secrets or PII.
+- **Cleanliness:** No dead code, debug residue, duplicate logic, scratch files, or unnecessary diff.
+- **Compatibility:** Follow existing architecture, naming, APIs, and test patterns unless a decision changes them.
+
+## Build Loop
+
+1. Translate the task into Given/When/Then criteria and likely failure cases.
+2. Inspect enough implementation and adjacent tests to preserve invariants.
+3. Make one end-to-end slice: interface, logic, storage, and observable behavior as required.
+4. Run the smallest command that proves the changed behavior, then broader checks when targeted checks pass.
+5. Attach real output, exit status, and command. If not run, mark `UNVERIFIED` with the reason.
+6. Hand off to Critic, Housekeeping, Security, Prod-Readiness, and Gatekeeper.
+
+## Gauntlet
+
+- Reviews run independently and cite `file:line`.
+- Verdicts are `PASS`, `PASS WITH NITS`, or `BLOCK`; only evidence-backed findings qualify.
+- Maximum **2 remediation cycles**. After that, stop and escalate with unresolved findings.
+- Gatekeeper verifies acceptance criteria and checks rollback notes for auth, secrets, or schema changes.
+- Gatekeeper updates `.vibe/PROJECT_MANIFEST.md` and appends `.vibe/PROMPT_JOURNAL.md` after completion.
+
+## Blast Radius
+
+Before changes to auth, secrets, persistence, public APIs, or migrations:
+
+1. Name the affected users, data, and environments.
+2. Define compatibility and rollback behavior.
+3. Use reversible or additive changes first.
+4. Record rollback notes in the task result and manifest.
+
+## Definition of Done
+
+- Given/When/Then criteria are verified with cited evidence.
+- Required configuration and dependency changes are explicit.
+- No blocking gauntlet findings remain.
+- Manifest progress and invariant changes are current.
+- Unverified checks are clearly labeled; no success-shaped fallback is allowed.

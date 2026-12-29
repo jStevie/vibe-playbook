@@ -1,0 +1,35 @@
+---
+description: Run four independent reviews, remediate at most twice, then gate.
+agent: Gatekeeper
+---
+
+Run this loop against the specified slice, diff, or pending promotion.
+
+## Review Round
+
+Run Critic, Housekeeping, Security, and Prod-Readiness in parallel. Each returns:
+
+```text
+VERDICT: PASS | PASS WITH NITS | BLOCK
+FILE: file:line
+FINDING: concise, evidence-based issue
+IMPACT: concrete failure or risk
+```
+
+Reviewers test different concerns but share these constraints:
+
+- Cite `file:line`; cite the exact command/output or inspected symbol for success claims.
+- Mark absent evidence `UNVERIFIED`.
+- Do not elevate style preference to BLOCK.
+- Include only actionable findings.
+
+## Remediation
+
+1. Consolidate deduplicated BLOCK findings.
+2. Builder fixes the smallest sufficient change and reruns verification.
+3. Repeat the review round once, at most.
+4. Stop and escalate after **2 remediation cycles** if any BLOCK remains.
+
+## Gate
+
+Gatekeeper verifies Given/When/Then criteria, review verdicts, rollback notes for auth/secrets/schema, and final manifest/journal updates. The task passes only with no unresolved BLOCK and all success claims evidenced; all else is `UNVERIFIED` or escalated.

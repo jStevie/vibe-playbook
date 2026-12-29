@@ -1,0 +1,20 @@
+# Prompt Journal
+
+Append-only, session-independent handoff log. Do not rewrite prior entries.
+
+## Entry: YYYY-MM-DD -- Short Task Title
+
+- **Intent:** What outcome was attempted.
+- **Acceptance:** Given/When/Then criteria.
+- **Changes:** Important files and behavior.
+- **Verification:** Exact command and outcome, or `UNVERIFIED` with reason.
+- **Open loops:** Blockers, risks, follow-ups.
+- **Rollback:** Required notes for auth, secrets, or schema changes; otherwise `Not applicable`.
+
+## Rotation Rule
+
+At approximately 200 lines, move older entries to `PROMPT_JOURNAL_ARCHIVE-YYYYMM.md`, keep the newest relevant entries here, and add the archive filename below. Never delete history.
+
+## Archives
+
+- None yet.
