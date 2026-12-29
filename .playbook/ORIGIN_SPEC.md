@@ -9,7 +9,9 @@ Provide a reusable playbook for vibe-coding complex applications without requiri
 - Apps use persistent `vibe` for active work and `.vibe/` working memory; never create one branch per session.
 - App `PROMOTE` produces a clean, deployable `main` without `.vibe/`, checkpoint, sandbox, scratch, or local-state fluff. This rule applies to app repositories, not the `vibe-playbook` framework repository.
 - After `PROMOTE` pushes `main` (and any tag), it must run `git switch vibe` and verify `git branch --show-current` equals `vibe`. A dirty-tree switch failure halts and reports cleanup; it must not silently continue on `main`.
-- `vibe-playbook` is the framework repository, so it stays on `main` and commits directly there; do not apply app-level promotion stripping to this repository.
+- `vibe-playbook` publishes canonical, model-neutral `agents/` and `prompts/` on `main`.
+- Its `.github/agents/` and `.github/prompts/` are exact Copilot mirrors retained only on `vibe`; `.playbook/` is vibe-only maintainer memory.
+- Framework promotion strips `.github/` and `.playbook/` from `main` while preserving the canonical folders and app bootstrap templates.
 
 ## Quality Gates
 

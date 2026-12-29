@@ -27,9 +27,9 @@ Run the release `PROMOTE` workflow. Stop on any failed or `UNVERIFIED` required 
 
 Prefer a throwaway index/worktree technique for constructing `main`; do not merge noisy `vibe` history or leak flavor-only files.
 
-This `PROMOTE` workflow is for app repositories using the persistent `vibe`/clean `main` model. Do not apply its `.vibe/` stripping to the `vibe-playbook` framework repository.
+This `PROMOTE` workflow is for app repositories using the persistent `vibe`/clean `main` model. The `vibe-playbook` framework has its own canonical `agents/` and `prompts/` on `main`, with a Copilot-only `.github/` mirror retained on `vibe`.
 
-For `vibe-playbook` itself, janitorial defluff excludes stray `.vibe/` runtime folders, temporary test/scratch artifacts, and OS/editor noise (`.DS_Store`, `Thumbs.db`, swap/backup files) while keeping `.playbook/`, `templates/`, `.github/`, `README.md`, `PLAYBOOK_MANIFEST.md`, and `CHANGELOG.md` on `main`.
+For `vibe-playbook` itself, require `sh scripts/sync-copilot-mirror.sh --check`, strip `.github/` and `.playbook/` from `main`, exclude stray `.vibe/`, temporary test/scratch artifacts, and OS/editor noise (`.DS_Store`, `Thumbs.db`, swap/backup files), and preserve `agents/`, `prompts/`, `templates/`, `README.md`, `PLAYBOOK_MANIFEST.md`, and `CHANGELOG.md` on `main`.
 
 ## Natural-Language Routes
 

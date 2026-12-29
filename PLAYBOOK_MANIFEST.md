@@ -12,14 +12,16 @@ Reusable controls for AI-assisted implementation without turning `main` into an 
 | Path | Use |
 | --- | --- |
 | `templates/` | Copy to an app's `.vibe/` directory on `vibe`. |
-| `.github/agents/` | Builder and ordered review gauntlet. |
-| `.github/prompts/` | Plan, build, push, and promote workflows. |
+| `agents/` | Canonical, model-neutral Builder and review agents. |
+| `prompts/` | Canonical, model-neutral workflow prompts. |
+| `.github/agents/` + `.github/prompts/` | Exact Copilot mirrors retained on `vibe` only. |
+| `.playbook/` | Maintainer memory retained on `vibe` only. |
 | `CHANGELOG.md` | Playbook version history. |
 
 ## Initialize an App
 
 1. Use the persistent `vibe` branch; never create a per-session branch.
-2. Copy `templates/` into the app's `.vibe/`.
+2. Copy `templates/` into the app's `.vibe/` and copy `agents/` plus `prompts/` into the app's `.github/` adapter folders when Copilot auto-discovery is wanted.
 3. Replace template placeholders, choose `niche`, `growth`, or `enterprise`, and pin setup commands.
 4. Keep `AGENTS.md` under 80 lines and `.vibe/` untracked or removed from `main`.
 5. Add `.env.example`, fail-loud startup environment validation, and pinned dependencies before building.
@@ -33,8 +35,8 @@ Reusable controls for AI-assisted implementation without turning `main` into an 
 - `BUILD`/`GAUNTLET`: close a finished action at its ending commit, grouping all micro-commits into one revertable exclusive-baseline range.
 - `UNDO`: show the last 3-5 named actions, confirm one, and `git revert` its full range into a single `revert: <action-name>` commit. Halt and list conflicts; never use `git reset --hard` without explicit approval.
 - `PUSH`: commit ordinary work to `vibe`; app `PROMOTE` verifies and squashes into clean `main`, then requires `git switch vibe` and a verified `vibe` branch. Dirty state halts and reports cleanup.
-- `vibe-playbook` stays on `main` for framework maintenance and commits directly there; its app-oriented `PROMOTE` stripping does not apply here.
-- Playbook-repo janitorial defluff strips/excludes stray `.vibe/`, temporary test/scratch artifacts, and OS/editor noise (`.DS_Store`, `Thumbs.db`, swap/backup files), while preserving `.playbook/`, `templates/`, `.github/`, `README.md`, `PLAYBOOK_MANIFEST.md`, and `CHANGELOG.md` on `main`.
+- `vibe-playbook` keeps canonical `agents/`, `prompts/`, and `templates/` on `main`; `.github/` and `.playbook/` remain on `vibe` for Copilot discovery and maintainer memory.
+- Playbook-repo promotion verifies the exact Copilot mirror, then strips `.github/` and `.playbook/` plus stray `.vibe/`, temporary test/scratch artifacts, and OS/editor noise (`.DS_Store`, `Thumbs.db`, swap/backup files). It preserves `agents/`, `prompts/`, `templates/`, `README.md`, `PLAYBOOK_MANIFEST.md`, and `CHANGELOG.md` on `main`.
 
 `.vibe/CHECKPOINTS.md` is append-only and remains on `vibe`; `PROMOTE` strips it with the rest of `.vibe/`.
 

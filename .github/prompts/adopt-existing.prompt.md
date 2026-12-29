@@ -17,7 +17,7 @@ Adopt this existing repository into the Vibe Coding Playbook with gradual confor
 1. Run `git switch vibe` if the branch exists; otherwise run `git switch -c vibe` from the current verified HEAD. Do not rewrite `main`; push with `git push -u origin vibe` only after confirming the baseline is safe.
 2. Copy the playbook's `templates/` contents into `.vibe/`, merging with any existing `.vibe/` files and preserving project-specific content.
 3. Move/copy `.vibe/smoke.sh` to `scripts/smoke.sh` only when `scripts/smoke.sh` is absent. Never overwrite an existing harness silently.
-4. Copy `.github/agents/` and `.github/prompts/` into the app's `.github/` folder, report name collisions, and require confirmation before replacing customized files.
+4. Copy the playbook's canonical `agents/` and `prompts/` into the app's `.github/agents/` and `.github/prompts/` folders when Copilot auto-discovery is wanted. Report name collisions and require confirmation before replacing customized files.
 5. Inspect verified repository files, scripts, configuration, architecture, tests, and git state. Populate `.vibe/PROJECT_MANIFEST.md` from that evidence only; mark unknowns `UNVERIFIED`.
 6. Ask for `scale_tier` only if `niche | growth | enterprise` is genuinely unclear. Do not ask unrelated questions.
 7. Add an initial `baseline-adopted` entry to `.vibe/CHECKPOINTS.md` containing the timestamp, current commit baseline, files/scope summary, and `active` status.

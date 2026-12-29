@@ -6,6 +6,7 @@
 
 - Action-based checkpoints and confirmed full-range undo workflow.
 - `CHECKPOINTS.md` append-only action ledger and checkpoint/undo prompt.
+- Tool-neutral `agents/` and `prompts/` sources with an exact, vibe-only Copilot mirror under `.github/`.
 
 ## [1.0.0] - 2026-12-29
 
