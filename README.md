@@ -4,7 +4,7 @@
 
 A modular operating model for strict AI-assisted coding: active work and `.vibe/` memory live on the persistent `vibe` branch, while `PROMOTE` produces a clean, deployable `main`. Builder and reviewer agents form a capped gauntlet, with `.vibe/PROMPT_JOURNAL.md` and `.vibe/PROJECT_MANIFEST.md` preserving session-independent context.
 
-The branch and `.vibe/` stripping model is for apps using this playbook. This `vibe-playbook` framework repository stays on `main` and commits directly there.
+The branch and `.vibe/` stripping model is for apps using this playbook. This `vibe-playbook` framework publishes model-neutral `agents/` and `prompts/` on `main`; `.github/` is an exact Copilot mirror retained on `vibe`, and `.playbook/` is vibe-only maintainer memory.
 
 ## Session Starters
 
@@ -13,13 +13,13 @@ The branch and `.vibe/` stripping model is for apps using this playbook. This `v
 ```text
 Before editing this playbook, read `.playbook/ORIGIN_SPEC.md`, `.playbook/DECISIONS.md`, the latest entries in `.playbook/JOURNAL.md`, `PLAYBOOK_MANIFEST.md`, and `CHANGELOG.md`.
 
-Summarize the current constraints and conventions. Keep `templates/` free of playbook-only meta-notes. Keep `vibe-playbook` on direct `main` commits, applying only its janitorial defluff rule rather than app `PROMOTE` stripping. Confirm which rule, agent, or prompt is in scope before editing files.
+On `vibe`, summarize the current constraints and conventions. Keep `templates/` free of playbook-only meta-notes. Edit canonical `agents/` and `prompts/`, then run `sh scripts/sync-copilot-mirror.sh --sync` and `--check`. Promotion to `main` strips `.github/` and `.playbook/`; confirm which rule, agent, or prompt is in scope before editing.
 ```
 
 ### App Development / Adoption Opener
 
 ```text
-For an existing app, follow `.github/prompts/adopt-existing.prompt.md`; for an initialized app, read `.vibe/AGENTS.md`, `.vibe/PROJECT_MANIFEST.md`, and recent `.vibe/PROMPT_JOURNAL.md` entries. Use gradual conformance: apply `PLAN:` / `BUILD:` / `GAUNTLET:` to new or modified slices and record untouched legacy issues as known debt, not an adoption blocker.
+For an existing app, follow `prompts/adopt-existing.prompt.md` from this playbook, or the copied `.github/prompts/adopt-existing.prompt.md` in a Copilot app. For an initialized app, read `.vibe/AGENTS.md`, `.vibe/PROJECT_MANIFEST.md`, and recent `.vibe/PROMPT_JOURNAL.md` entries. Use gradual conformance: apply `PLAN:` / `BUILD:` / `GAUNTLET:` to new or modified slices and record untouched legacy issues as known debt, not an adoption blocker.
 
 Use `push`, `push it up`, and `push up` for `origin/vibe`. Match `push vibe to main` before the default push, and match `push to main` first so it saves/pushes `vibe` before promotion. After any promotion, defluff `main`, return with `git switch vibe`, halt on dirty-tree failure, and verify the final branch is `vibe`.
 ```
@@ -28,7 +28,21 @@ Use `push`, `push it up`, and `push up` for `origin/vibe`. Match `push vibe to m
 
 ```text
 .
-|-- .github/
+|-- agents/                       # canonical; published
+|   |-- 01-builder.md
+|   |-- 02-critic.md
+|   |-- 03-housekeeping.md
+|   |-- 04-security.md
+|   |-- 05-prod-readiness.md
+|   `-- 06-gatekeeper.md
+|-- prompts/                      # canonical; published
+|   |-- adopt-existing.prompt.md
+|   |-- gauntlet.prompt.md
+|   |-- git-checkpoint-undo.prompt.md
+|   |-- git-promote.prompt.md
+|   |-- git-push.prompt.md
+|   `-- plan-and-build.prompt.md
+|-- .github/                      # exact Copilot mirror; vibe only
 |   |-- agents/
 |   |   |-- 01-builder.md
 |   |   |-- 02-critic.md
@@ -43,7 +57,7 @@ Use `push`, `push it up`, and `push up` for `origin/vibe`. Match `push vibe to m
 |       |-- git-promote.prompt.md
 |       |-- git-push.prompt.md
 |       `-- plan-and-build.prompt.md
-|-- .playbook/
+|-- .playbook/                     # maintainer memory; vibe only
 |   |-- DECISIONS.md
 |   |-- JOURNAL.md
 |   `-- ORIGIN_SPEC.md
@@ -54,6 +68,8 @@ Use `push`, `push it up`, and `push up` for `origin/vibe`. Match `push vibe to m
 |   |-- PROJECT_MANIFEST.md
 |   |-- PROMPT_JOURNAL.md
 |   `-- smoke.sh
+|-- scripts/
+|   `-- sync-copilot-mirror.sh
 |-- CHANGELOG.md
 |-- PLAYBOOK_MANIFEST.md
 `-- README.md
@@ -67,7 +83,7 @@ https://github.com/jStevie/vibe-playbook
 
 1. Copy the source repo's `templates/` contents into this app's `.vibe/`.
    Move/copy `.vibe/smoke.sh` to `scripts/smoke.sh`.
-2. Copy the source repo's `.github/agents/` and `.github/prompts/` into this app's `.github/` folder.
+2. Copy the source repo's canonical `agents/` and `prompts/` into the app's `.github/agents/` and `.github/prompts/` folders for Copilot. Other models can read the same Markdown directly from the canonical folders.
 3. Inspect this app's real files, configuration, scripts, and git state. Fill `.vibe/PROJECT_MANIFEST.md` with evidenced facts only. Never invent commands, architecture, invariants, risks, or setup details; mark anything unavailable `UNVERIFIED`.
 4. Ask me for `scale_tier` only if `niche | growth | enterprise` is genuinely unclear. Do not ask unrelated setup questions.
 5. Run `git checkout -b vibe && git push -u origin vibe`. Do not create per-session branches. Report any git/precondition failure instead of bypassing it.
