@@ -21,8 +21,16 @@ Run the release `PROMOTE` workflow. Stop on any failed or `UNVERIFIED` required 
 3. Ensure `main` contains **zero** `.vibe/` files—including `CHECKPOINTS.md`—plus no sandbox, scratch, prompt-journal, secret, or local-state files. Never delete those files from `vibe`.
 4. Re-run verification on `main`.
 5. Create the release tag on the verified commit, run `git push origin main`, then push the tag if one was created.
-6. After every successful push, always run `git switch vibe`. If dirty state prevents switching, halt the workflow, preserve and list the dirty/conflicting files plus required cleanup, and report that the final branch is still `main`; do not continue or report success.
+6. After all required pushes succeed, always run `git switch vibe`. If dirty state prevents switching, halt the workflow, preserve and list the dirty/conflicting files plus required cleanup, and report that the final branch is still `main`; do not continue or report success.
 7. Run `git branch --show-current` and require the exact output `vibe`.
 8. Report commit, tag, commands, outputs, and final branch `vibe`.
 
 Prefer a throwaway index/worktree technique for constructing `main`; do not merge noisy `vibe` history or leak flavor-only files.
+
+This `PROMOTE` workflow is for app repositories using the persistent `vibe`/clean `main` model. Do not apply its `.vibe/` stripping to the `vibe-playbook` framework repository.
+
+## Natural-Language Routes
+
+- `push`, `push it up`, or `push up`: use the everyday `PUSH` workflow to `origin/vibe` only.
+- `push vibe to main`: defluff and promote the existing `vibe` work to `origin/main`, then switch back to `vibe`.
+- `push to main`: first run the everyday `PUSH` workflow and halt if `origin/vibe` is not updated; then defluff and promote to `origin/main`, and finally switch back to `vibe`.
