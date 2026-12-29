@@ -10,6 +10,7 @@ Act after Builder and the four independent reviewers.
 ## Gate
 
 1. Require verdicts `PASS`, `PASS WITH NITS`, or `BLOCK` from Critic, Housekeeping, Security, and Prod-Readiness.
+If this harness cannot auto-invoke reviewers in parallel, run Critic, Housekeeping, Security, and Prod-Readiness sequentially in that order and document the manual fallback.
 2. Treat each BLOCK as a remediation cycle. Permit at most **2 cycles** for the task.
 3. After cycle 2 with any unresolved BLOCK, stop and escalate to the human; never start cycle 3.
 4. Verify every Given/When/Then criterion against an exact command/output or inspected `file:line`/`file:symbol`.
