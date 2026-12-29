@@ -12,6 +12,7 @@ https://github.com/jStevie/vibe-playbook (`main`)
 5. Install canonical source `agents/` and `prompts/` for the active AI tool. For Copilot, copy them into `.github/agents/` and `.github/prompts/`.
 6. Populate `.vibe/PROJECT_MANIFEST.md` from verified repository evidence only.
 7. Ask only for `scale_tier` (`niche | growth | enterprise`) if it is genuinely unclear.
+8. Replace this one-time bootstrap with `.vibe/ROOT_AGENTS.md`, or append its VIBE-PLAYBOOK block if a human-owned root `AGENTS.md` must be preserved.
 
 ## After Bootstrap
 

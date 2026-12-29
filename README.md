@@ -34,12 +34,12 @@ Use `push`, `push it up`, and `push up` for `origin/vibe`. Match `push vibe to m
 .
 |-- AGENTS.md                     # framework maintainer bootstrap; main + vibe
 |-- agents/                       # canonical; published
-|   |-- 01-builder.md
-|   |-- 02-critic.md
-|   |-- 03-housekeeping.md
-|   |-- 04-security.md
-|   |-- 05-prod-readiness.md
-|   `-- 06-gatekeeper.md
+|   |-- 01-builder.agent.md
+|   |-- 02-critic.agent.md
+|   |-- 03-housekeeping.agent.md
+|   |-- 04-security.agent.md
+|   |-- 05-prod-readiness.agent.md
+|   `-- 06-gatekeeper.agent.md
 |-- prompts/                      # canonical; published
 |   |-- adopt-existing.prompt.md
 |   |-- gauntlet.prompt.md
@@ -50,12 +50,12 @@ Use `push`, `push it up`, and `push up` for `origin/vibe`. Match `push vibe to m
 |   `-- recover.prompt.md
 |-- .github/                      # exact Copilot mirror; vibe only
 |   |-- agents/
-|   |   |-- 01-builder.md
-|   |   |-- 02-critic.md
-|   |   |-- 03-housekeeping.md
-|   |   |-- 04-security.md
-|   |   |-- 05-prod-readiness.md
-|   |   `-- 06-gatekeeper.md
+|   |   |-- 01-builder.agent.md
+|   |   |-- 02-critic.agent.md
+|   |   |-- 03-housekeeping.agent.md
+|   |   |-- 04-security.agent.md
+|   |   |-- 05-prod-readiness.agent.md
+|   |   `-- 06-gatekeeper.agent.md
 |   `-- prompts/
 |       |-- adopt-existing.prompt.md
 |       |-- gauntlet.prompt.md
@@ -74,10 +74,14 @@ Use `push`, `push it up`, and `push up` for `origin/vibe`. Match `push vibe to m
 |   |-- AGENTS.md
 |   |-- CHECKPOINTS.md
 |   |-- DECISIONS.md
+|   |-- ROOT_AGENTS.md
+|   |-- .gitignore
 |   |-- PROJECT_MANIFEST.md
 |   |-- PROMPT_JOURNAL.md
 |   `-- smoke.sh
 |-- scripts/
+|   |-- heavy-run.ps1
+|   |-- heavy-run.sh
 |   |-- sync-copilot-mirror.sh
 |   `-- verify-recovery.sh
 |-- CHANGELOG.md
@@ -91,10 +95,11 @@ Use `push`, `push it up`, and `push up` for `origin/vibe`. Match `push vibe to m
 Bootstrap this repository with the Vibe Coding Playbook from:
 https://github.com/jStevie/vibe-playbook
 
-1. Copy the source repo's `bootstrap/AGENTS.md` to this app's root as `AGENTS.md`; this app-root file remains vibe-only.
+1. Use `bootstrap/AGENTS.md` only to auto-start adoption. The workflow copies `templates/ROOT_AGENTS.md` into `.vibe/` and installs it as the lean root pointer; if a human `AGENTS.md` exists, append only the `VIBE-PLAYBOOK` block.
 2. Copy the source repo's `templates/` contents into this app's `.vibe/`.
    Move/copy `.vibe/smoke.sh` to `scripts/smoke.sh`.
 3. Copy the source repo's canonical `agents/` and `prompts/` into the app's `.github/agents/` and `.github/prompts/` folders for Copilot. Other models can read the same Markdown directly from the canonical folders.
+   Copy `scripts/heavy-run.sh` and `scripts/heavy-run.ps1` into the app's `scripts/` unless already present.
 4. Inspect this app's real files, configuration, scripts, and git state. Fill `.vibe/PROJECT_MANIFEST.md` with evidenced facts only. Never invent commands, architecture, invariants, risks, or setup details; mark anything unavailable `UNVERIFIED`.
 5. Ask me for `scale_tier` only if `niche | growth | enterprise` is genuinely unclear. Do not ask unrelated setup questions.
 6. Run `git switch vibe` or create/push it from the verified baseline. Do not create per-session branches.
@@ -116,6 +121,8 @@ https://github.com/jStevie/vibe-playbook
 | `push to main` | Save and then release | Pushes `vibe` first, halts on failure, then promotes clean `main`; permission denial routes to a confirmed PR fallback. |
 | `push` / `push it up` / `push up` | Save completed work on the persistent branch | Pushes to `origin/vibe`; on denial, preserve work and use a confirmed fork/PR or other non-destructive contribution option. |
 | `promote` | Release verified work | Runs pre-flight checks, squashes to clean `main`, strips `.vibe/` and scratch files, tags, then returns to `vibe`. |
+
+Wrap heavy builds, full suites, compilers, Docker, and Playwright commands with `scripts/heavy-run.sh` or `scripts/heavy-run.ps1`. Light planning, edits, and reviews remain parallel. For frontend work, lock visuals with optional `design.md` or `.vibe/DESIGN_SYSTEM.md`; `.vibe/captures/` is gitignored.
 
 ## Permission-Safe Contribution Fallback
 

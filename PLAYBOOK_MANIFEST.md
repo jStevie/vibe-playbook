@@ -14,6 +14,7 @@ Reusable controls for AI-assisted implementation without turning `main` into an 
 | `AGENTS.md` | Published maintainer bootstrap for this framework. |
 | `bootstrap/AGENTS.md` | Copy to a downstream app root as vibe-only bootstrap fluff. |
 | `templates/` | Copy to an app's `.vibe/` directory on `vibe`. |
+| `templates/ROOT_AGENTS.md` | Thin root pointer or delimited block installed on app `vibe`. |
 | `agents/` | Canonical, model-neutral Builder and review agents. |
 | `prompts/` | Canonical, model-neutral workflow prompts. |
 | `.github/agents/` + `.github/prompts/` | Exact Copilot mirrors retained on `vibe` only. |
@@ -25,9 +26,10 @@ Reusable controls for AI-assisted implementation without turning `main` into an 
 1. Use the persistent `vibe` branch; never create a per-session branch.
 2. Copy `templates/` into the app's `.vibe/` and copy `agents/` plus `prompts/` into the app's `.github/` adapter folders when Copilot auto-discovery is wanted.
 3. Replace template placeholders, choose `niche`, `growth`, or `enterprise`, and pin setup commands.
-4. Copy `bootstrap/AGENTS.md` to become the app root `AGENTS.md`; keep both root and `.vibe/` AGENTS files under 80 lines and exclude the app root file from app `main`.
+4. Optionally copy `bootstrap/AGENTS.md` to auto-start adoption, then install `templates/ROOT_AGENTS.md` as the lean app root pointer. Human root instructions are preserved with the delimited block.
 5. Add `.env.example`, fail-loud startup environment validation, and pinned dependencies before building.
-6. Read `.vibe/AGENTS.md` and `.vibe/PROJECT_MANIFEST.md` at the start of every task.
+6. Copy `scripts/heavy-run.sh` and `scripts/heavy-run.ps1`; serialize heavy commands through the machine-wide `~/.vibe-heavy-lock`.
+7. Read `.vibe/AGENTS.md` and `.vibe/PROJECT_MANIFEST.md` at the start of every task.
 
 ## Branch Contract
 
@@ -42,6 +44,8 @@ Reusable controls for AI-assisted implementation without turning `main` into an 
 - Playbook-repo promotion verifies the exact Copilot mirror, then strips `.github/` and `.playbook/` plus stray `.vibe/`, temporary test/scratch artifacts, and OS/editor noise (`.DS_Store`, `Thumbs.db`, swap/backup files). It preserves framework root `AGENTS.md`, `agents/`, `prompts/`, `bootstrap/`, `templates/`, `README.md`, `PLAYBOOK_MANIFEST.md`, and `CHANGELOG.md` on `main`.
 
 `AGENTS.md` auto-loading is tool-dependent. Keep explicit bootstrap prompts as the portable fallback.
+
+Stage/commit explicit paths only, never `git add -A` or bare `git commit`, and use targeted inspected restores for rollback. Destructive production migrations, force-pushes, and check bypass flags are human-only. For frontend projects, lock optional visual guidance in `design.md` or `.vibe/DESIGN_SYSTEM.md` and ignore `.vibe/captures/`.
 
 `.vibe/CHECKPOINTS.md` is append-only and remains on `vibe`; `PROMOTE` strips it with the rest of `.vibe/`.
 
