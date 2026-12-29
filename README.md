@@ -23,9 +23,9 @@ On `vibe`, summarize the current constraints and conventions. Keep `templates/` 
 ```text
 Work in this app repository. The canonical playbook source is https://github.com/jStevie/vibe-playbook, branch `main`; its portable assets are `templates/`, `agents/`, and `prompts/`. Do not expect `.github/` or `.playbook/` at that source because those are vibe-only framework folders.
 
-If this app has no `.vibe/` yet, load `prompts/adopt-existing.prompt.md` from that source and follow it to install `.vibe/` and persistent `vibe`; for Copilot, copy canonical `agents/` and `prompts/` into this app's `.github/agents/` and `.github/prompts/`; for other tools, read/load the canonical Markdown directly. If `.vibe/` already exists, read `.vibe/AGENTS.md`, `.vibe/PROJECT_MANIFEST.md`, and recent `.vibe/PROMPT_JOURNAL.md` entries. Use gradual conformance: apply `PLAN:` / `BUILD:` / `GAUNTLET:` only to new or modified slices and record untouched legacy issues as known debt.
+If this app has no `.vibe/` yet, load `prompts/adopt-existing.prompt.md` from that source and follow it to inventory and preserve project-owned instruction files, install `.vibe/`, and create persistent `vibe`; for Copilot, copy canonical `agents/` and `prompts/` into this app's `.github/agents/` and `.github/prompts/`; for other tools, read/load the canonical Markdown directly. If `.vibe/` already exists, read project-owned and directory-local instructions first, then `.vibe/AGENTS.md`, `.vibe/PROJECT_MANIFEST.md`, and recent `.vibe/PROMPT_JOURNAL.md`. Use gradual conformance and escalate direct rule conflicts through `.vibe/DECISIONS.md` instead of silently choosing.
 
-Use `push`, `push it up`, and `push up` for `origin/vibe`. Match `push vibe to main` before the default push, and match `push to main` first so it saves/pushes `vibe` before promotion. After any promotion, defluff `main`, return with `git switch vibe`, halt on dirty-tree failure, and verify the final branch is `vibe`.
+Use `push`, `push it up`, and `push up` for `origin/vibe`. Match `push vibe to main` before the default push, and match `push to main` first so it saves/pushes `vibe` before promotion. After any promotion, defluff `main`, return with `git switch vibe`, halt on dirty-tree failure, and verify the final branch is `vibe`. On permission denial, preserve local work, never force-push, and follow the confirmed PR/fork/patch fallback.
 ```
 
 ## Repository Layout
@@ -34,12 +34,12 @@ Use `push`, `push it up`, and `push up` for `origin/vibe`. Match `push vibe to m
 .
 |-- AGENTS.md                     # framework maintainer bootstrap; main + vibe
 |-- agents/                       # canonical; published
-|   |-- 01-builder.md
-|   |-- 02-critic.md
-|   |-- 03-housekeeping.md
-|   |-- 04-security.md
-|   |-- 05-prod-readiness.md
-|   `-- 06-gatekeeper.md
+|   |-- 01-builder.agent.md
+|   |-- 02-critic.agent.md
+|   |-- 03-housekeeping.agent.md
+|   |-- 04-security.agent.md
+|   |-- 05-prod-readiness.agent.md
+|   `-- 06-gatekeeper.agent.md
 |-- prompts/                      # canonical; published
 |   |-- adopt-existing.prompt.md
 |   |-- gauntlet.prompt.md
@@ -50,12 +50,12 @@ Use `push`, `push it up`, and `push up` for `origin/vibe`. Match `push vibe to m
 |   `-- recover.prompt.md
 |-- .github/                      # exact Copilot mirror; vibe only
 |   |-- agents/
-|   |   |-- 01-builder.md
-|   |   |-- 02-critic.md
-|   |   |-- 03-housekeeping.md
-|   |   |-- 04-security.md
-|   |   |-- 05-prod-readiness.md
-|   |   `-- 06-gatekeeper.md
+|   |   |-- 01-builder.agent.md
+|   |   |-- 02-critic.agent.md
+|   |   |-- 03-housekeeping.agent.md
+|   |   |-- 04-security.agent.md
+|   |   |-- 05-prod-readiness.agent.md
+|   |   `-- 06-gatekeeper.agent.md
 |   `-- prompts/
 |       |-- adopt-existing.prompt.md
 |       |-- gauntlet.prompt.md
@@ -74,10 +74,14 @@ Use `push`, `push it up`, and `push up` for `origin/vibe`. Match `push vibe to m
 |   |-- AGENTS.md
 |   |-- CHECKPOINTS.md
 |   |-- DECISIONS.md
+|   |-- ROOT_AGENTS.md
+|   |-- .gitignore
 |   |-- PROJECT_MANIFEST.md
 |   |-- PROMPT_JOURNAL.md
 |   `-- smoke.sh
 |-- scripts/
+|   |-- heavy-run.ps1
+|   |-- heavy-run.sh
 |   |-- sync-copilot-mirror.sh
 |   `-- verify-recovery.sh
 |-- CHANGELOG.md
@@ -91,11 +95,12 @@ Use `push`, `push it up`, and `push up` for `origin/vibe`. Match `push vibe to m
 Bootstrap this repository with the Vibe Coding Playbook from:
 https://github.com/jStevie/vibe-playbook
 
-1. Copy the source repo's `bootstrap/AGENTS.md` to this app's root as `AGENTS.md`; this app-root file remains vibe-only.
+1. Use `bootstrap/AGENTS.md` only to auto-start adoption. The workflow copies `templates/ROOT_AGENTS.md` into `.vibe/` and installs it as the lean root pointer; if a human `AGENTS.md` exists, append only the `VIBE-PLAYBOOK` block.
 2. Copy the source repo's `templates/` contents into this app's `.vibe/`.
    Move/copy `.vibe/smoke.sh` to `scripts/smoke.sh`.
 3. Copy the source repo's canonical `agents/` and `prompts/` into the app's `.github/agents/` and `.github/prompts/` folders for Copilot. Other models can read the same Markdown directly from the canonical folders.
-4. Inspect this app's real files, configuration, scripts, and git state. Fill `.vibe/PROJECT_MANIFEST.md` with evidenced facts only. Never invent commands, architecture, invariants, risks, or setup details; mark anything unavailable `UNVERIFIED`.
+   Copy `scripts/heavy-run.sh` and `scripts/heavy-run.ps1` into the app's `scripts/` unless already present.
+4. Inventory project instruction files and inspect this app's real files, configuration, scripts, and git state. Preserve project-owned guidance and record source paths/scopes in `.vibe/PROJECT_MANIFEST.md`; never invent facts, and mark anything unavailable `UNVERIFIED`.
 5. Ask me for `scale_tier` only if `niche | growth | enterprise` is genuinely unclear. Do not ask unrelated setup questions.
 6. Run `git switch vibe` or create/push it from the verified baseline. Do not create per-session branches.
 7. Read `.vibe/AGENTS.md` after bootstrap, then report created files, unverified fields, current branch, and exact verification performed.
@@ -112,10 +117,16 @@ https://github.com/jStevie/vibe-playbook
 | `RECOVER:` | A crash, loop failure, or interrupted action occurs | Inspects Git/worktree/checkpoint state, reruns safe recorded verification, and recommends a non-destructive resume path. |
 | `CHECKPOINT:` | Starting a meaningful AI action | Records a human-readable action label and starting hash for all action micro-commits. |
 | `UNDO:` | Reverting one completed named action | Shows recent actions, asks for confirmation, and reverts the full range in one commit; conflicts halt and are listed. |
-| `push vibe to main` | Release the current saved `vibe` state | Defluffs and pushes clean `main`, then switches back to `vibe`. |
-| `push to main` | Save and then release | Pushes `vibe` first, halts on failure, then promotes clean `main` and switches back to `vibe`. |
-| `push` / `push it up` / `push up` | Save completed work on the persistent branch | Verifies and commits code plus `.vibe/` context to `origin/vibe`; use only after excluding the two `main` routes above. |
+| `push vibe to main` | Release the current saved `vibe` state | Defluffs and pushes clean `main`, then switches back to `vibe`; permission denial routes to a confirmed PR fallback. |
+| `push to main` | Save and then release | Pushes `vibe` first, halts on failure, then promotes clean `main`; permission denial routes to a confirmed PR fallback. |
+| `push` / `push it up` / `push up` | Save completed work on the persistent branch | Pushes to `origin/vibe`; on denial, preserve work and use a confirmed fork/PR or other non-destructive contribution option. |
 | `promote` | Release verified work | Runs pre-flight checks, squashes to clean `main`, strips `.vibe/` and scratch files, tags, then returns to `vibe`. |
+
+Wrap heavy builds, full suites, compilers, Docker, and Playwright commands with `scripts/heavy-run.sh` or `scripts/heavy-run.ps1`. Light planning, edits, and reviews remain parallel. For frontend work, lock visuals with optional `design.md` or `.vibe/DESIGN_SYSTEM.md`; `.vibe/captures/` is gitignored.
+
+## Permission-Safe Contribution Fallback
+
+Direct push remains the first attempt. On permission or branch-protection failure, never force-push or bypass controls. Prefer a confirmed writable fork/remote PR and report its URL, base, head, commit SHA, and verification status. If no PR path exists, ask before choosing fork + PR, fork + issue marked **informal contribution**, `git format-patch`/patch export, maintainer-ready summary, or stop. Creating a fork, publishing publicly, opening an issue/PR, or attaching private files always requires confirmation. If no route is accepted, report `CONTRIBUTION UNAVAILABLE` with the exact error and preserve all local work.
 
 ## Copy-Paste Prompts for Using `.vibe/` During a Session
 

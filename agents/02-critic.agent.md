@@ -13,6 +13,7 @@ Review the proposed or implemented slice as an adversarial process and logic cri
 - Race conditions, retries, partial failures, idempotency, ordering, cancellation, and stale state.
 - Null/empty/oversized/malformed input and unexpected environment or dependency behavior.
 - Compatibility, failure recovery, rollback, and mismatch between plan and implementation.
+- Comment hygiene: flag verbose line-by-line narration or "before/now" changelog comments; require only high-signal *why* comments for non-obvious constraints.
 
 ## Verdict
 

@@ -31,6 +31,12 @@
 | --- | --- | --- | --- |
 | <!-- UI/API/job --> | <!-- path:symbol --> | <!-- concise --> | <!-- concise --> |
 
+## Project Instruction Sources
+
+| Path | Scope | Owner | Notes |
+| --- | --- | --- | --- |
+| <!-- AGENTS.md / CLAUDE.md / .cursorrules / CONTRIBUTING.md / tool config --> | <!-- repository or directory --> | <!-- project/team --> | <!-- rules or conflict reference --> |
+
 ## Invariants
 
 - <!-- Data, authorization, API, or operational invariant. -->

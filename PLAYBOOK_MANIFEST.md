@@ -14,6 +14,7 @@ Reusable controls for AI-assisted implementation without turning `main` into an 
 | `AGENTS.md` | Published maintainer bootstrap for this framework. |
 | `bootstrap/AGENTS.md` | Copy to a downstream app root as vibe-only bootstrap fluff. |
 | `templates/` | Copy to an app's `.vibe/` directory on `vibe`. |
+| `templates/ROOT_AGENTS.md` | Thin root pointer or delimited block installed on app `vibe`. |
 | `agents/` | Canonical, model-neutral Builder and review agents. |
 | `prompts/` | Canonical, model-neutral workflow prompts. |
 | `.github/agents/` + `.github/prompts/` | Exact Copilot mirrors retained on `vibe` only. |
@@ -25,9 +26,12 @@ Reusable controls for AI-assisted implementation without turning `main` into an 
 1. Use the persistent `vibe` branch; never create a per-session branch.
 2. Copy `templates/` into the app's `.vibe/` and copy `agents/` plus `prompts/` into the app's `.github/` adapter folders when Copilot auto-discovery is wanted.
 3. Replace template placeholders, choose `niche`, `growth`, or `enterprise`, and pin setup commands.
-4. Copy `bootstrap/AGENTS.md` to become the app root `AGENTS.md`; keep both root and `.vibe/` AGENTS files under 80 lines and exclude the app root file from app `main`.
+4. Optionally copy `bootstrap/AGENTS.md` to auto-start adoption, then install `templates/ROOT_AGENTS.md` as the lean app root pointer. Human root instructions are preserved with the delimited block.
 5. Add `.env.example`, fail-loud startup environment validation, and pinned dependencies before building.
-6. Read `.vibe/AGENTS.md` and `.vibe/PROJECT_MANIFEST.md` at the start of every task.
+6. Copy `scripts/heavy-run.sh` and `scripts/heavy-run.ps1`; serialize heavy commands through the machine-wide `~/.vibe-heavy-lock`.
+7. Read `.vibe/AGENTS.md` and `.vibe/PROJECT_MANIFEST.md` at the start of every task.
+
+Project-owned root and directory-local instructions govern architecture and implementation conventions. Playbook evidence, security, Git-safety, and human-only boundaries remain mandatory; unresolved direct conflicts are recorded in `.vibe/DECISIONS.md` and escalated to the project owner.
 
 ## Branch Contract
 
@@ -43,11 +47,15 @@ Reusable controls for AI-assisted implementation without turning `main` into an 
 
 `AGENTS.md` auto-loading is tool-dependent. Keep explicit bootstrap prompts as the portable fallback.
 
+Stage/commit explicit paths only, never `git add -A` or bare `git commit`, and use targeted inspected restores for rollback. Destructive production migrations, force-pushes, and check bypass flags are human-only. For frontend projects, lock optional visual guidance in `design.md` or `.vibe/DESIGN_SYSTEM.md` and ignore `.vibe/captures/`.
+
 `.vibe/CHECKPOINTS.md` is append-only and remains on `vibe`; `PROMOTE` strips it with the rest of `.vibe/`.
 
 Claims without exact command/output or inspected `file:line` evidence are `UNVERIFIED`. Set `scale_tier` to `niche`, `growth`, or `enterprise`; use bounded `SPIKE:` work for uncertainty. The six-agent gauntlet has a 2-remediation-cycle cap and a documented sequential fallback when parallel invocation is unavailable.
 
 Natural-language route order: `push to main` saves/pushes `vibe` first (halting on failure) and then promotes; `push vibe to main` promotes the existing saved state. Only after those matches, `push`, `push it up`, and `push up` target `origin/vibe`.
+
+If permissions or branch protection block a direct push, preserve local work and never force-push or bypass protection. Use a confirmed authorized fork/writable remote for a PR when possible; otherwise ask before fork + PR, fork + issue marked **informal contribution**, patch export, maintainer summary, or stop. Public fork/PR/issue and private attachment steps require explicit confirmation. No accepted route means `CONTRIBUTION UNAVAILABLE` plus exact error and manual next steps.
 
 ## Update and Prune
 

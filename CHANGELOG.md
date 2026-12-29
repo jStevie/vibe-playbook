@@ -10,6 +10,11 @@
 - Crash-safe `RECOVER:` workflow with non-destructive inspection and focused verification.
 - Always-on proportional repository and authoritative external research discipline.
 - Published framework-root and app-root `AGENTS.md` bootstrap strategy; app copies stay vibe-only.
+- Permission-safe PR, fork/issue, patch, and maintainer-message contribution fallbacks.
+- Root AGENTS pointer bootstrap with clean promotion stripping.
+- Machine-wide heavy-command lock helpers, explicit-path Git safety, comment hygiene, and irreversible-action guards.
+- Copilot-native `.agent.md` agent filenames and optional frontend design/capture discipline.
+- Project instruction discovery, scoped inventory, precedence, and conflict escalation.
 
 ## [1.0.0] - 2026-12-29
 

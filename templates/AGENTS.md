@@ -7,11 +7,19 @@
 3. State the target slice, acceptance criteria, and verification command before editing.
 4. After a crash or interrupted loop, run `RECOVER:` before editing; preserve dirty work and never infer completion from chat history.
 
+## Instruction Precedence
+
+- Read project-owned and directory-local instructions before playbook guidance; they govern architecture, conventions, and business rules.
+- Playbook evidence, security, Git-safety, and human-only boundaries remain mandatory.
+- Never silently choose between conflicting instructions. Record options in `.vibe/DECISIONS.md` and ask the project owner.
+
 ## Non-Negotiables
 
 - **Evidence:** Never claim tests pass, endpoints exist, or changes are safe without the exact command run or file/symbol inspected. Otherwise write `UNVERIFIED`.
 - **Scope:** Implement the smallest complete vertical slice. Avoid unrelated refactors and speculative abstractions.
 - **Git:** All active work and `.vibe/` context stay on `vibe`. `main` stays pristine and deployable.
+- **Staging:** Stage `git add <paths>` and commit `git commit -m "..." -- <paths>` only for reviewed paths; never use `git add -A` or bare `git commit`.
+- **Rollback:** Inspect diffs first; use targeted `git restore --staged -- <paths>` / `git restore --worktree -- <paths>` and preserve parallel edits. Never use `git checkout <path>` or blanket restore/reset.
 - **Environment:** Maintain `.env.example`; validate required environment values and fail loudly at startup.
 - **Dependencies:** Pin direct dependencies. Do not silently upgrade or add packages.
 - **Data:** Ship backward-compatible, expand-before-contract schema migrations. Never claim a migration is safe without evidence.
@@ -26,6 +34,11 @@
 - Reconcile external guidance with repository evidence and cite exact files, commands, or sources.
 - Mark unsupported or unperformed work `UNVERIFIED`.
 - Never send repository code, secrets, credentials, PII, or private context to external services.
+
+## Resource and UI Locks
+
+- Wrap heavy builds, full test suites, compilers, Docker, and Playwright commands with `scripts/heavy-run.sh` or `scripts/heavy-run.ps1`; the shared `~/.vibe-heavy-lock` uses PID liveness and a 15-minute TTL so light work stays parallel.
+- For frontend work, use `design.md` or `.vibe/DESIGN_SYSTEM.md` as an optional locked visual reference and keep `.vibe/captures/` gitignored.
 
 ## Build Loop
 
@@ -53,6 +66,7 @@ Before changes to auth, secrets, persistence, public APIs, or migrations:
 2. Define compatibility and rollback behavior.
 3. Use reversible or additive changes first.
 4. Record rollback notes in the task result and manifest.
+5. Never run destructive production migrations, force-pushes, or check-bypass flags such as `--no-verify`; hand them to the human owner.
 
 ## Definition of Done
 

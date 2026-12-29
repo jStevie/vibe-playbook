@@ -11,7 +11,9 @@ Audit the slice for clean, maintainable delivery.
 
 - Zero dead code, unused imports/config, duplicate logic, debug residue, or accidental scratch files.
 - Minimal diff: no unrelated refactor, formatting churn, generated noise, or speculative abstraction.
+- Staging uses `git add <paths>` and `git commit ... -- <paths>` only; no `git add -A`, bare `git commit`, `git checkout <path>`, blanket restore/reset, or unscoped rollback.
 - Consistent naming, layout, error handling, tests, and existing conventions.
+- Enforce conformance on new and modified files; do not block untouched legacy code merely because it predates playbook conventions.
 - Pinned dependency changes with explicit purpose and lockfile consistency.
 - `.vibe/PROJECT_MANIFEST.md` reflects commands, architecture, invariants, risks, rollback, and progress.
 - Completed tasks have a concise `.vibe/PROMPT_JOURNAL.md` entry; durable choices are in `DECISIONS.md`.
