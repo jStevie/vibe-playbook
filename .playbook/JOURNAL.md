@@ -16,3 +16,5 @@
 ## 2026-12-29 - Push Trigger Aliases
 
 - Added `push it up` and `push up` as aliases for the default `origin/vibe` push workflow, evaluated after `push to main` and `push vibe to main` to prevent promotion-shadowing.
+- Defined `vibe-playbook` janitorial defluff: remove runtime/scratch/editor noise while preserving the framework files on `main`.
+- Added distinct maintainer and app-development session starters in `README.md`, including adoption, gradual conformance, promotion routing, and final `vibe` return.

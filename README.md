@@ -6,12 +6,22 @@ A modular operating model for strict AI-assisted coding: active work and `.vibe/
 
 The branch and `.vibe/` stripping model is for apps using this playbook. This `vibe-playbook` framework repository stays on `main` and commits directly there.
 
-## Session Opener for Extending This Playbook
+## Session Starters
+
+### Playbook Development / Maintainer Opener
 
 ```text
 Before editing this playbook, read `.playbook/ORIGIN_SPEC.md`, `.playbook/DECISIONS.md`, the latest entries in `.playbook/JOURNAL.md`, `PLAYBOOK_MANIFEST.md`, and `CHANGELOG.md`.
 
-Summarize the current constraints and conventions. Keep `templates/` free of playbook-only meta-notes, and keep `vibe-playbook` itself on direct `main` commits with no `PROMOTE` stripping. Then ask which rule, agent, or prompt is being adapted, and wait for that answer before editing files.
+Summarize the current constraints and conventions. Keep `templates/` free of playbook-only meta-notes. Keep `vibe-playbook` on direct `main` commits, applying only its janitorial defluff rule rather than app `PROMOTE` stripping. Confirm which rule, agent, or prompt is in scope before editing files.
+```
+
+### App Development / Adoption Opener
+
+```text
+For an existing app, follow `.github/prompts/adopt-existing.prompt.md`; for an initialized app, read `.vibe/AGENTS.md`, `.vibe/PROJECT_MANIFEST.md`, and recent `.vibe/PROMPT_JOURNAL.md` entries. Use gradual conformance: apply `PLAN:` / `BUILD:` / `GAUNTLET:` to new or modified slices and record untouched legacy issues as known debt, not an adoption blocker.
+
+Use `push`, `push it up`, and `push up` for `origin/vibe`. Match `push vibe to main` before the default push, and match `push to main` first so it saves/pushes `vibe` before promotion. After any promotion, defluff `main`, return with `git switch vibe`, halt on dirty-tree failure, and verify the final branch is `vibe`.
 ```
 
 ## Repository Layout
@@ -48,8 +58,6 @@ Summarize the current constraints and conventions. Keep `templates/` free of pla
 |-- PLAYBOOK_MANIFEST.md
 `-- README.md
 ```
-
-For an existing project rather than a new app, use `.github/prompts/adopt-existing.prompt.md` to adopt the workflow gradually without rewriting `main`.
 
 ## Bootstrap Prompt (Copy-Paste Into Any App)
 
