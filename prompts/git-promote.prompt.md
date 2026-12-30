@@ -20,7 +20,7 @@ Run the release `PROMOTE` workflow. Stop on any failed or `UNVERIFIED` required 
 - Create/update `dev` only through the explicit dev promotion routes below, unless `dev` already exists and the main promotion must use it as the integration gate.
 - `dev` is a clean, deployable/integration-testable branch with no `.vibe/`, app-root Vibe Playbook `AGENTS.md`, playbook-copied `.github/agents/` or `.github/prompts/`, sandbox, scratch, logs, or local state.
 - Apply the same defluff rules to `dev` and `main`. Preserve real app `.github/workflows/` and app-owned configuration.
-- Never force-push or rewrite shared `dev`/`main`; halt on divergence that requires history rewrite.
+- Force-push or shared-history rewrite defaults to a `PLAYBOOK BOUNDARY`; proceed only after exact approval naming source SHA, target branch, destination SHA, and history loss risk.
 
 ## Promote
 
@@ -49,7 +49,9 @@ For `push to main`:
 
 If direct `origin/vibe` or `origin/main` push is denied, use the permission-safe fallback in `prompts/git-push.prompt.md`: preserve local work, never force-push or bypass protection, prefer a confirmed fork/writable-remote PR, and otherwise ask about fork + issue marked **informal contribution**, `git format-patch`/patch export, maintainer-ready summary, or stop without publishing.
 
-When a PR is opened, report PR URL, base, head, commit SHA, and verification status. Require explicit human confirmation before any fork, public publication, PR/issue, or sensitive/private attachment. If no route is accepted, report `CONTRIBUTION UNAVAILABLE` with the exact error and keep local work intact.
+When a PR is opened, report PR URL, base, head, commit SHA, and verification status. Require scoped confirmation before any fork, public publication, PR/issue, or sensitive/private attachment. Use the `PLAYBOOK BOUNDARY` format and record why the playbook pauses, concrete risks, alternatives, and exact approval needed. If no route is accepted, report `CONTRIBUTION UNAVAILABLE` with the exact error and keep local work intact.
+
+Dirty-tree, branch-divergence, production-action, check-bypass, or non-default `dev` changes are overridable playbook defaults only after exact approval. Platform security, authorization, privacy, and legal boundaries remain non-overridable.
 
 Prefer a throwaway index/worktree technique for constructing `main`; do not merge noisy `vibe` history or leak flavor-only files.
 

@@ -4,13 +4,20 @@
 
 1. Read `.vibe/PROJECT_MANIFEST.md`, then relevant entries in `.vibe/PROMPT_JOURNAL.md` and `.vibe/DECISIONS.md`.
 2. Confirm the persistent branch is `vibe`. Do not create session branches.
-3. State the slice, acceptance criteria, verification command, and whether Product Architect consultation is required before editing.
-4. After a crash or interrupted loop, run `RECOVER:` before editing; preserve dirty work and never infer completion from chat history.
+3. State the slice, criteria, verification, and architect need; after interruption, run `RECOVER:` and preserve dirty work.
 ## Instruction Precedence
 
 - Read project-owned and directory-local instructions before playbook guidance; they govern architecture, conventions, and business rules.
-- Playbook evidence, security, Git-safety, and human-only boundaries remain mandatory.
+- Clear, specific user direction overrides playbook preferences/defaults; platform security, authorization, privacy, and legal boundaries remain non-overridable.
 - Never silently choose between conflicting instructions. Record options in `.vibe/DECISIONS.md` and ask the project owner.
+
+## Explicit Human Direction
+
+- Playbook limits are pause/escalation defaults, not permanent prohibitions.
+- Clear, scoped user direction overrides playbook defaults; platform security, authorization, privacy, and legal limits do not.
+- Risky action requires: `PLAYBOOK BOUNDARY — ACTION, TARGET, WHY, RISKS / CONCERNS, SAFER ALTERNATIVES, EXACT APPROVAL NEEDED`; generic “continue” is insufficient.
+- Once exact scoped approval is given, proceed without repeating the same playbook gate unless evidence or scope changes.
+- Ambiguous direction requires clarification.
 
 ## Non-Negotiables
 
@@ -29,33 +36,28 @@
 
 ## Research Discipline
 
-- Inspect relevant repository context, neighboring implementations, tests, configuration, and existing conventions before answering or changing behavior.
-- Use external research only for current facts, unfamiliar APIs/dependencies, or an explicit user request; prefer authoritative sources.
-- Reconcile external guidance with repository evidence and cite exact files, commands, or sources.
-- Mark unsupported or unperformed work `UNVERIFIED`.
-- Never send repository code, secrets, credentials, PII, or private context to external services.
+- Inspect relevant code, neighboring implementations, tests, configuration, and conventions; cite exact files/commands.
+- Use external research only when needed; prefer authoritative sources, reconcile with the repo, and mark gaps `UNVERIFIED`.
+- Never send code, secrets, credentials, PII, or private context externally.
 
 ## Resource and UI Locks
 
-- Wrap heavy builds, full test suites, compilers, Docker, and Playwright commands with `scripts/heavy-run.sh` or `scripts/heavy-run.ps1`; the shared `~/.vibe-heavy-lock` uses PID liveness and a 15-minute TTL so light work stays parallel.
-- For frontend work, use `design.md` or `.vibe/DESIGN_SYSTEM.md` as an optional locked visual reference and keep `.vibe/captures/` gitignored.
+- Wrap heavy commands with `scripts/heavy-run.sh` or `.ps1`; `~/.vibe-heavy-lock` serializes heavy work while light tasks remain parallel. For frontend work, lock visuals in `design.md`/`.vibe/DESIGN_SYSTEM.md` and ignore captures.
 
 ## Build Loop
 
-1. Translate the task into Given/When/Then criteria and likely failure cases.
-2. Inspect enough implementation and adjacent tests to preserve invariants.
-3. Make one end-to-end slice: interface, logic, storage, and observable behavior as required.
-4. Run the smallest command that proves the changed behavior, then broader checks when targeted checks pass.
-5. Attach real output, exit status, and command. If not run, mark `UNVERIFIED` with the reason.
+1. Translate the task into Given/When/Then criteria, failure cases, and the smallest complete slice.
+2. Inspect adjacent implementation/tests and preserve invariants.
+3. Verify with the smallest exact command, then broader checks; attach output or mark `UNVERIFIED`.
+4. Keep checkpoint/journal evidence sufficient for `RECOVER:`.
+5. Make user-visible work reproducible in demo mode with smoke/workflow evidence.
 6. Hand off to Critic, Housekeeping, Security, Prod-Readiness, and Gatekeeper.
-7. If work is interrupted, keep an active checkpoint and enough journal evidence for `RECOVER:` to identify the last verified state.
-8. Make user-visible slices reproducible in the demo instance and record exact smoke/workflow benchmark evidence.
 
 ## Gauntlet
 
 - Reviews run independently and cite `file:line`.
 - Verdicts are `PASS`, `PASS WITH NITS`, or `BLOCK`; only evidence-backed findings qualify.
-- Maximum **2 remediation cycles**. After that, stop and escalate with unresolved findings.
+- Maximum **2 remediation cycles** by default. After that, escalate; a third cycle requires exact scoped approval.
 - Gatekeeper verifies acceptance criteria and checks rollback notes for auth, secrets, or schema changes.
 - Gatekeeper updates `.vibe/PROJECT_MANIFEST.md` and appends `.vibe/PROMPT_JOURNAL.md` after completion.
 - Request Product Architect for blocking architecture ambiguity; it advises and never implements.
@@ -68,12 +70,9 @@ Before changes to auth, secrets, persistence, public APIs, or migrations:
 2. Define compatibility and rollback behavior.
 3. Use reversible or additive changes first.
 4. Record rollback notes in the task result and manifest.
-5. Never run destructive production migrations, force-pushes, or check-bypass flags such as `--no-verify`; hand them to the human owner.
+5. Destructive production migrations, force-pushes, and check-bypass flags require the explicit approval gate above; never infer it from task urgency.
 
 ## Definition of Done
 
-- Given/When/Then criteria are verified with cited evidence.
-- Required configuration and dependency changes are explicit.
-- No blocking gauntlet findings remain.
-- Manifest progress and invariant changes are current.
-- Unverified checks are clearly labeled; no success-shaped fallback is allowed.
+- Criteria are verified with cited evidence; configuration, dependencies, manifest, and invariants are current.
+- No unresolved blocking findings remain, and every gap is `UNVERIFIED`; no success-shaped fallback is allowed.

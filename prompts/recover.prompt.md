@@ -35,4 +35,6 @@ RECOMMENDED: one choice and why
 - Prefer continuing the active action from its last verified commit plus preserved working-tree changes when the diffs are coherent and attributable.
 - If recorded evidence and the working tree disagree, stop and ask the human to choose among preserving/saving work, resolving a documented conflict, re-running verification, or reverting a recorded action.
 - Never resume from an unverified commit as if it were safe.
-- Ask for confirmation before any destructive or state-changing recovery step. Then apply the normal `BUILD:` or `GAUNTLET:` workflow and update the active checkpoint/journal with the recovery outcome.
+- For any destructive or state-changing recovery step, issue a `PLAYBOOK BOUNDARY` naming action, target paths/commit/branch, reason, risks, alternatives, and exact approval needed. After scoped approval, proceed without repeating the same gate and update the checkpoint/journal.
+
+No approval overrides platform security, authorization, privacy, or legal boundaries.

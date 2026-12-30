@@ -30,7 +30,9 @@ If a reviewer cannot reach a verdict because architecture is ambiguous, request 
 1. Consolidate deduplicated BLOCK findings.
 2. Builder fixes the smallest sufficient change and reruns verification.
 3. Repeat the review round once, at most.
-4. Stop and escalate after **2 remediation cycles** if any BLOCK remains.
+4. After **2 remediation cycles**, escalate with a `PLAYBOOK BOUNDARY`; continue to cycle 3 only with exact scoped approval identifying remaining BLOCKs and accepted risk.
+
+No approval overrides platform security, authorization, privacy, or legal boundaries.
 
 ## Gate
 
