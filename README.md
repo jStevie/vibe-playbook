@@ -8,6 +8,8 @@ The branch and `.vibe/` stripping model is for apps using this playbook. This `v
 
 Auto-loading of `AGENTS.md` is tool-dependent. The framework root `AGENTS.md` is retained on `main`; downstream apps copy `bootstrap/AGENTS.md` to become the app root `AGENTS.md`, keep that app file on `vibe`, and strip it from app `main`. Explicit prompts remain the portable fallback.
 
+Clear user direction overrides playbook defaults. For risky actions, the playbook pauses with a `PLAYBOOK BOUNDARY` explaining the exact action, target, rationale, risks, safer alternatives, and scoped approval required. After exact approval, it proceeds without repeating the same gate. Platform security, authorization, privacy, and legal limits remain non-overridable.
+
 ## Session Starters
 
 ### Playbook Development / Maintainer Opener

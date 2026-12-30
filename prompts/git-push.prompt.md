@@ -22,10 +22,12 @@ Never push this workflow directly to `dev` or `main`.
 
 If `git push origin vibe` is denied by permissions or branch protection:
 
-1. Preserve the local commit/worktree. Do not force-push, bypass protection, or retry destructively.
+1. Preserve the local commit/worktree. Force-push, protection bypass, or destructive retry requires a `PLAYBOOK BOUNDARY` with exact branch/SHA, impact, alternatives, and scoped approval.
 2. Detect an authorized fork or writable remote. With explicit human confirmation, push there and open a PR against the intended base branch; report PR URL, base, head, commit SHA, and verification status.
 3. If no writable path exists, ask the human to choose: fork + PR, fork + issue marked **informal contribution**, `git format-patch`/patch export, maintainer-ready summary, or stop without publishing.
-4. Require explicit confirmation before creating a fork, publishing repository content, opening a PR/issue, or attaching sensitive/private files.
+4. Require scoped confirmation before creating a fork, publishing repository content, opening a PR/issue, or attaching sensitive/private files; after approval, do not repeat the same gate.
 5. If no option is accepted, report `CONTRIBUTION UNAVAILABLE`, cite the exact permission/error output and manual next steps, and keep all local work intact.
 
 A fork + issue is review material, not a pull request.
+
+No approval overrides platform security, authorization, privacy, or legal boundaries.

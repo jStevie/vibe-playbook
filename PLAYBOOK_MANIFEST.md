@@ -50,6 +50,8 @@ Project-owned root and directory-local instructions govern architecture and impl
 
 `AGENTS.md` auto-loading is tool-dependent. Keep explicit bootstrap prompts as the portable fallback.
 
+Clear, specific user direction overrides playbook workflow defaults. Platform security, authorization, privacy, and legal boundaries are non-overridable. Risky playbook-gated actions require a structured `PLAYBOOK BOUNDARY` identifying action, target, reason, risks, alternatives, and exact scoped approval; exact approval satisfies the gate.
+
 Stage/commit explicit paths only, never `git add -A` or bare `git commit`, and use targeted inspected restores for rollback. Destructive production migrations, force-pushes, and check bypass flags are human-only. For frontend projects, lock optional visual guidance in `design.md` or `.vibe/DESIGN_SYSTEM.md` and ignore `.vibe/captures/`.
 
 `.vibe/CHECKPOINTS.md` is append-only and remains on `vibe`; `PROMOTE` strips it with the rest of `.vibe/`.
