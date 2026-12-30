@@ -14,6 +14,14 @@ Run the release `PROMOTE` workflow. Stop on any failed or `UNVERIFIED` required 
 5. Verify Given/When/Then criteria and rollback notes for auth, secrets, or schema.
 6. Confirm `.env.example`, fail-loud env validation, pinned dependencies, and migration compatibility.
 
+## Clean Integration Branch Rules
+
+- `dev` is optional and is never created by ordinary `push` or direct `push to main` when absent.
+- Create/update `dev` only through the explicit dev promotion routes below, unless `dev` already exists and the main promotion must use it as the integration gate.
+- `dev` is a clean, deployable/integration-testable branch with no `.vibe/`, app-root Vibe Playbook `AGENTS.md`, playbook-copied `.github/agents/` or `.github/prompts/`, sandbox, scratch, logs, or local state.
+- Apply the same defluff rules to `dev` and `main`. Preserve real app `.github/workflows/` and app-owned configuration.
+- Never force-push or rewrite shared `dev`/`main`; halt on divergence that requires history rewrite.
+
 ## Promote
 
 1. Choose the intended release version only after pre-flight.
@@ -24,6 +32,20 @@ Run the release `PROMOTE` workflow. Stop on any failed or `UNVERIFIED` required 
 6. After all required pushes succeed, always run `git switch vibe`. If dirty state prevents switching, halt the workflow, preserve and list the dirty/conflicting files plus required cleanup, and report that the final branch is still `main`; do not continue or report success.
 7. Run `git branch --show-current` and require the exact output `vibe`.
 8. Report commit, tag, commands, outputs, and final branch `vibe`.
+
+For `push to dev`:
+
+1. Use the saved/pushed `origin/vibe` release for `push to dev`; `push vibe to dev` may promote the already-saved `vibe`.
+2. Detect local or remote `dev`. Create it only now from the clean release baseline; otherwise update/preserve existing `dev` history without rewriting it.
+3. Build the defluffed snapshot, run verification on `dev`, commit with an explicit path list, and push `origin/dev`.
+4. Report `dev` SHA, stripped files, verification, and final `vibe`.
+
+For `push to main`:
+
+1. Detect local or remote `dev` before promotion.
+2. If `dev` does not exist, keep the direct `vibe` -> `main` flow and do not create `dev`.
+3. If `dev` exists, first defluff/promote the same approved `vibe` release into `dev`, verify and push `origin/dev`, confirm its tree matches the approved release, then promote that verified `dev` state into `main`.
+4. Push `origin/main`, return to `vibe`, and report `vibe`, `dev`, and `main` SHAs.
 
 If direct `origin/vibe` or `origin/main` push is denied, use the permission-safe fallback in `prompts/git-push.prompt.md`: preserve local work, never force-push or bypass protection, prefer a confirmed fork/writable-remote PR, and otherwise ask about fork + issue marked **informal contribution**, `git format-patch`/patch export, maintainer-ready summary, or stop without publishing.
 
@@ -37,6 +59,8 @@ For `vibe-playbook` itself, require `sh scripts/sync-copilot-mirror.sh --check`,
 
 ## Natural-Language Routes
 
-- `push to main`: first run the everyday `PUSH` workflow and halt if `origin/vibe` is not updated; then defluff and promote to `origin/main`, and finally switch back to `vibe`.
+- `push to main`: push `origin/vibe` first. If `dev` exists, promote/verify/push `dev` and then promote `dev` to `main`; if `dev` is absent, promote directly to `main`.
 - `push vibe to main`: defluff and promote the existing `vibe` work to `origin/main`, then switch back to `vibe`.
-- `push`, `push it up`, or `push up`: after evaluating the two routes above, use the everyday `PUSH` workflow to `origin/vibe` only.
+- `push to dev`: push `origin/vibe`, create `dev` only if absent, then defluff/verify/push `origin/dev`.
+- `push vibe to dev`: defluff the saved `vibe`, create `dev` only if absent, verify/push `origin/dev`.
+- `push`, `push it up`, or `push up`: after evaluating all promotion routes above, use the everyday `PUSH` workflow to `origin/vibe` only.

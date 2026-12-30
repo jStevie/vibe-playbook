@@ -16,6 +16,7 @@
 - Copilot-native `.agent.md` agent filenames and optional frontend design/capture discipline.
 - Project instruction discovery, scoped inventory, precedence, and conflict escalation.
 - First-class demo/test instances with fictional seed/reset data, smoke/critical-workflow benchmarks, and tiered safeguards.
+- Optional clean `dev` integration promotion with conditional `vibe` -> `dev` -> `main` flow.
 - On-demand Product Architect for repository-grounded product, UX, frontend, backend, data, API, and operational design advice.
 
 ## [1.0.0] - 2026-12-29
