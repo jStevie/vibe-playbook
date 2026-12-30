@@ -25,7 +25,7 @@ Work in this app repository. The canonical playbook source is https://github.com
 
 If this app has no `.vibe/` yet, load `prompts/adopt-existing.prompt.md` from that source and follow it to inventory and preserve project-owned instruction files, install `.vibe/`, and create persistent `vibe`; for Copilot, copy canonical `agents/` and `prompts/` into this app's `.github/agents/` and `.github/prompts/`; for other tools, read/load the canonical Markdown directly. If `.vibe/` already exists, read project-owned and directory-local instructions first, then `.vibe/AGENTS.md`, `.vibe/PROJECT_MANIFEST.md`, and recent `.vibe/PROMPT_JOURNAL.md`. Use gradual conformance and escalate direct rule conflicts through `.vibe/DECISIONS.md` instead of silently choosing.
 
-Use `push`, `push it up`, and `push up` for `origin/vibe`. Match `push vibe to main` before the default push, and match `push to main` first so it saves/pushes `vibe` before promotion. After any promotion, defluff `main`, return with `git switch vibe`, halt on dirty-tree failure, and verify the final branch is `vibe`. On permission denial, preserve local work, never force-push, and follow the confirmed PR/fork/patch fallback.
+Route promotions before aliases: `push to main`, `push vibe to main`, `push to dev`, and `push vibe to dev`; only then use `push`, `push it up`, or `push up` for `origin/vibe`. `dev` is optional and created only by a dev route. If `dev` exists, `push to main` flows `vibe` -> verified clean `dev` -> `main`; otherwise it stays direct `vibe` -> `main`.
 ```
 
 ## Repository Layout
@@ -135,6 +135,8 @@ Scale it proportionally: `niche` uses local demo + seed/reset + smoke; `growth` 
 | `UNDO:` | Reverting one completed named action | Shows recent actions, asks for confirmation, and reverts the full range in one commit; conflicts halt and are listed. |
 | `push vibe to main` | Release the current saved `vibe` state | Defluffs and pushes clean `main`, then switches back to `vibe`; permission denial routes to a confirmed PR fallback. |
 | `push to main` | Save and then release | Pushes `vibe` first, halts on failure, then promotes clean `main`; permission denial routes to a confirmed PR fallback. |
+| `push vibe to dev` | Release the saved `vibe` state to optional integration | Creates `dev` only when invoked, then defluffs, verifies, pushes, and returns to `vibe`. |
+| `push to dev` | Save and integrate | Pushes `vibe`, creates `dev` only if absent, then defluffs/verifies/pushes `origin/dev`. |
 | `push` / `push it up` / `push up` | Save completed work on the persistent branch | Pushes to `origin/vibe`; on denial, preserve work and use a confirmed fork/PR or other non-destructive contribution option. |
 | `promote` | Release verified work | Runs pre-flight checks, squashes to clean `main`, strips `.vibe/` and scratch files, tags, then returns to `vibe`. |
 
@@ -183,6 +185,8 @@ push: Verify the slice, commit code and `.vibe/` context to persistent `vibe`, a
 ```text
 promote: Run verification and the gauntlet, then squash the approved work into clean `main`. Strip `.vibe/`, sandbox, and scratch files from `main` only; tag and push the verified release, then run `git switch vibe` and verify that `git branch --show-current` equals `vibe`. If dirty state blocks the switch, halt, list cleanup, and report that the final branch remains `main`.
 ```
+
+`dev`, when present, is a clean integration branch—not another vibe workspace. `push to main` must update and verify it before promoting its approved snapshot to `main`; direct `push to main` is used only when `dev` does not exist.
 
 ## Keeping the Playbook Lean
 

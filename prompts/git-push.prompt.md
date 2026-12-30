@@ -3,7 +3,7 @@ description: Save the current implementation and .vibe context on persistent vib
 agent: Builder
 ---
 
-Treat `push`, `push it up`, and `push up` as aliases for the everyday `PUSH` workflow. Evaluate `push to main` and `push vibe to main` first in any shared router so those promotion phrases are never shadowed.
+Treat `push`, `push it up`, and `push up` as aliases for the everyday `PUSH` workflow. Evaluate `push to main`, `push vibe to main`, `push to dev`, and `push vibe to dev` first in any shared router so promotion phrases are never shadowed.
 
 Run the everyday `PUSH` workflow to `origin/vibe`.
 
@@ -16,7 +16,7 @@ Run the everyday `PUSH` workflow to `origin/vibe`.
 7. Push `origin/vibe` with the persistent branch as upstream when needed.
 8. Report commit, pushed ref, verification evidence, and `UNVERIFIED` items.
 
-Never push this workflow directly to `main`.
+Never push this workflow directly to `dev` or `main`.
 
 ## Permission-Denied Fallback
 

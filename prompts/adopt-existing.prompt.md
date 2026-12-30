@@ -27,6 +27,7 @@ Adopt this existing repository into the Vibe Coding Playbook with gradual confor
 9. If this app's canonical remote is read-only, follow the permission-safe `git-push` fallback: preserve work, prefer a confirmed writable fork/remote PR, or ask before an informal fork issue, patch export, maintainer summary, or stop.
 10. For direct instruction conflicts, record both interpretations and options in `.vibe/DECISIONS.md`, then ask the project owner. Never silently select one.
 11. Inspect existing test/demo infrastructure. Define a non-production mode flag, launch URL, fictional seed/reset behavior, and smoke/critical-workflow thresholds by `scale_tier`; mark unavailable details `UNVERIFIED`.
+12. Do not create `dev` during adoption; it is created only by an explicit `push to dev` or `push vibe to dev` request.
 
 ## Gradual Conformance
 

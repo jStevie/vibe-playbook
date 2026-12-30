@@ -43,7 +43,8 @@ Project-owned root and directory-local instructions govern architecture and impl
 - `RECOVER:`: after a crash or interrupted loop, investigate Git/checkpoint/journal state read-only, rerun safe recorded verification, and require confirmation before resuming or changing repository state.
 - `BUILD`/`GAUNTLET`: close a finished action at its ending commit, grouping all micro-commits into one revertable exclusive-baseline range.
 - `UNDO`: show the last 3-5 named actions, confirm one, and `git revert` its full range into a single `revert: <action-name>` commit. Halt and list conflicts; never use `git reset --hard` without explicit approval.
-- `PUSH`: commit ordinary work to `vibe`; app `PROMOTE` verifies and squashes into clean `main`, then requires `git switch vibe` and a verified `vibe` branch. Dirty state halts and reports cleanup.
+- `PUSH`: commit ordinary work to `vibe`; app `PROMOTE` verifies and squashes into clean `dev` and/or `main`, then requires `git switch vibe` and a verified `vibe` branch. Dirty state halts and reports cleanup.
+- `dev` is optional and created only by its explicit dev promotion routes. It is a clean integration branch with no `.vibe/` working memory or session fluff—not another vibe workspace.
 - `vibe-playbook` keeps canonical `agents/`, `prompts/`, and `templates/` on `main`; `.github/` and `.playbook/` remain on `vibe` for Copilot discovery and maintainer memory.
 - Playbook-repo promotion verifies the exact Copilot mirror, then strips `.github/` and `.playbook/` plus stray `.vibe/`, temporary test/scratch artifacts, and OS/editor noise (`.DS_Store`, `Thumbs.db`, swap/backup files). It preserves framework root `AGENTS.md`, `agents/`, `prompts/`, `bootstrap/`, `templates/`, `README.md`, `PLAYBOOK_MANIFEST.md`, and `CHANGELOG.md` on `main`.
 
@@ -57,7 +58,9 @@ Claims without exact command/output or inspected `file:line` evidence are `UNVER
 
 Product Architect is an on-demand planning/review advisor for complex UX, frontend, backend, data, API, scale, cost, and competing-design choices. It does not implement or replace Gatekeeper, and the default four-reviewer fan-out remains unchanged.
 
-Natural-language route order: `push to main` saves/pushes `vibe` first (halting on failure) and then promotes; `push vibe to main` promotes the existing saved state. Only after those matches, `push`, `push it up`, and `push up` target `origin/vibe`.
+Natural-language route order: `push to main`, `push vibe to main`, `push to dev`, and `push vibe to dev` are matched before `push` aliases. If `dev` exists, `push to main` updates/verifies `dev` first and promotes that snapshot to `main`; if absent, it promotes directly without creating `dev`.
+
+Never force-push `dev` or `main`. Report their SHAs, stripped files, verification, and final `vibe` branch. Defluff `dev` exactly like app `main`, preserving real workflows and configuration.
 
 If permissions or branch protection block a direct push, preserve local work and never force-push or bypass protection. Use a confirmed authorized fork/writable remote for a PR when possible; otherwise ask before fork + PR, fork + issue marked **informal contribution**, patch export, maintainer summary, or stop. Public fork/PR/issue and private attachment steps require explicit confirmation. No accepted route means `CONTRIBUTION UNAVAILABLE` plus exact error and manual next steps.
 
