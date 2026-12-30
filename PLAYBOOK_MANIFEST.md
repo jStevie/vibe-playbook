@@ -31,6 +31,8 @@ Reusable controls for AI-assisted implementation without turning `main` into an 
 6. Copy `scripts/heavy-run.sh` and `scripts/heavy-run.ps1`; serialize heavy commands through the machine-wide `~/.vibe-heavy-lock`.
 7. Read `.vibe/AGENTS.md` and `.vibe/PROJECT_MANIFEST.md` at the start of every task.
 
+Apps expose an explicit non-production demo/test mode with idempotent fictional seed/reset, exact launch/benchmark commands and thresholds, and no real PII, production secrets, or external side effects. Niche requires local demo + smoke; growth adds isolated CI workflow verification; enterprise adds ephemeral load, security, and restoration benchmarks.
+
 Project-owned root and directory-local instructions govern architecture and implementation conventions. Playbook evidence, security, Git-safety, and human-only boundaries remain mandatory; unresolved direct conflicts are recorded in `.vibe/DECISIONS.md` and escalated to the project owner.
 
 ## Branch Contract
@@ -52,6 +54,8 @@ Stage/commit explicit paths only, never `git add -A` or bare `git commit`, and u
 `.vibe/CHECKPOINTS.md` is append-only and remains on `vibe`; `PROMOTE` strips it with the rest of `.vibe/`.
 
 Claims without exact command/output or inspected `file:line` evidence are `UNVERIFIED`. Set `scale_tier` to `niche`, `growth`, or `enterprise`; use bounded `SPIKE:` work for uncertainty. The six-agent gauntlet has a 2-remediation-cycle cap and a documented sequential fallback when parallel invocation is unavailable.
+
+Product Architect is an on-demand planning/review advisor for complex UX, frontend, backend, data, API, scale, cost, and competing-design choices. It does not implement or replace Gatekeeper, and the default four-reviewer fan-out remains unchanged.
 
 Natural-language route order: `push to main` saves/pushes `vibe` first (halting on failure) and then promotes; `push vibe to main` promotes the existing saved state. Only after those matches, `push`, `push it up`, and `push up` target `origin/vibe`.
 

@@ -39,7 +39,8 @@ Use `push`, `push it up`, and `push up` for `origin/vibe`. Match `push vibe to m
 |   |-- 03-housekeeping.agent.md
 |   |-- 04-security.agent.md
 |   |-- 05-prod-readiness.agent.md
-|   `-- 06-gatekeeper.agent.md
+|   |-- 06-gatekeeper.agent.md
+|   `-- product-architect.agent.md
 |-- prompts/                      # canonical; published
 |   |-- adopt-existing.prompt.md
 |   |-- gauntlet.prompt.md
@@ -55,7 +56,8 @@ Use `push`, `push it up`, and `push up` for `origin/vibe`. Match `push vibe to m
 |   |   |-- 03-housekeeping.agent.md
 |   |   |-- 04-security.agent.md
 |   |   |-- 05-prod-readiness.agent.md
-|   |   `-- 06-gatekeeper.agent.md
+|   |   |-- 06-gatekeeper.agent.md
+|   |   `-- product-architect.agent.md
 |   `-- prompts/
 |       |-- adopt-existing.prompt.md
 |       |-- gauntlet.prompt.md
@@ -74,6 +76,7 @@ Use `push`, `push it up`, and `push up` for `origin/vibe`. Match `push vibe to m
 |   |-- AGENTS.md
 |   |-- CHECKPOINTS.md
 |   |-- DECISIONS.md
+|   |-- demo-benchmark.sh
 |   |-- ROOT_AGENTS.md
 |   |-- .gitignore
 |   |-- PROJECT_MANIFEST.md
@@ -97,7 +100,7 @@ https://github.com/jStevie/vibe-playbook
 
 1. Use `bootstrap/AGENTS.md` only to auto-start adoption. The workflow copies `templates/ROOT_AGENTS.md` into `.vibe/` and installs it as the lean root pointer; if a human `AGENTS.md` exists, append only the `VIBE-PLAYBOOK` block.
 2. Copy the source repo's `templates/` contents into this app's `.vibe/`.
-   Move/copy `.vibe/smoke.sh` to `scripts/smoke.sh`.
+   Move/copy `.vibe/smoke.sh` and `.vibe/demo-benchmark.sh` to `scripts/`.
 3. Copy the source repo's canonical `agents/` and `prompts/` into the app's `.github/agents/` and `.github/prompts/` folders for Copilot. Other models can read the same Markdown directly from the canonical folders.
    Copy `scripts/heavy-run.sh` and `scripts/heavy-run.ps1` into the app's `scripts/` unless already present.
 4. Inventory project instruction files and inspect this app's real files, configuration, scripts, and git state. Preserve project-owned guidance and record source paths/scopes in `.vibe/PROJECT_MANIFEST.md`; never invent facts, and mark anything unavailable `UNVERIFIED`.
@@ -105,6 +108,18 @@ https://github.com/jStevie/vibe-playbook
 6. Run `git switch vibe` or create/push it from the verified baseline. Do not create per-session branches.
 7. Read `.vibe/AGENTS.md` after bootstrap, then report created files, unverified fields, current branch, and exact verification performed.
 ```
+
+## Demo and Benchmark Contract
+
+Apps should expose a repeatable, explicitly non-production experience:
+
+- Demo/test mode flag and launch URL
+- Idempotent fictional seed and reset commands
+- Optional demo users and representative content
+- Fast smoke benchmark plus a critical-workflow benchmark with explicit thresholds
+- Production safeguards: fail loud, no real PII, no production secrets, and no external side effects
+
+Scale it proportionally: `niche` uses local demo + seed/reset + smoke; `growth` adds an isolated environment and CI critical-workflow benchmark; `enterprise` adds ephemeral environments plus load, security, and restoration benchmarks. Record every exact command, URL, user, threshold, and limitation in `.vibe/PROJECT_MANIFEST.md`.
 
 ## Everyday Prompting Cheat Sheet
 
@@ -114,6 +129,7 @@ https://github.com/jStevie/vibe-playbook
 | `PLAN:` | A slice needs scope and proof criteria before code | Outputs files, schema, edge cases, Given/When/Then, verification, and rollback scope. |
 | `BUILD:` | Plan and acceptance criteria are clear | Builder implements one vertical slice and attaches real output or `UNVERIFIED`. |
 | `GAUNTLET:` | A slice is ready for review | Runs four reviewers in parallel, or sequentially in order when unavailable, then Gatekeeper; cap is 2 remediation cycles. |
+| Product Architect | Planning or review has a complex product/architecture decision | Advises UX, frontend, backend, data, API, operations, cost, and scale without changing the default gauntlet. |
 | `RECOVER:` | A crash, loop failure, or interrupted action occurs | Inspects Git/worktree/checkpoint state, reruns safe recorded verification, and recommends a non-destructive resume path. |
 | `CHECKPOINT:` | Starting a meaningful AI action | Records a human-readable action label and starting hash for all action micro-commits. |
 | `UNDO:` | Reverting one completed named action | Shows recent actions, asks for confirmation, and reverts the full range in one commit; conflicts halt and are listed. |
@@ -134,6 +150,8 @@ Direct push remains the first attempt. On permission or branch-protection failur
 
 ```text
 PLAN: Read `.vibe/AGENTS.md`, `.vibe/PROJECT_MANIFEST.md`, and recent `.vibe/PROMPT_JOURNAL.md` entries. Inspect the app, then plan the smallest vertical slice for: <TASK>. Return files/schema, edge cases, Given/When/Then, blast radius, rollback notes, and exact verification commands. Do not write production code or invent unverified facts.
+
+Consult Product Architect for new subsystems, design systems, API/schema/auth/data boundaries, cross-cutting dependencies, enterprise scale, performance/cost tradeoffs, multiple viable approaches, or unresolved architectural conflicts.
 ```
 
 ### Execute a slice

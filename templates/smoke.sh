@@ -8,6 +8,7 @@ echo "UNVERIFIED: configure setup, lint, focused tests, and build commands in .v
 exit 1
 
 # Example:
+# APP_MODE=demo <demo startup/health command>
 # npm run lint
 # npm test -- --runInBand
 # npm run build

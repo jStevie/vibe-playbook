@@ -4,9 +4,8 @@
 
 1. Read `.vibe/PROJECT_MANIFEST.md`, then relevant entries in `.vibe/PROMPT_JOURNAL.md` and `.vibe/DECISIONS.md`.
 2. Confirm the persistent branch is `vibe`. Do not create session branches.
-3. State the target slice, acceptance criteria, and verification command before editing.
+3. State the slice, acceptance criteria, verification command, and whether Product Architect consultation is required before editing.
 4. After a crash or interrupted loop, run `RECOVER:` before editing; preserve dirty work and never infer completion from chat history.
-
 ## Instruction Precedence
 
 - Read project-owned and directory-local instructions before playbook guidance; they govern architecture, conventions, and business rules.
@@ -21,6 +20,7 @@
 - **Staging:** Stage `git add <paths>` and commit `git commit -m "..." -- <paths>` only for reviewed paths; never use `git add -A` or bare `git commit`.
 - **Rollback:** Inspect diffs first; use targeted `git restore --staged -- <paths>` / `git restore --worktree -- <paths>` and preserve parallel edits. Never use `git checkout <path>` or blanket restore/reset.
 - **Environment:** Maintain `.env.example`; validate required environment values and fail loudly at startup.
+- **Demo:** Keep an explicit non-production mode, fail-loud production safeguards, idempotent seed/reset commands, fictional users/content, and documented launch URL; never use real PII, production secrets, or external side effects.
 - **Dependencies:** Pin direct dependencies. Do not silently upgrade or add packages.
 - **Data:** Ship backward-compatible, expand-before-contract schema migrations. Never claim a migration is safe without evidence.
 - **Security:** Validate on the server; enforce authorization at every boundary; parameterize queries; never expose secrets or PII.
@@ -49,6 +49,7 @@
 5. Attach real output, exit status, and command. If not run, mark `UNVERIFIED` with the reason.
 6. Hand off to Critic, Housekeeping, Security, Prod-Readiness, and Gatekeeper.
 7. If work is interrupted, keep an active checkpoint and enough journal evidence for `RECOVER:` to identify the last verified state.
+8. Make user-visible slices reproducible in the demo instance and record exact smoke/workflow benchmark evidence.
 
 ## Gauntlet
 
@@ -57,6 +58,7 @@
 - Maximum **2 remediation cycles**. After that, stop and escalate with unresolved findings.
 - Gatekeeper verifies acceptance criteria and checks rollback notes for auth, secrets, or schema changes.
 - Gatekeeper updates `.vibe/PROJECT_MANIFEST.md` and appends `.vibe/PROMPT_JOURNAL.md` after completion.
+- Request Product Architect for blocking architecture ambiguity; it advises and never implements.
 
 ## Blast Radius
 
