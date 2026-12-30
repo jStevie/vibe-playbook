@@ -23,6 +23,8 @@ Reviewers test different concerns but share these constraints:
 - Do not elevate style preference to BLOCK.
 - Include only actionable findings.
 
+If a reviewer cannot reach a verdict because architecture is ambiguous, request an on-demand Product Architect consultation. The Architect advises only; the default reviewer fan-out and Gatekeeper authority remain unchanged.
+
 ## Remediation
 
 1. Consolidate deduplicated BLOCK findings.

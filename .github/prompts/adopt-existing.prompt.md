@@ -18,6 +18,7 @@ Adopt this existing repository into the Vibe Coding Playbook with gradual confor
 1. Run `git switch vibe` if the branch exists; otherwise run `git switch -c vibe` from the current verified HEAD. Do not rewrite `main`; push with `git push -u origin vibe` only after confirming the baseline is safe.
 2. Copy the playbook's `templates/` contents into `.vibe/`, merging with any existing `.vibe/` files and preserving project-specific content.
 3. Move/copy `.vibe/smoke.sh` to `scripts/smoke.sh` only when absent. Copy `scripts/heavy-run.sh` and `scripts/heavy-run.ps1` into the app's `scripts/` only when absent; never overwrite existing helpers silently.
+   Copy `.vibe/demo-benchmark.sh` to `scripts/demo-benchmark.sh` only when absent.
 4. Copy the playbook's canonical `agents/` and `prompts/` into the app's `.github/agents/` and `.github/prompts/` folders when Copilot auto-discovery is wanted. Copilot agent files must use `.agent.md`.
 5. Install `.vibe/ROOT_AGENTS.md` at the app root: copy it if no root `AGENTS.md` exists; replace a root file that is only the `# Vibe Coding App Bootstrap`; otherwise append the exact `<!-- VIBE-PLAYBOOK:START/END -->` block. Never overwrite unrelated human instructions. This root pointer is vibe-only and must be stripped from app `main`.
 6. Inspect verified repository files, scripts, configuration, architecture, tests, and git state. Populate `.vibe/PROJECT_MANIFEST.md` from that evidence only, including discovered instruction paths/scopes/owners; mark unknowns `UNVERIFIED`.
@@ -25,6 +26,7 @@ Adopt this existing repository into the Vibe Coding Playbook with gradual confor
 8. Add an initial `baseline-adopted` entry to `.vibe/CHECKPOINTS.md` containing the timestamp, current commit baseline, files/scope summary, and `active` status.
 9. If this app's canonical remote is read-only, follow the permission-safe `git-push` fallback: preserve work, prefer a confirmed writable fork/remote PR, or ask before an informal fork issue, patch export, maintainer summary, or stop.
 10. For direct instruction conflicts, record both interpretations and options in `.vibe/DECISIONS.md`, then ask the project owner. Never silently select one.
+11. Inspect existing test/demo infrastructure. Define a non-production mode flag, launch URL, fictional seed/reset behavior, and smoke/critical-workflow thresholds by `scale_tier`; mark unavailable details `UNVERIFIED`.
 
 ## Gradual Conformance
 
@@ -34,6 +36,7 @@ Adopt this existing repository into the Vibe Coding Playbook with gradual confor
 - Enforce server-side validation/authz, `.env.example`, fail-loud environment validation, pinned dependencies, and backward-compatible migrations on new or changed work.
 - Report copied/merged files, verified manifest facts, `UNVERIFIED` fields, known debt, branch, and exact verification commands.
 - For frontend apps, optionally lock `design.md` or `.vibe/DESIGN_SYSTEM.md`; keep `.vibe/captures/` gitignored.
+- Demo fixtures must be idempotent, contain no real PII, and cause no external side effects.
 
 Never claim adoption is complete without evidence. Stop on conflicts, suspected untracked secrets, ambiguous overwrites, or an unavailable safe `vibe` baseline.
 

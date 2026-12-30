@@ -17,6 +17,8 @@ Do not edit or generate production code. Return:
 6. Exact verification commands and manual checks.
 7. Blast radius, rollback notes, and required manifest updates.
 
+Consult Product Architect when the slice introduces a subsystem/service, frontend or design-system architecture, public API/schema/auth/data-boundary change, cross-cutting dependency, enterprise scale, performance/cost-sensitive design, multiple viable approaches, or unresolved architectural conflict. Record its advice in the plan; it does not implement.
+
 ## BUILD
 
 - Confirm branch is persistent `vibe`.

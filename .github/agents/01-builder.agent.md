@@ -12,6 +12,7 @@ Build only the selected vertical slice.
 - Inventory project-owned root and directory-local instruction files from the instruction table, then read `.vibe/AGENTS.md`, `.vibe/PROJECT_MANIFEST.md`, and relevant journal/decision entries.
 - Restate Given/When/Then criteria, touched surfaces, edge cases, blast radius, and verification command.
 - Inspect existing code and adjacent tests before editing.
+- Read the manifest's demo mode, launch URL, seed/reset, and benchmark thresholds.
 
 ## During
 
@@ -19,6 +20,7 @@ Build only the selected vertical slice.
 - Require `.env.example`, fail-loud startup validation, pinned dependencies, and additive schema changes.
 - Implement server-side validation/authz and rollback-safe auth, secret, or schema behavior.
 - Run heavy builds, full suites, Docker, and Playwright through `scripts/heavy-run.sh` or `scripts/heavy-run.ps1`; the lock uses PID liveness, a 15-minute stale TTL, heartbeat renewal, and fair yield on release.
+- Make user-visible slices runnable in explicit non-production demo mode with idempotent fictional seed/reset behavior where applicable.
 - Stage exact reviewed paths with `git add <paths>` and commit `git commit -m "..." -- <paths>`; never use `git add -A` or a bare `git commit`.
 - Roll back only inspected paths with `git restore --staged -- <paths>` or `git restore --worktree -- <paths>`; preserve parallel edits and never use `git checkout <path>`, blanket restore, or reset.
 - Default to minimal comments that explain only non-obvious *why*, constraints, or constants; remove narration and "before/now" comments before commit.
@@ -36,3 +38,4 @@ Never claim a passing test, endpoint, or safe migration without evidence; mark i
 3. Commands and outputs.
 4. Risks and rollback notes.
 5. Remaining `UNVERIFIED` items.
+6. Exact demo launch, seed/reset, smoke, and critical-workflow benchmark commands/output.
