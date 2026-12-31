@@ -26,14 +26,6 @@ Formal `PLAN:` prompts remain optional tools for visible planning or cross-sessi
 
 ## Session Starters
 
-### Playbook Development / Maintainer Opener
-
-```text
-Work in a clone of https://github.com/jStevie/vibe-playbook. Fetch `origin`, switch to `vibe`, and then read `.playbook/ORIGIN_SPEC.md`, `.playbook/DECISIONS.md`, the latest entries in `.playbook/JOURNAL.md`, `PLAYBOOK_MANIFEST.md`, and `CHANGELOG.md`.
-
-On `vibe`, summarize the current constraints and conventions. Keep `templates/` free of playbook-only meta-notes. Edit canonical `agents/` and `prompts/`, then run `sh scripts/sync-copilot-mirror.sh --sync` and `--check`. Promotion to `main` strips `.github/` and `.playbook/`; confirm which rule, agent, or prompt is in scope before editing.
-```
-
 ### App Development / Adoption Opener
 
 ```text
@@ -42,6 +34,14 @@ Work in this app repository. The canonical playbook source is https://github.com
 If this app has no `.vibe/` yet, load `prompts/adopt-existing.prompt.md` from that source and follow it to inventory and preserve project-owned instruction files, install `.vibe/`, and create persistent `vibe`; for Copilot, copy canonical `agents/` and `prompts/` into this app's `.github/agents/` and `.github/prompts/`; for other tools, read/load the canonical Markdown directly. If `.vibe/` already exists, read project-owned and directory-local instructions first, then `.vibe/AGENTS.md`, `.vibe/PROJECT_MANIFEST.md`, and recent `.vibe/PROMPT_JOURNAL.md`. Use gradual conformance and escalate direct rule conflicts through `.vibe/DECISIONS.md` instead of silently choosing.
 
 Route promotions before aliases: `push to main`, `push vibe to main`, `push to dev`, and `push vibe to dev`; only then use `push`, `push it up`, or `push up` for `origin/vibe`. `dev` is optional and created only by a dev route. If `dev` exists, `push to main` flows `vibe` -> verified clean `dev` -> `main`; otherwise it stays direct `vibe` -> `main`.
+```
+
+### Playbook Development / Maintainer Opener
+
+```text
+Work in a clone of https://github.com/jStevie/vibe-playbook. Fetch `origin`, switch to `vibe`, and then read `.playbook/ORIGIN_SPEC.md`, `.playbook/DECISIONS.md`, the latest entries in `.playbook/JOURNAL.md`, `PLAYBOOK_MANIFEST.md`, and `CHANGELOG.md`.
+
+On `vibe`, summarize the current constraints and conventions. Keep `templates/` free of playbook-only meta-notes. Edit canonical `agents/` and `prompts/`, then run `sh scripts/sync-copilot-mirror.sh --sync` and `--check`. Promotion to `main` strips `.github/` and `.playbook/`; confirm which rule, agent, or prompt is in scope before editing.
 ```
 
 ## Repository Layout
