@@ -17,8 +17,13 @@
 - Project instruction discovery, scoped inventory, precedence, and conflict escalation.
 - First-class demo/test instances with fictional seed/reset data, smoke/critical-workflow benchmarks, and tiered safeguards.
 - Structured explicit-approval gates so clear user direction can override playbook defaults while non-overridable platform boundaries remain intact.
+- VIBE ON/OFF/STATUS controls, safe UNADOPT, automated-defluff guidance, and owner-inclusive PR-only branch protection documentation.
+- Renamed Critic to Project Analyst and broadened review to project behavior, affected surfaces, regressions, requirements, and impact.
+- Scoped local test credential/session authorization, software-development scope, human commit attribution, and upstream-first synchronization.
 - Optional clean `dev` integration promotion with conditional `vibe` -> `dev` -> `main` flow.
 - On-demand Product Architect for repository-grounded product, UX, frontend, backend, data, API, and operational design advice.
+- Documented that ordinary human intent is sufficient; a separate prompt-improver step is not required.
+- Added conditional Product Architect depth for visual/interaction design, backend/data/scale architecture, SPIKE comparison, and repeated architecture remediation.
 
 ## [1.0.0] - 2026-12-29
 

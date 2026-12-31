@@ -7,14 +7,19 @@ Treat `push`, `push it up`, and `push up` as aliases for the everyday `PUSH` wor
 
 Run the everyday `PUSH` workflow to `origin/vibe`.
 
+Direct push on demand is the default. Do not auto-push merely because a task completes; PR-only behavior begins when configured branch protection or the user requires it.
+
 1. Confirm the repository is on `vibe`; do not create or switch to a session branch.
-2. Inspect status and diff, excluding no relevant `.vibe/` file.
+2. Run `git fetch origin`, compare `HEAD` with `origin/vibe`, and integrate non-conflicting upstream before work is committed/pushed. Never pull blindly over a dirty tree.
 3. Remove accidental sandbox, scratch, debug, secret, and large generated files; preserve intentional spike records.
 4. Run the exact configured verification command. Report the command and output; failures block the push.
 5. Ensure `.vibe/PROJECT_MANIFEST.md` and `.vibe/PROMPT_JOURNAL.md` reflect the completed slice.
 6. Stage only explicit reviewed paths with `git add <paths>` and commit `git commit -m "<message>" -- <paths>`; never use `git add -A` or bare `git commit`.
-7. Push `origin/vibe` with the persistent branch as upstream when needed.
+   Preserve configured human author identity; never add AI/tool/assistant co-authors or `Co-authored-by:` unless a named human explicitly requests it.
+7. Re-run targeted verification after upstream integration, then push `origin/vibe` with the persistent branch as upstream when needed.
 8. Report commit, pushed ref, verification evidence, and `UNVERIFIED` items.
+
+If upstream conflicts, prefer published upstream behavior as the baseline, adapt local intent, and preserve both sides. Do not reset/force-push/rewrite shared history. If integration changes acceptance, behavior, security, schema, API, or architecture, use `PLAYBOOK BOUNDARY` or `.vibe/DECISIONS.md`.
 
 Never push this workflow directly to `dev` or `main`.
 

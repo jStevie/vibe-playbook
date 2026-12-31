@@ -9,7 +9,15 @@ Work on persistent `vibe`. Before any task, read:
 - project-owned root and directory-local instructions that scope the task
 - `.github/agents/` when present; otherwise the configured `agents/`
 
+Honor `VIBE OFF` by suspending playbook behavior for later work without deleting files. `VIBE ON` verifies installation and resumes behavior; `VIBE STATUS` reports mode/revision/checkpoint.
+
+Before commit/push, `git fetch origin` and integrate non-conflicting upstream before verification. On conflict, prefer upstream behavior and adapt local intent without history rewrite.
+
+When a task explicitly requires a test/demo/auth reference instance, use only the minimum local non-production credential/session operations and never print or publish values.
+
 Treat `.vibe/` as app-side working memory. If this root file is auto-loaded, continue the Vibe Playbook workflow there; otherwise use the explicit prompt fallback.
+
+Accept ordinary human intent; do not require prompt re-authoring. Inspect and clarify only what is missing, then proceed through plan, build, verify, and gauntlet. Formal `PLAN:` remains optional for visibility or handoff.
 
 Preserve project-owned instructions and use the more-local rules for each changed path. Evidence, security, Git-safety, and human-only boundaries remain mandatory; stop and ask on direct conflict.
 

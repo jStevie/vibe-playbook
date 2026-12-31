@@ -19,6 +19,7 @@ Run only the requested action: `CHECKPOINT: <action-name>` or `UNDO: <action-nam
 2. Run `git rev-parse HEAD` and store that clean baseline hash as the exclusive action start.
 3. Append one row to `.vibe/CHECKPOINTS.md` with timestamp, human-readable action label, `active from <start-hash>`, expected scope summary, and `active`.
 4. Commit the ledger update separately on `vibe` with `checkpoint: <action-name>`. That checkpoint commit is inside the eventual exclusive-baseline range.
+   Preserve configured human author identity and add no AI/tool or unrequested `Co-authored-by:` trailer.
 5. Report the checkpoint row and baseline hash.
 
 When `BUILD:` or `GAUNTLET:` finishes the named action:
@@ -40,6 +41,7 @@ When `BUILD:` or `GAUNTLET:` finishes the named action:
    - Hard stop on any merge conflict: run `git diff --name-only --diff-filter=U` to capture every conflicting file, run `git revert --abort`, preserve the action as `active`, and report the conflict list. If abort fails, leave the conflict clearly marked and unresolved; never resolve silently.
 7. Restore the selected ledger entry if its checkpoint commit was reverted, then mark it `reverted` and include the revert timestamp/reason in its files summary.
 8. Commit all staged revert changes as exactly one `revert: <action-name>` commit.
+   Preserve configured human author identity and add no AI/tool or unrequested `Co-authored-by:` trailer.
 9. If conflict-free verification succeeds, report the revert commit and affected range. If conflicts occur, abort the revert, leave the action `active`, and report `UNVERIFIED`.
 
 Never claim a revert is clean or an action restored without exact command output and post-revert verification.

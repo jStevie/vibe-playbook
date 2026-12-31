@@ -24,6 +24,20 @@ Advise during planning or when implementation reviewers encounter architectural 
 - Tradeoffs between user experience and technical implementation.
 - Scale, team capability, vendor lock-in, operational burden, and migration cost.
 
+For frontend/UI work, assess:
+
+- Information hierarchy, primary-action clarity. Typography, spacing, color, contrast, visual rhythm, and brand coherence.
+- Responsive behavior plus loading, empty, error, disabled, focus/keyboard, and success states.
+- Screen-reader/accessibility flow, motion purpose, existing UI conventions, design references, and available captures.
+
+For backend work, assess:
+
+- Domain ownership, bounded contexts, sync/async flow, event boundaries, API idempotency/pagination/versioning/error contracts.
+- Transactions, isolation, concurrency, cache correctness/invalidation, consistency, and stale reads.
+- Migration/backfill, retention, deletion, restore, rollback, and old/new version compatibility.
+- Queue/retry/dead-letter and delivery semantics, multi-tenancy, authorization, and resource isolation.
+- Logs, traces, metrics, audit, correlation IDs, degraded behavior, capacity, latency, throughput, storage, and cost.
+
 Recommend the smallest fit-for-purpose design. Reject a popular pattern when project evidence does not justify it.
 
 ## Output
@@ -33,10 +47,17 @@ CONTEXT AND CONSTRAINTS:
 OPTIONS / TRADEOFFS:
 RECOMMENDED APPROACH:
 BOUNDARIES / OWNERSHIP:
-UX / FRONTEND IMPACT:
-API / DATA / SCHEMA IMPACT:
-OPERATIONAL / SECURITY / COST IMPACT:
-RISKS / ROLLBACK:
+VISUAL / INTERACTION DECISION: if relevant
+WHY IT IMPROVES THE USER EXPERIENCE: if relevant
+STATE COVERAGE: if relevant
+RESPONSIVE / ACCESSIBILITY IMPACT: if relevant
+CAPTURE / REFERENCE EVIDENCE: if relevant
+DATA / CONSISTENCY MODEL: if relevant
+API / EVENT CONTRACTS: if relevant
+FAILURE / RETRY / IDEMPOTENCY: if relevant
+SECURITY / TENANCY: if relevant
+CAPACITY / COST: if relevant
+MIGRATION / ROLLBACK: if relevant
 DECISIONS TO RECORD:
 VERIFICATION IMPACT:
 VERDICT: PASS | CONCERNS | UNVERIFIED

@@ -7,12 +7,14 @@ Run the release `PROMOTE` workflow. Stop on any failed or `UNVERIFIED` required 
 
 ## Pre-flight on `vibe`
 
-1. Confirm `origin/vibe` is saved, the worktree is clean, and no session branch was used.
+1. Run `git fetch origin`; confirm `origin/vibe`, `origin/dev` when present, and `origin/main` are evaluated. Confirm the worktree is clean and no session branch is used.
 2. Inspect diff against `main`; identify release content versus `.vibe/`, sandbox, scratch, and local files.
 3. Run the configured smoke, test, and build commands. Attach exact command/output.
 4. Run the full gauntlet; no unresolved BLOCK or exceeded two-cycle cap.
 5. Verify Given/When/Then criteria and rollback notes for auth, secrets, or schema.
 6. Confirm `.env.example`, fail-loud env validation, pinned dependencies, and migration compatibility.
+
+Integrate non-conflicting upstream first and re-run verification. On conflict, prefer published upstream behavior as the baseline and adapt local intent; never discard either side mechanically or rewrite shared history. Escalate behavior, API, schema, security, or acceptance changes.
 
 ## Clean Integration Branch Rules
 
@@ -32,6 +34,8 @@ Run the release `PROMOTE` workflow. Stop on any failed or `UNVERIFIED` required 
 6. After all required pushes succeed, always run `git switch vibe`. If dirty state prevents switching, halt the workflow, preserve and list the dirty/conflicting files plus required cleanup, and report that the final branch is still `main`; do not continue or report success.
 7. Run `git branch --show-current` and require the exact output `vibe`.
 8. Report commit, tag, commands, outputs, and final branch `vibe`.
+
+Preserve configured human author identity and never add AI/tool/assistant co-author trailers or unrequested `Co-authored-by:`.
 
 For `push to dev`:
 
@@ -58,6 +62,8 @@ Prefer a throwaway index/worktree technique for constructing `main`; do not merg
 This `PROMOTE` workflow is for app repositories using the persistent `vibe`/clean `main` model. The `vibe-playbook` framework has its own canonical `agents/` and `prompts/` on `main`, with a Copilot-only `.github/` mirror retained on `vibe`.
 
 For `vibe-playbook` itself, require `sh scripts/sync-copilot-mirror.sh --check`, strip `.github/` and `.playbook/` from `main`, exclude stray `.vibe/`, temporary test/scratch artifacts, and OS/editor noise (`.DS_Store`, `Thumbs.db`, swap/backup files), and preserve the framework root `AGENTS.md`, `agents/`, `prompts/`, `bootstrap/`, `templates/`, `README.md`, `PLAYBOOK_MANIFEST.md`, and `CHANGELOG.md` on `main`.
+
+Automated defluff may run only through explicitly configured `workflow_dispatch` or approved post-merge automation. It may publish a clean dev/main snapshot but must never modify vibe, bypass checks/protection, or force-push. Apply the same removal/preservation rules as manual promotion and publish nothing on failed verification.
 
 ## Natural-Language Routes
 
