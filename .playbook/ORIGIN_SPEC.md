@@ -18,7 +18,7 @@ Provide a reusable playbook for vibe-coding complex applications without requiri
 - Never present tests, endpoints, migrations, or other success claims without exact command output or inspected `file:line` evidence. Mark missing evidence `UNVERIFIED`.
 - Set `scale_tier` to `niche`, `growth`, or `enterprise`; readiness controls must scale to that tier.
 - Use `SPIKE:` as a bounded sandbox escape hatch for uncertainty, not as production implementation.
-- Run Builder plus Critic, Housekeeping, Security, Prod-Readiness, and Gatekeeper. Permit at most 2 remediation cycles.
+- Run Builder plus Project Analyst, Housekeeping, Security, Prod-Readiness, and Gatekeeper. Permit at most 2 remediation cycles.
 - Run reviewer roles sequentially in the documented order when the harness cannot invoke them in parallel.
 
 ## Undo Model

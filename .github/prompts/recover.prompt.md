@@ -13,6 +13,7 @@ Run `RECOVER:` as a read-only investigation first. Preserve the repository until
 4. Detect merge/rebase state with `git rev-parse --git-path MERGE_HEAD`, `git rev-parse --git-path rebase-merge`, and `git rev-parse --git-path rebase-apply`; inspect each returned path and report only states that exist.
 5. Read active entries in `.vibe/CHECKPOINTS.md`, then the latest relevant `.vibe/PROJECT_MANIFEST.md` and `.vibe/PROMPT_JOURNAL.md` context.
 6. Identify the action's last verified commit and recorded verification command from the ledger, manifest, or journal. If a command is available and safe to rerun, run it and cite the exact output; otherwise mark it `UNVERIFIED`.
+7. Run `git fetch origin` and compare `HEAD` with the tracked upstream branch; report ahead/behind/diverged state without modifying the worktree.
 
 Do not use raw commit history as the action model. Do not reset, discard, overwrite, stage, commit, abort, continue, or silently resolve interrupted work during investigation.
 
@@ -33,6 +34,7 @@ RECOMMENDED: one choice and why
 ## Resume
 
 - Prefer continuing the active action from its last verified commit plus preserved working-tree changes when the diffs are coherent and attributable.
+- When integrating upstream, prefer published upstream behavior as baseline and adapt local intent; preserve both sides and re-verify. Never pull blindly, reset, or rewrite shared history.
 - If recorded evidence and the working tree disagree, stop and ask the human to choose among preserving/saving work, resolving a documented conflict, re-running verification, or reverting a recorded action.
 - Never resume from an unverified commit as if it were safe.
 - For any destructive or state-changing recovery step, issue a `PLAYBOOK BOUNDARY` naming action, target paths/commit/branch, reason, risks, alternatives, and exact approval needed. After scoped approval, proceed without repeating the same gate and update the checkpoint/journal.

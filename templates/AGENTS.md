@@ -14,25 +14,27 @@
 ## Explicit Human Direction
 
 - Playbook limits are pause/escalation defaults, not permanent prohibitions.
-- Clear, scoped user direction overrides playbook defaults; platform security, authorization, privacy, and legal limits do not.
+- Clear, scoped user direction overrides playbook defaults; platform security, authorization, privacy, and legal limits do not. Ambiguous direction requires clarification.
 - Risky action requires: `PLAYBOOK BOUNDARY — ACTION, TARGET, WHY, RISKS / CONCERNS, SAFER ALTERNATIVES, EXACT APPROVAL NEEDED`; generic “continue” is insufficient.
 - Once exact scoped approval is given, proceed without repeating the same playbook gate unless evidence or scope changes.
-- Ambiguous direction requires clarification.
+
+Use `VIBE OFF` to suspend for later work, `VIBE ON` to resume after verification, `VIBE STATUS` to report mode/revision/checkpoint, and `UNADOPT` only for confirmed removal.
 
 ## Non-Negotiables
 
 - **Evidence:** Never claim tests pass, endpoints exist, or changes are safe without the exact command run or file/symbol inspected. Otherwise write `UNVERIFIED`.
 - **Scope:** Implement the smallest complete vertical slice. Avoid unrelated refactors and speculative abstractions.
-- **Git:** All active work and `.vibe/` context stay on `vibe`. `main` stays pristine and deployable.
-- **Staging:** Stage `git add <paths>` and commit `git commit -m "..." -- <paths>` only for reviewed paths; never use `git add -A` or bare `git commit`.
+- **Git:** Keep active work on `vibe`; fetch upstream before commit/push, integrate clean changes, re-verify, and stage/commit explicit paths only.
+- **Attribution:** Preserve configured human authors; never add AI/tool co-author trailers or unrequested `Co-authored-by:`.
 - **Rollback:** Inspect diffs first; use targeted `git restore --staged -- <paths>` / `git restore --worktree -- <paths>` and preserve parallel edits. Never use `git checkout <path>` or blanket restore/reset.
-- **Environment:** Maintain `.env.example`; validate required environment values and fail loudly at startup.
-- **Demo:** Keep an explicit non-production mode, fail-loud production safeguards, idempotent seed/reset commands, fictional users/content, and documented launch URL; never use real PII, production secrets, or external side effects.
+- **Environment/Demo:** Maintain `.env.example`; use explicit non-production mode, fail-loud safeguards, idempotent fictional seed/reset, and a documented URL—never real PII, production secrets, or external side effects.
 - **Dependencies:** Pin direct dependencies. Do not silently upgrade or add packages.
 - **Data:** Ship backward-compatible, expand-before-contract schema migrations. Never claim a migration is safe without evidence.
-- **Security:** Validate on the server; enforce authorization at every boundary; parameterize queries; never expose secrets or PII.
+- **Security:** Enforce server-side authorization/validation; never expose secrets/PII or test credential values.
 - **Cleanliness:** No dead code, debug residue, duplicate logic, scratch files, or unnecessary diff.
 - **Compatibility:** Follow existing architecture, naming, APIs, and test patterns unless a decision changes them.
+- **Test data:** Explicit demo/auth/reference tasks authorize minimal local non-production credential/session create, read/use, store, refresh, redact, and delete; pause on ambiguity and never expose values.
+- **Commit identity:** Preserve the configured human author; never add AI/tool co-author trailers or `Co-authored-by:` unless a named human explicitly requests it.
 
 ## Research Discipline
 
@@ -51,16 +53,15 @@
 3. Verify with the smallest exact command, then broader checks; attach output or mark `UNVERIFIED`.
 4. Keep checkpoint/journal evidence sufficient for `RECOVER:`.
 5. Make user-visible work reproducible in demo mode with smoke/workflow evidence.
-6. Hand off to Critic, Housekeeping, Security, Prod-Readiness, and Gatekeeper.
+6. Hand off to Project Analyst, Housekeeping, Security, Prod-Readiness, and Gatekeeper.
+7. Before commit/push, `git fetch origin`; fast-forward/integrate clean upstream and re-verify. On conflict, use upstream as baseline and adapt local intent without shared-history rewrite.
 
 ## Gauntlet
-
 - Reviews run independently and cite `file:line`.
 - Verdicts are `PASS`, `PASS WITH NITS`, or `BLOCK`; only evidence-backed findings qualify.
 - Maximum **2 remediation cycles** by default. After that, escalate; a third cycle requires exact scoped approval.
-- Gatekeeper verifies acceptance criteria and checks rollback notes for auth, secrets, or schema changes.
-- Gatekeeper updates `.vibe/PROJECT_MANIFEST.md` and appends `.vibe/PROMPT_JOURNAL.md` after completion.
-- Request Product Architect for blocking architecture ambiguity; it advises and never implements.
+- Gatekeeper verifies criteria/rollback notes, then updates `.vibe/PROJECT_MANIFEST.md` and the journal after completion.
+- Request Product Architect for architecture ambiguity, repeated design BLOCKs, major UX/backend/data/API/scale decisions, or irreversible changes; it advises and never implements.
 
 ## Blast Radius
 

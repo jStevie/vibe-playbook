@@ -5,7 +5,7 @@ Meta-memory rationale and decisions intentionally stay separate from app bootstr
 
 ## Purpose
 
-Reusable controls for AI-assisted implementation without turning `main` into an AI-workspace dump.
+Reusable controls for software implementation, architecture, testing, verification, demo/reference environments, Git/review/release, and software documentation without turning `main` into an AI-workspace dump. This is not a general-purpose legal, medical, financial, administrative, or unrelated operational workflow.
 
 ## Map
 
@@ -33,6 +33,10 @@ Reusable controls for AI-assisted implementation without turning `main` into an 
 
 Apps expose an explicit non-production demo/test mode with idempotent fictional seed/reset, exact launch/benchmark commands and thresholds, and no real PII, production secrets, or external side effects. Niche requires local demo + smoke; growth adds isolated CI workflow verification; enterprise adds ephemeral load, security, and restoration benchmarks.
 
+Users provide ordinary human intent; the agent inspects and converts it into clarification when necessary, plan, build, verification, and gauntlet work. A separate prompt-engineering/re-authoring step is not required; formal prompts remain optional for visibility or handoff.
+
+Explicit demo/auth/reference tasks authorize only necessary local non-production credential/session operations; preserve values, avoid external transmission and unnecessary retention, and pause on ambiguous production provenance.
+
 Project-owned root and directory-local instructions govern architecture and implementation conventions. Playbook evidence, security, Git-safety, and human-only boundaries remain mandatory; unresolved direct conflicts are recorded in `.vibe/DECISIONS.md` and escalated to the project owner.
 
 ## Branch Contract
@@ -54,15 +58,23 @@ Clear, specific user direction overrides playbook workflow defaults. Platform se
 
 Stage/commit explicit paths only, never `git add -A` or bare `git commit`, and use targeted inspected restores for rollback. Destructive production migrations, force-pushes, and check bypass flags are human-only. For frontend projects, lock optional visual guidance in `design.md` or `.vibe/DESIGN_SYSTEM.md` and ignore `.vibe/captures/`.
 
+Preserve configured human author identity; never add AI/tool co-author trailers or unrequested `Co-authored-by:`. Before commit/push, fetch and integrate non-conflicting `origin/<branch>` upstream, re-verify, and adapt local intent to upstream on conflict without shared-history rewrite.
+
 `.vibe/CHECKPOINTS.md` is append-only and remains on `vibe`; `PROMOTE` strips it with the rest of `.vibe/`.
 
 Claims without exact command/output or inspected `file:line` evidence are `UNVERIFIED`. Set `scale_tier` to `niche`, `growth`, or `enterprise`; use bounded `SPIKE:` work for uncertainty. The six-agent gauntlet has a 2-remediation-cycle cap and a documented sequential fallback when parallel invocation is unavailable.
 
-Product Architect is an on-demand planning/review advisor for complex UX, frontend, backend, data, API, scale, cost, and competing-design choices. It does not implement or replace Gatekeeper, and the default four-reviewer fan-out remains unchanged.
+Product Architect is an on-demand planning/spike/review advisor for complex UX, frontend, backend, data, API, scale, cost, and competing-design choices. Consult it for major redesigns, backend/data/API/scale decisions, repeated architecture BLOCKs, and before irreversible architecture changes unless the reason is recorded. It does not implement or replace Gatekeeper; the default four-reviewer fan-out remains unchanged.
 
 Natural-language route order: `push to main`, `push vibe to main`, `push to dev`, and `push vibe to dev` are matched before `push` aliases. If `dev` exists, `push to main` updates/verifies `dev` first and promotes that snapshot to `main`; if absent, it promotes directly without creating `dev`.
 
 Never force-push `dev` or `main`. Report their SHAs, stripped files, verification, and final `vibe` branch. Defluff `dev` exactly like app `main`, preserving real workflows and configuration.
+
+Direct push is on-demand, never completion-triggered. `VIBE OFF` suspends behavior without deletion; `VIBE STATUS` reports mode/revision/checkpoint; `UNADOPT` inventories and removes only confirmed playbook-owned files.
+
+Automated defluff may be configured with `workflow_dispatch` or approved post-merge automation: verify a vibe SHA, build a clean target snapshot, strip `.vibe/` and copied playbook content, run checks, and publish only on success. Never modify vibe, bypass protection, or force-push.
+
+For PR-only `dev`/`main`, use branch rulesets requiring PRs, desired approvals/checks, up-to-date branches, and blocked force push/deletion. To apply PR-only to owners/admins too, include them in the rules and avoid bypass exemptions.
 
 If permissions or branch protection block a direct push, preserve local work and never force-push or bypass protection. Use a confirmed authorized fork/writable remote for a PR when possible; otherwise ask before fork + PR, fork + issue marked **informal contribution**, patch export, maintainer summary, or stop. Public fork/PR/issue and private attachment steps require explicit confirmation. No accepted route means `CONTRIBUTION UNAVAILABLE` plus exact error and manual next steps.
 

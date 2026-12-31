@@ -6,6 +6,7 @@
 - **Scale tier:** <!-- niche | growth | enterprise -->
 - **Primary users:** <!-- Who depends on this? -->
 - **Status:** <!-- Prototype | active | production -->
+- **Playbook mode:** on
 
 ## Commands
 
@@ -38,6 +39,15 @@
 - **Critical workflow threshold:** <!-- Given/When/Then outcome and maximum time -->
 - **Performance threshold:** <!-- load/latency/error target, or N/A by tier -->
 - Demo mode fails loudly outside approved test targets and never uses real PII, production secrets, or external side effects.
+
+## Test Credentials and Session Data
+
+- **Credential/session source:** <!-- approved local store or secret manager -->
+- **Environment/target:** <!-- exact non-production target -->
+- **Scope/role:** <!-- minimum required role -->
+- **Expiry/lifetime:** <!-- session or credential lifetime -->
+- **Reset/cleanup:** <!-- exact command or procedure -->
+- Task-authorized setup may create, read/use, store locally, refresh, redact, and delete only required ephemeral test data. Never print values or use production credentials.
 
 ## Architecture Map
 

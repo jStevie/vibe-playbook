@@ -19,6 +19,8 @@ Do not edit or generate production code. Return:
 
 Consult Product Architect when the slice introduces a subsystem/service, frontend or design-system architecture, public API/schema/auth/data-boundary change, cross-cutting dependency, enterprise scale, performance/cost-sensitive design, multiple viable approaches, or unresolved architectural conflict. Record its advice in the plan; it does not implement.
 
+For significant UX/visual redesign, include design references/captures and request the Architect's frontend output. For backend/data/API/scale work, require contract, consistency, failure, migration, observability, and capacity constraints.
+
 ## BUILD
 
 - Confirm branch is persistent `vibe`.
@@ -39,3 +41,4 @@ Use only to answer a stated technical uncertainty:
 - Never place sandbox output into production or `main`.
 - Delete or identify the sandbox at the end.
 - Return evidence, decision, limitations, and next production slice; anything not proven is `UNVERIFIED`.
+- Consult Product Architect when the spike compares materially different implementation approaches; use its tradeoff labels to select the production path.

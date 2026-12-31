@@ -7,7 +7,7 @@ Run this loop against the specified slice, diff, or pending promotion.
 
 ## Review Round
 
-Run Critic, Housekeeping, Security, and Prod-Readiness in parallel. If the harness cannot invoke subagents in parallel, run them sequentially in that order and document the exact manual fallback. Each returns:
+Run Project Analyst, Housekeeping, Security, and Prod-Readiness in parallel. If the harness cannot invoke subagents in parallel, run them sequentially in that order and document the exact manual fallback. Each returns:
 
 ```text
 VERDICT: PASS | PASS WITH NITS | BLOCK
@@ -24,6 +24,8 @@ Reviewers test different concerns but share these constraints:
 - Include only actionable findings.
 
 If a reviewer cannot reach a verdict because architecture is ambiguous, request an on-demand Product Architect consultation. The Architect advises only; the default reviewer fan-out and Gatekeeper authority remain unchanged.
+
+Consult Product Architect before retrying the same architecture/design BLOCK and before entering cycle 2 on an architecture-related issue.
 
 ## Remediation
 

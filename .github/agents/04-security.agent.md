@@ -17,6 +17,8 @@ Review only security-relevant behavior and required controls.
 - PII in logs, telemetry, caches, URLs, exports, responses, and backups; redact by default.
 - Dependency and cryptographic choices; permissions and sensitive defaults.
 - Fail-loud startup environment validation and a safe `.env.example` without real secrets.
+- Task-scoped demo/auth setup may create, read/use, store locally, refresh, redact, and delete ephemeral non-production credentials/session data when the environment, scope, and cleanup are documented.
+- Block unexpected, real/production, unexplained, publishable, or ambiguously targeted credential use; never print token/cookie values.
 
 ## Verdict
 

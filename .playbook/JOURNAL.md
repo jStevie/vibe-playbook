@@ -27,7 +27,12 @@
 - Added permission-safe contribution routing: preserve work on denied pushes, prefer confirmed PRs, then offer fork + informal issue, patch, message, or stop without publishing.
 - Added thin root AGENTS pointer installation/stripping, heavy-command locks, explicit staging/rollback, comment hygiene, and human-only irreversible guards; agent mirrors now use `.agent.md`.
 - Added project instruction discovery, scoped manifest inventory, implementation precedence, and explicit owner escalation for direct rule conflicts.
+- Renamed Critic to Project Analyst and expanded it into whole-project intent, impact, regression, and acceptance-gap analysis.
 - Added explicit human-direction precedence and structured `PLAYBOOK BOUNDARY` approvals for playbook defaults, with non-overridable platform safety boundaries.
+- Added scoped non-production test credential/session handling, software-development-only scope, no AI co-author attribution, and upstream-first fetch/adapt/verify synchronization.
 - Added optional clean `dev` promotion routes; `push to main` uses existing `dev` as an integration gate and never creates it silently.
 - Added an on-demand Product Architect advisor for complex full-product design decisions without changing the default gauntlet.
+- Strengthened Product Architect triggers for major UX/backend choices, SPIKE comparisons, repeated architecture BLOCKs, and irreversible changes; added relevant frontend and backend output sections.
 - Added first-class demo/test instances, idempotent fictional seed/reset, smoke and critical-workflow benchmarks, thresholds, and scale-tier safeguards.
+- Documented direct human-intent workflow and clarified that formal prompt re-authoring is optional, not a prerequisite.
+- Added VIBE ON/OFF/STATUS, safe UNADOPT inventory/removal, automated defluff controls, direct-push-first policy, and owner-inclusive PR-only branch protection guidance.

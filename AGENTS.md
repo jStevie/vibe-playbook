@@ -7,6 +7,7 @@ Work on persistent `vibe` while maintaining this repository.
 1. Read `PLAYBOOK_MANIFEST.md`, `.playbook/ORIGIN_SPEC.md`, and `.playbook/DECISIONS.md`.
 2. Read recent `.playbook/JOURNAL.md` entries and `CHANGELOG.md`.
 3. State the requested rule, agent, prompt, template, or documentation change before editing.
+4. Use this playbook only for software development, testing, review, release, and software documentation.
 
 ## Canonical Sources
 
@@ -14,6 +15,7 @@ Work on persistent `vibe` while maintaining this repository.
 - Keep `.github/agents/` and `.github/prompts/` as exact Copilot mirrors.
 - After edits, run `sh scripts/sync-copilot-mirror.sh --sync` and `sh scripts/sync-copilot-mirror.sh --check`.
 - Keep `templates/` concise and free of playbook-maintainer meta-notes.
+- Preserve configured human commit identity; never add AI/tool co-author trailers unless a named human explicitly requests and supplies one.
 
 ## Release Contract
 
@@ -21,6 +23,7 @@ Work on persistent `vibe` while maintaining this repository.
 - `.github/` and `.playbook/` remain on `vibe` and are stripped from framework `main`.
 - Preserve `agents/`, `prompts/`, `bootstrap/`, `templates/`, public docs, and `scripts/` on `main`.
 - Never apply downstream app `.vibe/` stripping blindly to this framework repository.
+- Before commit/push, fetch `origin`, integrate non-conflicting upstream first, and re-verify; prefer upstream on conflicts while adapting local intent without history rewrite.
 
 ## Evidence
 

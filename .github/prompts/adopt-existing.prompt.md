@@ -9,7 +9,7 @@ Adopt this existing repository into the Vibe Coding Playbook with gradual confor
 
 1. Run `git status --short --branch` and inspect the current branch, tracked changes, and untracked files.
 2. Detect active merge conflicts with `git diff --name-only --diff-filter=U`; halt and report them.
-3. Inspect untracked files for likely secrets or credentials. Halt and list suspected secret files without exposing their contents; do not stage, delete, or overwrite them.
+3. Inspect untracked files for likely secrets or credentials. Preserve suspected files and report them without values; halt for unexpected, production, unexplained, or publishable credentials. Documented non-production test credentials may be created/used/refreshed/deleted only for the stated task.
 4. Preserve all existing tracked work. Do not reset, rebase, squash, or rewrite `main` history.
 5. Inventory project instruction sources, including root/directory-local `AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `CONTRIBUTING.md`, AI tool configs, and documented invariants. Preserve them and do not overwrite project-owned instructions.
 
@@ -28,6 +28,8 @@ Adopt this existing repository into the Vibe Coding Playbook with gradual confor
 10. For direct instruction conflicts, record both interpretations and options in `.vibe/DECISIONS.md`, then ask the project owner. Never silently select one.
 11. Inspect existing test/demo infrastructure. Define a non-production mode flag, launch URL, fictional seed/reset behavior, and smoke/critical-workflow thresholds by `scale_tier`; mark unavailable details `UNVERIFIED`.
 12. Do not create `dev` during adoption; it is created only by an explicit `push to dev` or `push vibe to dev` request.
+13. Record test credential/session source, environment, scope, expiry, and reset/cleanup in `.vibe/PROJECT_MANIFEST.md`.
+14. Record `Playbook mode: on`; explain that `VIBE OFF` suspends behavior without deleting files and `UNADOPT` is the confirmed removal workflow.
 
 ## Gradual Conformance
 
@@ -38,6 +40,7 @@ Adopt this existing repository into the Vibe Coding Playbook with gradual confor
 - Report copied/merged files, verified manifest facts, `UNVERIFIED` fields, known debt, branch, and exact verification commands.
 - For frontend apps, optionally lock `design.md` or `.vibe/DESIGN_SYSTEM.md`; keep `.vibe/captures/` gitignored.
 - Demo fixtures must be idempotent, contain no real PII, and cause no external side effects.
+- Use the playbook for software implementation, testing, review, release, and software documentation—not unrelated legal, medical, financial, or administrative work.
 
 Never claim adoption is complete without evidence. Stop on conflicts, suspected untracked secrets, ambiguous overwrites, or an unavailable safe `vibe` baseline.
 

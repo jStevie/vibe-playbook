@@ -13,6 +13,7 @@ Build only the selected vertical slice.
 - Restate Given/When/Then criteria, touched surfaces, edge cases, blast radius, and verification command.
 - Inspect existing code and adjacent tests before editing.
 - Read the manifest's demo mode, launch URL, seed/reset, and benchmark thresholds.
+- Before commit/push, fetch `origin`, compare with the tracking branch, integrate non-conflicting upstream, and re-run verification.
 
 ## During
 
@@ -22,10 +23,13 @@ Build only the selected vertical slice.
 - Run heavy builds, full suites, Docker, and Playwright through `scripts/heavy-run.sh` or `scripts/heavy-run.ps1`; the lock uses PID liveness, a 15-minute stale TTL, heartbeat renewal, and fair yield on release.
 - Make user-visible slices runnable in explicit non-production demo mode with idempotent fictional seed/reset behavior where applicable.
 - Stage exact reviewed paths with `git add <paths>` and commit `git commit -m "..." -- <paths>`; never use `git add -A` or a bare `git commit`.
+- Preserve configured human author identity; never add AI/tool co-author trailers or unrequested `Co-authored-by:`.
 - Roll back only inspected paths with `git restore --staged -- <paths>` or `git restore --worktree -- <paths>`; preserve parallel edits and never use `git checkout <path>`, blanket restore, or reset.
 - Default to minimal comments that explain only non-obvious *why*, constraints, or constants; remove narration and "before/now" comments before commit.
 - Stop and report conflicts instead of silently weakening a constraint.
 - On a direct conflict between project instructions and playbook rules, preserve both, record options in `.vibe/DECISIONS.md`, and ask the project owner before continuing.
+- On upstream conflicts, use upstream as the behavioral baseline and adapt local intent without resetting or rewriting shared history.
+- For explicit demo/auth tasks, use only documented non-production credential/session targets; never print values, commit them, retain them unnecessarily, or access production secrets.
 
 ## Verify and Report
 

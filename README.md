@@ -4,11 +4,25 @@
 
 A modular operating model for strict AI-assisted coding: active work and `.vibe/` memory live on the persistent `vibe` branch, while `PROMOTE` produces a clean, deployable `main`. Builder and reviewer agents form a capped gauntlet, with `.vibe/PROMPT_JOURNAL.md` and `.vibe/PROJECT_MANIFEST.md` preserving session-independent context.
 
+This playbook is currently for software-development workflows only: implementation, architecture, testing, verification, demo/reference environments, Git/review/release, and software documentation. It is not a general-purpose workflow for legal, medical, financial, administrative, or unrelated operational work.
+
 The branch and `.vibe/` stripping model is for apps using this playbook. This `vibe-playbook` framework publishes model-neutral `agents/` and `prompts/` on `main`; `.github/` is an exact Copilot mirror retained on `vibe`, and `.playbook/` is vibe-only maintainer memory.
 
 Auto-loading of `AGENTS.md` is tool-dependent. The framework root `AGENTS.md` is retained on `main`; downstream apps copy `bootstrap/AGENTS.md` to become the app root `AGENTS.md`, keep that app file on `vibe`, and strip it from app `main`. Explicit prompts remain the portable fallback.
 
 Clear user direction overrides playbook defaults. For risky actions, the playbook pauses with a `PLAYBOOK BOUNDARY` explaining the exact action, target, rationale, risks, safer alternatives, and scoped approval required. After exact approval, it proceeds without repeating the same gate. Platform security, authorization, privacy, and legal limits remain non-overridable.
+
+## You Do Not Need Prompt Engineering
+
+Start with ordinary human language and rough intent. The playbook converts it into inspection, `PLAN:`, acceptance criteria, `BUILD:`, verification, and gauntlet review. It should ask only missing questions required to proceed; a separate prompt improver or re-authoring step is not required.
+
+Example:
+
+```text
+Improve the onboarding flow so first-time users know what to do next.
+```
+
+Formal `PLAN:` prompts remain optional tools for visible planning or cross-session handoff. The automatic progression is inspect → clarify only if necessary → plan → build → verify → gauntlet.
 
 ## Session Starters
 
@@ -37,7 +51,7 @@ Route promotions before aliases: `push to main`, `push vibe to main`, `push to d
 |-- AGENTS.md                     # framework maintainer bootstrap; main + vibe
 |-- agents/                       # canonical; published
 |   |-- 01-builder.agent.md
-|   |-- 02-critic.agent.md
+|   |-- 02-project-analyst.agent.md
 |   |-- 03-housekeeping.agent.md
 |   |-- 04-security.agent.md
 |   |-- 05-prod-readiness.agent.md
@@ -54,7 +68,7 @@ Route promotions before aliases: `push to main`, `push vibe to main`, `push to d
 |-- .github/                      # exact Copilot mirror; vibe only
 |   |-- agents/
 |   |   |-- 01-builder.agent.md
-|   |   |-- 02-critic.agent.md
+|   |   |-- 02-project-analyst.agent.md
 |   |   |-- 03-housekeeping.agent.md
 |   |   |-- 04-security.agent.md
 |   |   |-- 05-prod-readiness.agent.md
@@ -131,7 +145,7 @@ Scale it proportionally: `niche` uses local demo + seed/reset + smoke; `growth` 
 | `PLAN:` | A slice needs scope and proof criteria before code | Outputs files, schema, edge cases, Given/When/Then, verification, and rollback scope. |
 | `BUILD:` | Plan and acceptance criteria are clear | Builder implements one vertical slice and attaches real output or `UNVERIFIED`. |
 | `GAUNTLET:` | A slice is ready for review | Runs four reviewers in parallel, or sequentially in order when unavailable, then Gatekeeper; cap is 2 remediation cycles. |
-| Product Architect | Planning or review has a complex product/architecture decision | Advises UX, frontend, backend, data, API, operations, cost, and scale without changing the default gauntlet. |
+| Product Architect | Planning, spike, or review has a complex product/architecture decision | Advises frontend visual/interaction quality plus backend, data, API, operations, cost, and scale without changing the default gauntlet. |
 | `RECOVER:` | A crash, loop failure, or interrupted action occurs | Inspects Git/worktree/checkpoint state, reruns safe recorded verification, and recommends a non-destructive resume path. |
 | `CHECKPOINT:` | Starting a meaningful AI action | Records a human-readable action label and starting hash for all action micro-commits. |
 | `UNDO:` | Reverting one completed named action | Shows recent actions, asks for confirmation, and reverts the full range in one commit; conflicts halt and are listed. |
@@ -147,6 +161,68 @@ Wrap heavy builds, full suites, compilers, Docker, and Playwright commands with 
 ## Permission-Safe Contribution Fallback
 
 Direct push remains the first attempt. On permission or branch-protection failure, never force-push or bypass controls. Prefer a confirmed writable fork/remote PR and report its URL, base, head, commit SHA, and verification status. If no PR path exists, ask before choosing fork + PR, fork + issue marked **informal contribution**, `git format-patch`/patch export, maintainer-ready summary, or stop. Creating a fork, publishing publicly, opening an issue/PR, or attaching private files always requires confirmation. If no route is accepted, report `CONTRIBUTION UNAVAILABLE` with the exact error and preserve all local work.
+
+Before commit/push, fetch `origin`, compare with the tracked branch, integrate non-conflicting upstream, and re-verify. On conflicts, use published upstream behavior as the baseline and adapt local intent without silently discarding either side or rewriting shared history. Preserve configured human commit identity and add no AI/tool co-author trailer.
+
+## On-Demand Controls
+
+- `VIBE OFF` suspends playbook enforcement for later work without deleting installation files.
+- `VIBE ON` verifies the installation and resumes.
+- `VIBE STATUS` reports mode, revision, checkpoint, branch, and missing files.
+- `UNADOPT` inventories playbook-owned files, asks which archive/removal option to use, and preserves project-owned content.
+
+Direct push is the default only when explicitly invoked by the user. Finishing a task never auto-pushes; PR flow starts when permission/protection rejects push or the user selects PR-only operation.
+
+## Automated Defluff Promotion
+
+An optional GitHub Action may publish a clean `dev` or `main` snapshot. Prefer `workflow_dispatch`; post-merge automation is opt-in and never modifies `vibe`.
+
+Required workflow behavior:
+
+1. Check out a verified `vibe` SHA.
+2. Run configured smoke, test, and benchmark checks.
+3. Build a temporary clean snapshot.
+4. Remove `.vibe/`, the VIBE-PLAYBOOK root block, copied `.github/agents/`/`.github/prompts/`, and scratch/log/local-state artifacts.
+5. Preserve real `.github/workflows/` and app-owned configuration.
+6. Publish only after checks pass, following dev->main or direct-main policy.
+7. Never force-push or bypass protection.
+
+Minimal trigger:
+
+```yaml
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        required: true
+        type: choice
+        options: [dev, main]
+      source_sha:
+        required: true
+        type: string
+```
+
+Repository-specific commands remain placeholders until verified in `.vibe/PROJECT_MANIFEST.md`.
+
+## PR-Only Branch Protection
+
+For `dev` and/or `main`, configure GitHub Branch Rulesets:
+
+- Require a pull request before merging.
+- Require desired approvals and required status checks.
+- Require branches to be up to date.
+- Block force pushes and restrict deletion.
+- Apply rules to administrators/owners too when PR-only must be absolute.
+- Avoid owner/admin bypass exemptions unless deliberately intended.
+- Use CODEOWNERS only when ownership-based review is wanted.
+
+UI path: repository **Settings -> Rules -> Rulesets -> New branch ruleset**. Target the branch with an exact pattern such as `main` or `dev`, enable the options above, then save.
+
+When protection rejects direct push, the playbook uses its PR fallback; it never bypasses the rule.
+
+## Leaving the Playbook
+
+Use `UNADOPT` to inspect and remove only playbook-owned files. Choose an archive option first, preserve human root AGENTS content and project customizations, and commit only with explicit approval. This is distinct from `VIBE OFF`, which suspends behavior without deleting anything.
 
 ## Copy-Paste Prompts for Using `.vibe/` During a Session
 
@@ -167,7 +243,7 @@ BUILD: Use the Builder agent and the approved plan to implement one complete sli
 ### Run the gauntlet
 
 ```text
-GAUNTLET: Run Critic, Housekeeping, Security, and Prod-Readiness in parallel. If the harness cannot do that, run those roles sequentially in the same order and document the manual fallback. Require `PASS | PASS WITH NITS | BLOCK` verdicts with `file:line` evidence, then run Gatekeeper. Permit at most 2 remediation cycles before human escalation and update `.vibe/PROJECT_MANIFEST.md` plus `.vibe/PROMPT_JOURNAL.md`.
+GAUNTLET: Run Project Analyst, Housekeeping, Security, and Prod-Readiness in parallel. If the harness cannot do that, run those roles sequentially in the same order and document the manual fallback. Require `PASS | PASS WITH NITS | BLOCK` verdicts with `file:line` evidence, then run Gatekeeper. Permit at most 2 remediation cycles before human escalation and update `.vibe/PROJECT_MANIFEST.md` plus `.vibe/PROMPT_JOURNAL.md`.
 ```
 
 ### Recover interrupted work
