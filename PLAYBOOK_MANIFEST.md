@@ -41,7 +41,7 @@ Project-owned root and directory-local instructions govern architecture and impl
 
 ## Branch Contract
 
-- App repos use `vibe` for active coding, prompts, journal entries, decisions, and scratch context.
+- App repos default to solo `vibe`; team mode uses shared `vibe` for project truth and persistent `vibe-<workstream>` lanes for active work.
 - App `main` is pristine and deployable; no root `AGENTS.md`, `.vibe/`, sandbox, scratch, or release-local clutter.
 - `CHECKPOINT`: name an AI action and record its starting commit in `.vibe/CHECKPOINTS.md`.
 - `RECOVER:`: after a crash or interrupted loop, investigate Git/checkpoint/journal state read-only, rerun safe recorded verification, and require confirmation before resuming or changing repository state.
@@ -50,6 +50,7 @@ Project-owned root and directory-local instructions govern architecture and impl
 - `UNDO`: show the last 3-5 named actions, confirm one, and `git revert` its full range into a single `revert: <action-name>` commit. Halt and list conflicts; never use `git reset --hard` without explicit approval.
 - `PUSH`: commit ordinary work to `vibe`; app `PROMOTE` verifies and squashes into clean `dev` and/or `main`, then requires `git switch vibe` and a verified `vibe` branch. Dirty state halts and reports cleanup.
 - `dev` is optional and created only by its explicit dev promotion routes. It is a clean integration branch with no `.vibe/` working memory or session fluff—not another vibe workspace.
+- Shared `.vibe` truth is protected/curated: manifest, decisions, architecture, design, and integration status. Volatile journals/checkpoints belong to owner/workstream lanes.
 - `vibe-playbook` keeps canonical `agents/`, `prompts/`, and `templates/` on `main`; `.github/` and `.playbook/` remain on `vibe` for Copilot discovery and maintainer memory.
 - Playbook-repo promotion verifies the exact Copilot mirror, then strips `.github/` and `.playbook/` plus stray `.vibe/`, temporary test/scratch artifacts, and OS/editor noise (`.DS_Store`, `Thumbs.db`, swap/backup files). It preserves framework root `AGENTS.md`, `agents/`, `prompts/`, `bootstrap/`, `templates/`, `README.md`, `PLAYBOOK_MANIFEST.md`, and `CHANGELOG.md` on `main`.
 
@@ -67,15 +68,17 @@ Claims without exact command/output or inspected `file:line` evidence are `UNVER
 
 Product Architect is an on-demand planning/spike/review advisor for complex UX, frontend, backend, data, API, scale, cost, and competing-design choices. Consult it for major redesigns, backend/data/API/scale decisions, repeated architecture BLOCKs, and before irreversible architecture changes unless the reason is recorded. It does not implement or replace Gatekeeper; the default four-reviewer fan-out remains unchanged.
 
-Natural-language route order: `push to main`, `push vibe to main`, `push to dev`, and `push vibe to dev` are matched before `push` aliases. If `dev` exists, `push to main` updates/verifies `dev` first and promotes that snapshot to `main`; if absent, it promotes directly without creating `dev`.
+Natural-language route order: `push to main`, `push vibe to main`, `push to dev`, and `push vibe to dev` are matched before `push` aliases. Team mode first integrates a lane into protected shared `vibe`; if `dev` exists, promotion verifies it and then targets `main`; if absent, it targets `main` directly without creating `dev`.
 
 Never force-push `dev` or `main`. Report their SHAs, stripped files, verification, and final `vibe` branch. Defluff `dev` exactly like app `main`, preserving real workflows and configuration.
 
 Direct push is on-demand, never completion-triggered. `VIBE OFF` suspends behavior without deletion; `VIBE STATUS` reports mode/revision/checkpoint; `UNADOPT` inventories and removes only confirmed playbook-owned files.
 
-Automated defluff may be configured with `workflow_dispatch` or approved post-merge automation: verify a vibe SHA, build a clean target snapshot, strip `.vibe/` and copied playbook content, run checks, and publish only on success. Never modify vibe, bypass protection, or force-push.
+Team mode manifest fields are `collaboration mode`, `shared vibe branch`, `workstream branch`, and `context owner`. Persistent lane branches survive sessions; `TEAM INTEGRATE` preserves owner state, verifies the handoff, and uses a reviewed lane-to-shared `vibe` integration before dev/main promotion. The protected chain is `vibe-<workstream>` -> shared `vibe` -> optional `dev` -> `main`.
 
-For PR-only `dev`/`main`, use branch rulesets requiring PRs, desired approvals/checks, up-to-date branches, and blocked force push/deletion. To apply PR-only to owners/admins too, include them in the rules and avoid bypass exemptions.
+Automated defluff may be configured with `workflow_dispatch` or approved post-merge automation: require an approved SHA from `origin/vibe`, build a clean target snapshot, strip `.vibe/` and copied playbook content, run checks, and open/update a PR into `dev` or `main`. Record the source SHA and evidence; if `dev` exists, `dev` -> `main` remains a separate protected PR. Never modify `vibe`, bypass protection, or force-push.
+
+For team PR-only governance, apply branch rulesets to `vibe`, governed `vibe-*` lanes, and `dev`/`main`. Require PRs, desired approvals/checks, up-to-date branches, and blocked force push/deletion. Solo mode may keep direct `vibe` pushes. To apply PR-only to owners/admins too, include them in the rules and avoid bypass exemptions.
 
 If permissions or branch protection block a direct push, preserve local work and never force-push or bypass protection. Use a confirmed authorized fork/writable remote for a PR when possible; otherwise ask before fork + PR, fork + issue marked **informal contribution**, patch export, maintainer summary, or stop. Public fork/PR/issue and private attachment steps require explicit confirmation. No accepted route means `CONTRIBUTION UNAVAILABLE` plus exact error and manual next steps.
 

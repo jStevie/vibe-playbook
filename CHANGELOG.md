@@ -26,6 +26,7 @@
 - Documented that ordinary human intent is sufficient; a separate prompt-improver step is not required.
 - Added conditional Product Architect depth for visual/interaction design, backend/data/scale architecture, SPIKE comparison, and repeated architecture remediation.
 - Added a root-cause-first `DEBUG:` workflow with reproduction, hypothesis testing, regression evidence, and gauntlet validation.
+- Optional team collaboration mode with shared `vibe` truth, persistent workstream lanes, protected lane -> `vibe` -> `dev`/`main` governance, and owner-scoped journals/checkpoints.
 
 ## [1.0.0] - 2026-12-29
 

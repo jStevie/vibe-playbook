@@ -7,7 +7,7 @@ Run the release `PROMOTE` workflow. Stop on any failed or `UNVERIFIED` required 
 
 ## Pre-flight on `vibe`
 
-1. Run `git fetch origin`; confirm `origin/vibe`, `origin/dev` when present, and `origin/main` are evaluated. Confirm the worktree is clean and no session branch is used.
+1. Run `git fetch origin`; confirm shared `origin/vibe`, the configured workstream branch, `origin/dev` when present, and `origin/main`. Team mode uses a persistent `vibe-<workstream>` branch, not a session branch.
 2. Inspect diff against `main`; identify release content versus `.vibe/`, sandbox, scratch, and local files.
 3. Run the configured smoke, test, and build commands. Attach exact command/output.
 4. Run the full gauntlet; no unresolved BLOCK or exceeded two-cycle cap.
@@ -18,6 +18,7 @@ Integrate non-conflicting upstream first and re-run verification. On conflict, p
 
 ## Clean Integration Branch Rules
 
+- Shared `vibe` is the team source of project truth. Workstream branches integrate into it through reviewed updates; do not overwrite another owner's journal, checkpoint, decisions, or lane files.
 - `dev` is optional and is never created by ordinary `push` or direct `push to main` when absent.
 - Create/update `dev` only through the explicit dev promotion routes below, unless `dev` already exists and the main promotion must use it as the integration gate.
 - `dev` is a clean, deployable/integration-testable branch with no `.vibe/`, app-root Vibe Playbook `AGENTS.md`, playbook-copied `.github/agents/` or `.github/prompts/`, sandbox, scratch, logs, or local state.
@@ -51,6 +52,8 @@ For `push to main`:
 3. If `dev` exists, first defluff/promote the same approved `vibe` release into `dev`, verify and push `origin/dev`, confirm its tree matches the approved release, then promote that verified `dev` state into `main`.
 4. Push `origin/main`, return to `vibe`, and report `vibe`, `dev`, and `main` SHAs.
 
+In team mode, before release integrate the approved workstream into shared `vibe`, run the shared-context gauntlet, and verify shared `.vibe` decisions/manifest do not conflict with other active lanes. The release starts from that verified shared `vibe` snapshot.
+
 If direct `origin/vibe` or `origin/main` push is denied, use the permission-safe fallback in `prompts/git-push.prompt.md`: preserve local work, never force-push or bypass protection, prefer a confirmed fork/writable-remote PR, and otherwise ask about fork + issue marked **informal contribution**, `git format-patch`/patch export, maintainer-ready summary, or stop without publishing.
 
 When a PR is opened, report PR URL, base, head, commit SHA, and verification status. Require scoped confirmation before any fork, public publication, PR/issue, or sensitive/private attachment. Use the `PLAYBOOK BOUNDARY` format and record why the playbook pauses, concrete risks, alternatives, and exact approval needed. If no route is accepted, report `CONTRIBUTION UNAVAILABLE` with the exact error and keep local work intact.
@@ -63,12 +66,12 @@ This `PROMOTE` workflow is for app repositories using the persistent `vibe`/clea
 
 For `vibe-playbook` itself, require `sh scripts/sync-copilot-mirror.sh --check`, strip `.github/` and `.playbook/` from `main`, exclude stray `.vibe/`, temporary test/scratch artifacts, and OS/editor noise (`.DS_Store`, `Thumbs.db`, swap/backup files), and preserve the framework root `AGENTS.md`, `agents/`, `prompts/`, `bootstrap/`, `templates/`, `README.md`, `PLAYBOOK_MANIFEST.md`, and `CHANGELOG.md` on `main`.
 
-Automated defluff may run only through explicitly configured `workflow_dispatch` or approved post-merge automation. It may publish a clean dev/main snapshot but must never modify vibe, bypass checks/protection, or force-push. Apply the same removal/preservation rules as manual promotion and publish nothing on failed verification.
+Automated defluff may run only through explicitly configured `workflow_dispatch` or approved post-merge automation. Require a `source_sha` that matches an approved `origin/vibe` commit; reject arbitrary or workstream SHA inputs. It must create an automation-owned clean promotion branch, open/update a PR into the protected `dev` or `main` target, and include the source `vibe` SHA plus verification evidence. If `dev` exists, promotion to `main` is a separate protected PR from the verified `dev` result. Apply the same removal/preservation rules as manual promotion; never modify vibe, bypass checks/protection, create `dev` silently, or force-push, and publish nothing on failed verification.
 
 ## Natural-Language Routes
 
-- `push to main`: push `origin/vibe` first. If `dev` exists, promote/verify/push `dev` and then promote `dev` to `main`; if `dev` is absent, promote directly to `main`.
-- `push vibe to main`: defluff and promote the existing `vibe` work to `origin/main`, then switch back to `vibe`.
-- `push to dev`: push `origin/vibe`, create `dev` only if absent, then defluff/verify/push `origin/dev`.
-- `push vibe to dev`: defluff the saved `vibe`, create `dev` only if absent, verify/push `origin/dev`.
-- `push`, `push it up`, or `push up`: after evaluating all promotion routes above, use the everyday `PUSH` workflow to `origin/vibe` only.
+- `push to main`: in solo mode push `origin/vibe`; in team mode first complete `TEAM INTEGRATE` into shared `vibe`. If `dev` exists, promote/verify it and open the protected `dev` PR, then promote verified `dev` through a separate protected `main` PR; if `dev` is absent, open a protected PR directly to `main`.
+- `push vibe to main`: defluff and promote the existing verified shared `vibe` work to `main` through its configured direct/PR path, then switch back to `vibe`.
+- `push to dev`: save verified shared `vibe`, create `dev` only through the explicit route if absent, defluff/verify, and update `dev` through its configured direct/PR path.
+- `push vibe to dev`: defluff the verified shared `vibe`, create `dev` only through the explicit route, verify, and update `dev` through its configured direct/PR path.
+- `push`, `push it up`, or `push up`: after evaluating all promotion routes above, use the everyday `PUSH` workflow to `origin/vibe` in solo mode or the configured persistent workstream branch in team mode.

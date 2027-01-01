@@ -23,7 +23,9 @@ Adopt this existing repository into the Vibe Coding Playbook with gradual confor
 5. Install `.vibe/ROOT_AGENTS.md` at the app root: copy it if no root `AGENTS.md` exists; replace a root file that is only the `# Vibe Coding App Bootstrap`; otherwise append the exact `<!-- VIBE-PLAYBOOK:START/END -->` block. Never overwrite unrelated human instructions. This root pointer is vibe-only and must be stripped from app `main`.
 6. Inspect verified repository files, scripts, configuration, architecture, tests, and git state. Populate `.vibe/PROJECT_MANIFEST.md` from that evidence only, including discovered instruction paths/scopes/owners; mark unknowns `UNVERIFIED`.
 7. Ask for `scale_tier` only if `niche | growth | enterprise` is genuinely unclear. Do not ask unrelated questions.
+   Ask for `collaboration mode: solo | team`. Solo is default; in team mode, ask for the shared branch (`vibe` default), workstream branch, and context owner.
 8. Add an initial `baseline-adopted` entry to `.vibe/CHECKPOINTS.md` containing the timestamp, current commit baseline, files/scope summary, and `active` status.
+   In team mode, create `.vibe/people/<owner>/` or `.vibe/workstreams/<name>/` and write that lane's journal/checkpoint instead of another member's files.
 9. If this app's canonical remote is read-only, follow the permission-safe `git-push` fallback: preserve work, prefer a confirmed writable fork/remote PR, or ask before an informal fork issue, patch export, maintainer summary, or stop.
 10. For direct instruction conflicts, record both interpretations and options in `.vibe/DECISIONS.md`, then ask the project owner. Never silently select one.
 11. Inspect existing test/demo infrastructure. Define a non-production mode flag, launch URL, fictional seed/reset behavior, and smoke/critical-workflow thresholds by `scale_tier`; mark unavailable details `UNVERIFIED`.
