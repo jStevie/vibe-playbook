@@ -11,8 +11,8 @@ Reusable controls for software implementation, architecture, testing, verificati
 
 | Path | Use |
 | --- | --- |
-| `AGENTS.md` | Published maintainer bootstrap for this framework. |
-| `bootstrap/AGENTS.md` | Copy to a downstream app root as vibe-only bootstrap fluff. |
+| `AGENTS.md` | Maintainer guidance for this framework repository. |
+| `bootstrap/AGENTS.md` | Intended drop-in app bootstrap; identifies canonical `jStevie/vibe-playbook` `main` and runs portable adoption. |
 | `templates/` | Copy to an app's `.vibe/` directory on `vibe`. |
 | `templates/ROOT_AGENTS.md` | Thin root pointer or delimited block installed on app `vibe`. |
 | `agents/` | Canonical, model-neutral Builder and review agents. |
@@ -26,7 +26,7 @@ Reusable controls for software implementation, architecture, testing, verificati
 1. Use the persistent `vibe` branch; never create a per-session branch.
 2. Copy `templates/` into the app's `.vibe/` and copy `agents/` plus `prompts/` into the app's `.github/` adapter folders when Copilot auto-discovery is wanted.
 3. Replace template placeholders, choose `niche`, `growth`, or `enterprise`, and pin setup commands.
-4. Optionally copy `bootstrap/AGENTS.md` to auto-start adoption, then install `templates/ROOT_AGENTS.md` as the lean app root pointer. Human root instructions are preserved with the delimited block.
+4. Drop `bootstrap/AGENTS.md` into the app root for self-contained adoption, then install `templates/ROOT_AGENTS.md` as the lean pointer. The bootstrap fetches/reads the canonical source and does not assume a local checkout; human instructions are preserved with the delimited block.
 5. Add `.env.example`, fail-loud startup environment validation, and pinned dependencies before building.
 6. Copy `scripts/heavy-run.sh` and `scripts/heavy-run.ps1`; serialize heavy commands through the machine-wide `~/.vibe-heavy-lock`.
 7. Read `.vibe/AGENTS.md` and `.vibe/PROJECT_MANIFEST.md` at the start of every task.
