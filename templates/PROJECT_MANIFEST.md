@@ -7,6 +7,10 @@
 - **Primary users:** <!-- Who depends on this? -->
 - **Status:** <!-- Prototype | active | production -->
 - **Playbook mode:** on
+- **Playbook source:** https://github.com/jStevie/vibe-playbook
+- **Playbook branch:** main
+- **Installed playbook revision:** <!-- canonical main SHA after adoption/update -->
+- **Last playbook update check:** <!-- ISO-8601 timestamp after successful adoption/update verification -->
 - **Collaboration mode:** <!-- solo | team; default solo -->
 - **Shared vibe branch:** <!-- vibe -->
 - **Workstream branch:** <!-- solo: same as shared; team: vibe-<owner|workstream> -->

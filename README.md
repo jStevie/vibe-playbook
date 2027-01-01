@@ -66,6 +66,7 @@ On `vibe`, summarize the current constraints and conventions. Keep `templates/` 
 |   |-- git-promote.prompt.md
 |   |-- git-push.prompt.md
 |   |-- plan-and-build.prompt.md
+|   |-- update-playbook.prompt.md
 |   `-- recover.prompt.md
 |-- .github/                      # exact Copilot mirror; vibe only
 |   |-- agents/
@@ -83,6 +84,7 @@ On `vibe`, summarize the current constraints and conventions. Keep `templates/` 
 |       |-- git-promote.prompt.md
 |       |-- git-push.prompt.md
 |       |-- plan-and-build.prompt.md
+|       |-- update-playbook.prompt.md
 |       `-- recover.prompt.md
 |-- .playbook/                     # maintainer memory; vibe only
 |   |-- DECISIONS.md
@@ -99,11 +101,13 @@ On `vibe`, summarize the current constraints and conventions. Keep `templates/` 
 |   |-- .gitignore
 |   |-- PROJECT_MANIFEST.md
 |   |-- PROMPT_JOURNAL.md
+|   |-- playbook-update-check.sh
 |   `-- smoke.sh
 |-- scripts/
 |   |-- heavy-run.ps1
 |   |-- heavy-run.sh
 |   |-- sync-copilot-mirror.sh
+|   |-- verify-playbook-update.sh
 |   `-- verify-recovery.sh
 |-- CHANGELOG.md
 |-- PLAYBOOK_MANIFEST.md
@@ -126,6 +130,17 @@ https://github.com/jStevie/vibe-playbook
 6. Run `git switch vibe` or create/push it from the verified baseline. Do not create per-session branches.
 7. Read `.vibe/AGENTS.md` after bootstrap, then report created files, unverified fields, current branch, and exact verification performed.
 ```
+
+## Automatic Playbook Updates
+
+An adopted app checks the canonical repository once at the start of every new human prompt when `Playbook mode: on`. The hot path is `.vibe/playbook-update-check.sh`: it reads four manifest fields and runs only `git ls-remote` against `https://github.com/jStevie/vibe-playbook`, branch `main`. It does not clone, fetch, checkout, or inspect framework content when the SHA is current.
+
+- `CURRENT`: continue immediately.
+- `UPDATE_AVAILABLE old=<sha> new=<sha>`: run `prompts/update-playbook.prompt.md`, fetch canonical `main`, preserve project-owned state, verify, record the new revision, reload instructions, and re-evaluate the original prompt.
+- `UNVERIFIED reason=<short reason>`: continue on the installed revision and report only playbook freshness as unverified.
+- `VIBE OFF`: skip the network check; `VIBE ON` and `VIBE STATUS` perform it.
+
+The update path owns only canonical templates, agents, prompts, and the update-check helper. Manifest values, decisions, journals, checkpoints, owner lanes, local commands, architecture, and app-specific additions are preserved. Direct or uncertain conflicts are recorded rather than overwritten.
 
 ## Demo and Benchmark Contract
 
@@ -207,8 +222,8 @@ Rules:
 ## On-Demand Controls
 
 - `VIBE OFF` suspends playbook enforcement for later work without deleting installation files.
-- `VIBE ON` verifies the installation and resumes.
-- `VIBE STATUS` reports mode, revision, checkpoint, branch, and missing files.
+- `VIBE ON` verifies the installation, checks canonical freshness, and resumes.
+- `VIBE STATUS` reports mode, `CURRENT`/`UPDATE_AVAILABLE`/`UNVERIFIED`, installed revision, checkpoint, branch, and missing files.
 - `UNADOPT` inventories playbook-owned files, asks which archive/removal option to use, and preserves project-owned content.
 
 Direct push is the default only when explicitly invoked by the user. Finishing a task never auto-pushes; PR flow starts when permission/protection rejects push or the user selects PR-only operation.

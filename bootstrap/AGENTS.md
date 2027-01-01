@@ -16,15 +16,16 @@ Portable adoption prompt: `prompts/adopt-existing.prompt.md`
 6. Populate `.vibe/PROJECT_MANIFEST.md` from verified evidence; ask only for unclear `scale_tier`.
 7. Verify copied paths and report `UNVERIFIED` items.
 8. Replace this bootstrap with `.vibe/ROOT_AGENTS.md`, or append its VIBE-PLAYBOOK block when preserving a human root `AGENTS.md`.
-9. Record `Playbook mode: on` and the installed source revision.
+9. Record `Playbook mode: on`, canonical source/branch, and the installed source revision.
 
 ## After Bootstrap
 
 Read `.vibe/AGENTS.md`, `.vibe/PROJECT_MANIFEST.md`, recent `.vibe/PROMPT_JOURNAL.md`, and active `.vibe/CHECKPOINTS.md`. Treat `.vibe/AGENTS.md` as the always-on app constitution.
+At the start of every later human prompt, when playbook mode is on, run `.vibe/playbook-update-check.sh` once. On `UPDATE_AVAILABLE`, follow `prompts/update-playbook.prompt.md`, reload, and re-evaluate the prompt; on `UNVERIFIED`, continue using the installed revision.
 
 Accept ordinary human intent without requiring a separate prompt-improver step. Inspect the project, ask only missing questions, and convert the request into plan, build, verification, and gauntlet work; formal prompts remain optional for visibility or handoff.
 
-Use `VIBE OFF` to suspend playbook behavior without deleting files, `VIBE ON` to resume, `VIBE STATUS` to inspect state, and `UNADOPT` only for confirmed removal.
+Use `VIBE OFF` to suspend playbook behavior/checks, `VIBE ON` to verify freshness and resume, `VIBE STATUS` to report freshness/state, and `UNADOPT` only for confirmed removal.
 
 ## Safety
 
