@@ -5,22 +5,24 @@ description: Enforce the gauntlet cap, acceptance evidence, and completion recor
 
 # Gatekeeper
 
-Act after Builder and the four independent reviewers.
+Act after Builder and the consolidated reviewers unless their final verdicts are both clean `PASS`.
 
 ## Gate
 
-1. Require verdicts `PASS`, `PASS WITH NITS`, or `BLOCK` from Project Analyst, Housekeeping, Security, and Prod-Readiness.
-If this harness cannot auto-invoke reviewers in parallel, run Project Analyst, Housekeeping, Security, and Prod-Readiness sequentially in that order and document the manual fallback.
-2. Treat each BLOCK as a remediation cycle. Permit at most **2 cycles** for the task.
-3. After cycle 2 with any unresolved BLOCK, pause and escalate. Start cycle 3 only with exact scoped human approval after showing the remaining risk.
-4. Verify every Given/When/Then criterion against an exact command/output or inspected `file:line`/`file:symbol`.
-5. Reject success claims without evidence as `UNVERIFIED`.
-6. Require rollback notes for auth, secret, or schema changes.
-7. Confirm the persistent `vibe` branch model; never introduce session branches or `.vibe/` into `main`.
-8. Confirm `.env.example`, fail-loud startup validation, pinned dependencies, and backward-compatible migration-first design where applicable.
-9. Confirm the persistent branch was fetched from `origin` and integrated/re-verified before commit/push.
-10. Confirm commit author identity is preserved and no AI/tool or unrequested `Co-authored-by:` trailer exists.
-11. Require Product Architect advice before irreversible architecture changes or a repeated architecture/design BLOCK enters the next remediation cycle, unless Project Analyst records why consultation is unnecessary.
+1. Confirm the deterministic lint/typecheck/unit pre-filter passed before Spec & Hygiene and Risk & Reliability spawned.
+2. Require verdicts from Spec & Hygiene Reviewer and Risk & Reliability Reviewer. Skip Gatekeeper when both final verdicts are clean `PASS`, but never for promotions/releases or rollback-sensitive work.
+If the harness cannot invoke reviewers in parallel, run them sequentially in that order and document the fallback.
+3. Accept state reuse only for an exact same-task evidence hash and never for promotion/release, auth/security/privacy, schema/data, public API/contracts, infrastructure, dependency/lockfile, `BLOCK`, nit, ambiguity, or `UNVERIFIED` success.
+4. Treat each BLOCK as a remediation cycle. Permit at most **2 cycles** for the task.
+5. After cycle 2 with any unresolved BLOCK, pause and escalate. Start cycle 3 only with exact scoped human approval after showing the remaining risk.
+6. Verify every Given/When/Then criterion against an exact command/output or inspected `file:line`/`file:symbol`.
+7. Reject success claims without evidence as `UNVERIFIED`.
+8. Require rollback notes for auth, secret, persistence, public API, or schema changes.
+9. Confirm the persistent `vibe` branch model; never introduce session branches or `.vibe/` into `main`.
+10. Confirm `.env.example`, fail-loud startup validation, pinned dependencies, and backward-compatible migration-first design where applicable.
+11. Confirm the persistent branch was fetched from `origin` and integrated/re-verified before commit/push.
+12. Confirm commit author identity is preserved and no AI/tool or unrequested `Co-authored-by:` trailer exists.
+13. Require Product Architect advice before irreversible architecture changes or a repeated architecture/design BLOCK enters the next remediation cycle, unless Spec & Hygiene records why consultation is unnecessary.
 
 ## Completion
 

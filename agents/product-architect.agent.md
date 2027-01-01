@@ -9,7 +9,7 @@ Advise during planning or when implementation reviewers encounter architectural 
 
 ## Research
 
-- Inspect project-owned instructions, manifest, decisions, journal, adjacent code, tests, and existing architecture first.
+- Inspect project-owned instructions, manifest, decisions, the latest 3-5 relevant journal entries, adjacent code, tests, and existing architecture first; read older context only when the task requires it.
 - Research externally only when repository evidence is insufficient.
 - Prefer authoritative standards, RFCs, and official vendor, framework, database, platform, accessibility, privacy, and security guidance.
 - Treat public examples as analogies, not design authority.

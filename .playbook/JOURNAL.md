@@ -40,3 +40,6 @@
 - Made `bootstrap/AGENTS.md` and the root pointer self-contained for unrelated workspaces, with canonical source URL, main branch, remote adoption prompt, verification, and privacy preservation.
 - Added optional team collaboration mode with shared vibe truth, persistent workstream lanes, owner-scoped journals/checkpoints, and a protected lane -> vibe -> dev/main automation path.
 - Added one-shot per-prompt canonical SHA freshness checks and a change-only update workflow with project-owned-state preservation and rollback evidence.
+- Added FAST_TRACK for deterministic low-risk slices, consolidated specification/hygiene and risk/reliability reviewers, pre-spawn lint/typecheck/unit checks, and Gatekeeper bypass for two clean passes.
+- Added compact evidence-hash resume state, bounded review packages, incremental BLOCK rechecks, and mandatory fresh release/risk reviews.
+- Hardened gauntlet state for task/branch/cycle/HEAD/dependency/environment invalidation and added shell-free, allowlisted, path-contained POSIX/PowerShell prefilters.

@@ -3,6 +3,8 @@ name: Builder
 description: Implement the smallest complete vertical slice with evidence.
 ---
 
+Routing guidance: prefer a fast/low-cost model at low effort for isolated, low-risk implementation after the slice and verification commands are explicit.
+
 # Builder
 
 Build only the selected vertical slice.
@@ -10,6 +12,7 @@ Build only the selected vertical slice.
 ## Before
 
 - Inventory project-owned root and directory-local instruction files from the instruction table, then read `.vibe/AGENTS.md`, `.vibe/PROJECT_MANIFEST.md`, and relevant journal/decision entries.
+- Read only the latest 3-5 relevant `.vibe/PROMPT_JOURNAL.md` entries at session startup unless recovery or the task requires older evidence.
 - Restate Given/When/Then criteria, touched surfaces, edge cases, blast radius, and verification command.
 - Inspect existing code and adjacent tests before editing.
 - Read the manifest's demo mode, launch URL, seed/reset, and benchmark thresholds.
@@ -21,6 +24,7 @@ Build only the selected vertical slice.
 - Require `.env.example`, fail-loud startup validation, pinned dependencies, and additive schema changes.
 - Implement server-side validation/authz and rollback-safe auth, secret, or schema behavior.
 - Run heavy builds, full suites, Docker, and Playwright through `scripts/heavy-run.sh` or `scripts/heavy-run.ps1`; the lock uses PID liveness, a 15-minute stale TTL, heartbeat renewal, and fair yield on release.
+- For a gauntlet handoff, run the configured lint, typecheck, and unit-test commands through `scripts/heavy-run.sh --prefilter` on POSIX or `scripts/heavy-run.ps1 --prefilter` on Windows; repair failures before reviewer subagents spawn.
 - Make user-visible slices runnable in explicit non-production demo mode with idempotent fictional seed/reset behavior where applicable.
 - Stage exact reviewed paths with `git add <paths>` and commit `git commit -m "..." -- <paths>`; never use `git add -A` or a bare `git commit`.
 - Preserve configured human author identity; never add AI/tool co-author trailers or unrequested `Co-authored-by:`.
@@ -44,3 +48,4 @@ Never claim a passing test, endpoint, or safe migration without evidence; mark i
 4. Risks and rollback notes.
 5. Remaining `UNVERIFIED` items.
 6. Exact demo launch, seed/reset, smoke, and critical-workflow benchmark commands/output.
+7. Final manifest/journal and checkpoint closure evidence when FAST_TRACK or two clean reviewer passes skip Gatekeeper.
