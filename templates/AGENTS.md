@@ -5,6 +5,7 @@
 2. Confirm the persistent branch is `vibe`. Do not create session branches.
 3. State the slice, criteria, verification, and architect need; use `DEBUG:` for bugs and `RECOVER:` after interruptions.
 4. Read `Playbook mode`; `VIBE OFF` suspends enforcement without deletion; `VIBE ON` resumes, and `VIBE STATUS` reports state. `UNADOPT` requires confirmation.
+In team mode, use persistent `vibe-<workstream>` and write only your owned lane; shared `.vibe` truth is updated through review.
 ## Instruction Precedence
 
 - Read project-owned and directory-local instructions before playbook guidance; they govern architecture, conventions, and business rules.
@@ -19,7 +20,6 @@
 - Once exact scoped approval is given, proceed without repeating the same playbook gate unless evidence or scope changes.
 
 Use `VIBE OFF` to suspend for later work, `VIBE ON` to resume after verification, `VIBE STATUS` to report mode/revision/checkpoint, and `UNADOPT` only for confirmed removal.
-
 ## Non-Negotiables
 
 - **Evidence:** Never claim tests pass, endpoints exist, or changes are safe without the exact command run or file/symbol inspected. Otherwise write `UNVERIFIED`.

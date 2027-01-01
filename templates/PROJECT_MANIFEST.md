@@ -7,6 +7,10 @@
 - **Primary users:** <!-- Who depends on this? -->
 - **Status:** <!-- Prototype | active | production -->
 - **Playbook mode:** on
+- **Collaboration mode:** <!-- solo | team; default solo -->
+- **Shared vibe branch:** <!-- vibe -->
+- **Workstream branch:** <!-- solo: same as shared; team: vibe-<owner|workstream> -->
+- **Context owner:** <!-- person/team responsible for volatile local files -->
 
 ## Commands
 

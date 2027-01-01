@@ -1,1 +1,4 @@
 captures/
+local/
+people/*/cache/
+workstreams/*/cache/

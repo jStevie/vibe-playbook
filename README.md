@@ -33,7 +33,9 @@ Work in this app repository. The canonical playbook source is https://github.com
 
 If this app has no `.vibe/` yet, load `prompts/adopt-existing.prompt.md` from that source and follow it to inventory and preserve project-owned instruction files, install `.vibe/`, and create persistent `vibe`; for Copilot, copy canonical `agents/` and `prompts/` into this app's `.github/agents/` and `.github/prompts/`; for other tools, read/load the canonical Markdown directly. If `.vibe/` already exists, read project-owned and directory-local instructions first, then `.vibe/AGENTS.md`, `.vibe/PROJECT_MANIFEST.md`, and recent `.vibe/PROMPT_JOURNAL.md`. Use gradual conformance and escalate direct rule conflicts through `.vibe/DECISIONS.md` instead of silently choosing.
 
-Route promotions before aliases: `push to main`, `push vibe to main`, `push to dev`, and `push vibe to dev`; only then use `push`, `push it up`, or `push up` for `origin/vibe`. `dev` is optional and created only by a dev route. If `dev` exists, `push to main` flows `vibe` -> verified clean `dev` -> `main`; otherwise it stays direct `vibe` -> `main`.
+Route promotions before aliases: `push to main`, `push vibe to main`, `push to dev`, and `push vibe to dev`; only then use `push`, `push it up`, or `push up` for the configured persistent branch. `dev` is optional and created only by a dev route. If `dev` exists, `push to main` flows verified `vibe` -> clean `dev` -> `main` (using protected PRs where configured); otherwise it flows verified `vibe` -> `main`.
+
+Solo mode is default. In team mode, use shared `vibe` for project truth and a persistent `vibe-<workstream>` or `vibe-<owner>` branch for active work. Integrate that lane into shared `vibe` through reviewed updates; do not use per-session branches.
 ```
 
 ### Playbook Development / Maintainer Opener
@@ -152,11 +154,11 @@ Scale it proportionally: `niche` uses local demo + seed/reset + smoke; `growth` 
 | `UNADOPT` | Leave the playbook | Inventories and confirms removal/archive of playbook-owned files only. |
 | `CHECKPOINT:` | Starting a meaningful AI action | Records a human-readable action label and starting hash for all action micro-commits. |
 | `UNDO:` | Reverting one completed named action | Shows recent actions, asks for confirmation, and reverts the full range in one commit; conflicts halt and are listed. |
-| `push vibe to main` | Release the current saved `vibe` state | Defluffs and pushes clean `main`, then switches back to `vibe`; permission denial routes to a confirmed PR fallback. |
-| `push to main` | Save and then release | Pushes `vibe` first, halts on failure, then promotes clean `main`; permission denial routes to a confirmed PR fallback. |
-| `push vibe to dev` | Release the saved `vibe` state to optional integration | Creates `dev` only when invoked, then defluffs, verifies, pushes, and returns to `vibe`. |
-| `push to dev` | Save and integrate | Pushes `vibe`, creates `dev` only if absent, then defluffs/verifies/pushes `origin/dev`. |
-| `push` / `push it up` / `push up` | Save completed work on the persistent branch | Pushes to `origin/vibe`; on denial, preserve work and use a confirmed fork/PR or other non-destructive contribution option. |
+| `push vibe to main` | Release the current verified shared/saved `vibe` state | Defluffs and publishes clean `main`, directly or through a protected PR, then switches back to `vibe`. |
+| `push to main` | Save and then release | Solo pushes `vibe`; team mode integrates the lane into shared `vibe` first. Then publishes clean `main` directly or through configured protected PRs. |
+| `push vibe to dev` | Release verified `vibe` state to optional integration | Creates `dev` only when invoked, then defluffs, verifies, and publishes directly or through a protected PR. |
+| `push to dev` | Save and integrate | Solo saves `vibe`; team mode first integrates the lane into shared `vibe`. Then updates optional `dev` through its configured direct/PR path. |
+| `push` / `push it up` / `push up` | Save completed work on the persistent branch | Pushes `origin/vibe` in solo mode or `origin/vibe-<workstream>` in team mode; protection denial uses the confirmed PR fallback. |
 | `promote` | Release verified work | Runs pre-flight checks, squashes to clean `main`, strips `.vibe/` and scratch files, tags, then returns to `vibe`. |
 
 Wrap heavy builds, full suites, compilers, Docker, and Playwright commands with `scripts/heavy-run.sh` or `scripts/heavy-run.ps1`. Light planning, edits, and reviews remain parallel. For frontend work, lock visuals with optional `design.md` or `.vibe/DESIGN_SYSTEM.md`; `.vibe/captures/` is gitignored.
@@ -166,6 +168,41 @@ Wrap heavy builds, full suites, compilers, Docker, and Playwright commands with 
 Direct push remains the first attempt. On permission or branch-protection failure, never force-push or bypass controls. Prefer a confirmed writable fork/remote PR and report its URL, base, head, commit SHA, and verification status. If no PR path exists, ask before choosing fork + PR, fork + issue marked **informal contribution**, `git format-patch`/patch export, maintainer-ready summary, or stop. Creating a fork, publishing publicly, opening an issue/PR, or attaching private files always requires confirmation. If no route is accepted, report `CONTRIBUTION UNAVAILABLE` with the exact error and preserve all local work.
 
 Before commit/push, fetch `origin`, compare with the tracked branch, integrate non-conflicting upstream, and re-verify. On conflicts, use published upstream behavior as the baseline and adapt local intent without silently discarding either side or rewriting shared history. Preserve configured human commit identity and add no AI/tool co-author trailer.
+
+## Team Mode
+
+Solo mode keeps the current `vibe` model. Team mode separates shared truth from volatile work:
+
+```text
+vibe                    shared project truth
+vibe-<workstream>       durable person/team work lane
+dev                     clean integration target
+main                    clean release target
+```
+
+Shared `.vibe/` content includes manifest, decisions, architecture/design references, command contracts, and integration status. Volatile handoffs live in owner/workstream lanes:
+
+```text
+.vibe/
+├── shared/
+├── people/<owner>/
+│   ├── CHECKPOINTS.md
+│   └── JOURNAL.md
+└── workstreams/<name>/
+    ├── CHECKPOINTS.md
+    └── JOURNAL.md
+```
+
+Rules:
+
+- Each owner writes only their own volatile files.
+- Shared manifest/decisions changes are reviewed before merging into shared `vibe`.
+- Workstream branches are durable, not per-session.
+- Fetch shared `vibe` before pushing/integrating.
+- Promote an approved workstream into shared `vibe`, then into clean `dev` and/or `main`.
+- Use `TEAM INTEGRATE` to save the persistent lane, preserve owner/workstream state, run verification and the gauntlet, and update shared `vibe`.
+- Protect shared `vibe` when multiple contributors are active; require PR review/status checks where appropriate.
+- Archive or delete a workstream only after its code and shared context are integrated.
 
 ## On-Demand Controls
 
@@ -178,17 +215,20 @@ Direct push is the default only when explicitly invoked by the user. Finishing a
 
 ## Automated Defluff Promotion
 
-An optional GitHub Action may publish a clean `dev` or `main` snapshot. Prefer `workflow_dispatch`; post-merge automation is opt-in and never modifies `vibe`.
+An optional GitHub Action may publish a clean `dev` or `main` snapshot from an approved `vibe` SHA. Prefer `workflow_dispatch`; post-merge automation is opt-in and never modifies `vibe`.
+
+Team path: `vibe-<workstream>` -> reviewed `vibe` -> automated clean snapshot -> PR to `dev` -> PR to `main`. If `dev` is absent, the path is reviewed `vibe` -> PR to `main`. Solo mode may push `vibe` directly when its rules permit, but automation still requires a verified `origin/vibe` SHA.
 
 Required workflow behavior:
 
-1. Check out a verified `vibe` SHA.
+1. Require an approved `source_sha` that matches `origin/vibe`; reject arbitrary SHAs and workstream branches as release sources.
 2. Run configured smoke, test, and benchmark checks.
 3. Build a temporary clean snapshot.
 4. Remove `.vibe/`, the VIBE-PLAYBOOK root block, copied `.github/agents/`/`.github/prompts/`, and scratch/log/local-state artifacts.
 5. Preserve real `.github/workflows/` and app-owned configuration.
-6. Publish only after checks pass, following dev->main or direct-main policy.
-7. Never force-push or bypass protection.
+6. Commit the clean snapshot to an automation-owned promotion branch and open/update a PR into `dev` or `main`; include the source `vibe` SHA and verification evidence.
+7. If `dev` exists, promote the verified `dev` result to `main` through a separate protected PR. Never silently create `dev`.
+8. Publish only after checks pass and never force-push or bypass protection.
 
 Minimal trigger:
 
@@ -209,7 +249,9 @@ Repository-specific commands remain placeholders until verified in `.vibe/PROJEC
 
 ## PR-Only Branch Protection
 
-For `dev` and/or `main`, configure GitHub Branch Rulesets:
+For team mode, protect the full promotion chain. Require PRs into shared `vibe` and protect durable `vibe-*` lanes where contributors must collaborate; then protect `dev` and/or `main`. Solo mode may leave direct `vibe` pushes enabled if explicit invocation is allowed.
+
+Configure GitHub Branch Rulesets for each governed pattern (`vibe`, `vibe-*`, `dev`, `main`) as appropriate:
 
 - Require a pull request before merging.
 - Require desired approvals and required status checks.
@@ -219,9 +261,9 @@ For `dev` and/or `main`, configure GitHub Branch Rulesets:
 - Avoid owner/admin bypass exemptions unless deliberately intended.
 - Use CODEOWNERS only when ownership-based review is wanted.
 
-UI path: repository **Settings -> Rules -> Rulesets -> New branch ruleset**. Target the branch with an exact pattern such as `main` or `dev`, enable the options above, then save.
+UI path: repository **Settings -> Rules -> Rulesets -> New branch ruleset**. Target exact branches such as `vibe`, `dev`, or `main`, or a deliberate `vibe-*` pattern for workstream lanes; enable the options above, then save.
 
-When protection rejects direct push, the playbook uses its PR fallback; it never bypasses the rule.
+In team mode, `TEAM INTEGRATE` opens/reviews the lane-to-shared `vibe` PR. Automated promotion starts only after that PR is merged and the approved `vibe` SHA is available. When protection rejects a direct push, the playbook uses its PR fallback; it never bypasses the rule.
 
 ## Leaving the Playbook
 

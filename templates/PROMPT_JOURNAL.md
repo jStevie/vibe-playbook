@@ -2,6 +2,8 @@
 
 Append-only, session-independent handoff log. Do not rewrite prior entries.
 
+In team mode, keep shared truth in `.vibe/shared/` and write volatile handoffs to `.vibe/people/<owner>/JOURNAL.md` or `.vibe/workstreams/<name>/JOURNAL.md`.
+
 ## Entry: YYYY-MM-DD -- Short Task Title
 
 - **Intent:** What outcome was attempted.
