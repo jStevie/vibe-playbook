@@ -42,4 +42,5 @@
 - Added one-shot per-prompt canonical SHA freshness checks and a change-only update workflow with project-owned-state preservation and rollback evidence.
 - Added FAST_TRACK for deterministic low-risk slices, consolidated specification/hygiene and risk/reliability reviewers, pre-spawn lint/typecheck/unit checks, and Gatekeeper bypass for two clean passes.
 - Added compact evidence-hash resume state, bounded review packages, incremental BLOCK rechecks, and mandatory fresh release/risk reviews.
+- Corrected framework promotion so maintainer root guidance remains vibe-only and main publishes the exact bootstrap as root AGENTS.md.
 - Hardened gauntlet state for task/branch/cycle/HEAD/dependency/environment invalidation and added shell-free, allowlisted, path-contained POSIX/PowerShell prefilters.

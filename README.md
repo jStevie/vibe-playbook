@@ -6,9 +6,9 @@ A modular operating model for strict AI-assisted coding: active work and `.vibe/
 
 This playbook is currently for software-development workflows only: implementation, architecture, testing, verification, demo/reference environments, Git/review/release, and software documentation. It is not a general-purpose workflow for legal, medical, financial, administrative, or unrelated operational work.
 
-The branch and `.vibe/` stripping model is for apps using this playbook. This `vibe-playbook` framework publishes model-neutral `agents/` and `prompts/` on `main`; `.github/` is an exact Copilot mirror retained on `vibe`, and `.playbook/` is vibe-only maintainer memory.
+The branch and `.vibe/` stripping model is for apps using this playbook. This `vibe-playbook` framework publishes model-neutral `agents/` and `prompts/` on `main`; `.github/` and `.playbook/` stay vibe-only, and framework promotion replaces the maintainer root `AGENTS.md` with the exact content of `bootstrap/AGENTS.md`.
 
-Auto-loading of `AGENTS.md` is tool-dependent. The intended drop-in file is [`bootstrap/AGENTS.md`](./bootstrap/AGENTS.md), which identifies the canonical source and runs adoption without assuming a local checkout. The framework root `AGENTS.md` is maintainer guidance for this repository, not the downstream app bootstrap. Explicit prompts remain the portable fallback.
+Auto-loading of `AGENTS.md` is tool-dependent. The intended drop-in file is [`bootstrap/AGENTS.md`](./bootstrap/AGENTS.md), which identifies the canonical source and runs adoption without assuming a local checkout. That bootstrap is also the root `AGENTS.md` published on framework `main`; the maintainer root guidance exists only on `vibe`. Explicit prompts remain the portable fallback.
 
 Clear user direction overrides playbook defaults. For risky actions, the playbook pauses with a `PLAYBOOK BOUNDARY` explaining the exact action, target, rationale, risks, safer alternatives, and scoped approval required. After exact approval, it proceeds without repeating the same gate. Platform security, authorization, privacy, and legal limits remain non-overridable.
 

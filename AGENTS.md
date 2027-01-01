@@ -19,7 +19,8 @@ Work on persistent `vibe` while maintaining this repository.
 
 ## Release Contract
 
-- This root `AGENTS.md` is retained on `vibe-playbook` `main` as public maintainer guidance.
+- This root `AGENTS.md` is vibe-only maintainer guidance and is stripped from `vibe-playbook` `main`.
+- On framework promotion, copy `bootstrap/AGENTS.md` to root `AGENTS.md` on `main`.
 - `.github/` and `.playbook/` remain on `vibe` and are stripped from framework `main`.
 - Preserve `agents/`, `prompts/`, `bootstrap/`, `templates/`, public docs, and `scripts/` on `main`.
 - Never apply downstream app `.vibe/` stripping blindly to this framework repository.

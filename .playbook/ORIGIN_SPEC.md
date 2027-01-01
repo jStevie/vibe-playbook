@@ -11,7 +11,7 @@ Provide a reusable playbook for vibe-coding complex applications without requiri
 - After `PROMOTE` pushes `main` (and any tag), it must run `git switch vibe` and verify `git branch --show-current` equals `vibe`. A dirty-tree switch failure halts and reports cleanup; it must not silently continue on `main`.
 - `vibe-playbook` publishes canonical, model-neutral `agents/` and `prompts/` on `main`.
 - Its `.github/agents/` and `.github/prompts/` are exact Copilot mirrors retained only on `vibe`; `.playbook/` is vibe-only maintainer memory.
-- Framework promotion strips `.github/` and `.playbook/` from `main` while preserving the canonical folders and app bootstrap templates.
+- Framework promotion strips `.github/` and `.playbook/` from `main`, preserves canonical folders/templates, and replaces root `AGENTS.md` with the exact `bootstrap/AGENTS.md` content. Maintainer root guidance remains vibe-only.
 
 ## Quality Gates
 
