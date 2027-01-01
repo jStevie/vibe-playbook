@@ -31,6 +31,8 @@ Adopt this existing repository into the Vibe Coding Playbook with gradual confor
 13. Record test credential/session source, environment, scope, expiry, and reset/cleanup in `.vibe/PROJECT_MANIFEST.md`.
 14. Record `Playbook mode: on`; explain that `VIBE OFF` suspends behavior without deleting files and `UNADOPT` is the confirmed removal workflow.
 
+When playbook mode is `off`, do not run mandatory playbook workflows unless the user invokes them; continue to honor platform safety, authorization, privacy, and legal boundaries.
+
 ## Gradual Conformance
 
 - Do not mass-refactor untouched legacy code or clean historical debt as part of adoption.
