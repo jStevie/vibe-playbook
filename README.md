@@ -8,7 +8,7 @@ This playbook is currently for software-development workflows only: implementati
 
 The branch and `.vibe/` stripping model is for apps using this playbook. This `vibe-playbook` framework publishes model-neutral `agents/` and `prompts/` on `main`; `.github/` is an exact Copilot mirror retained on `vibe`, and `.playbook/` is vibe-only maintainer memory.
 
-Auto-loading of `AGENTS.md` is tool-dependent. The framework root `AGENTS.md` is retained on `main`; downstream apps copy `bootstrap/AGENTS.md` to become the app root `AGENTS.md`, keep that app file on `vibe`, and strip it from app `main`. Explicit prompts remain the portable fallback.
+Auto-loading of `AGENTS.md` is tool-dependent. The intended drop-in file is [`bootstrap/AGENTS.md`](./bootstrap/AGENTS.md), which identifies the canonical source and runs adoption without assuming a local checkout. The framework root `AGENTS.md` is maintainer guidance for this repository, not the downstream app bootstrap. Explicit prompts remain the portable fallback.
 
 Clear user direction overrides playbook defaults. For risky actions, the playbook pauses with a `PLAYBOOK BOUNDARY` explaining the exact action, target, rationale, risks, safer alternatives, and scoped approval required. After exact approval, it proceeds without repeating the same gate. Platform security, authorization, privacy, and legal limits remain non-overridable.
 

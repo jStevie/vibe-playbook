@@ -1,19 +1,22 @@
 # Vibe Coding App Bootstrap
 
-Initialize this repository with the Vibe Coding Playbook from:
-https://github.com/jStevie/vibe-playbook (`main`)
+This file is a self-contained drop-in bootstrap for ordinary software-development work.
+
+Canonical source: https://github.com/jStevie/vibe-playbook
+Canonical branch: `main`
+Portable adoption prompt: `prompts/adopt-existing.prompt.md`
 
 ## First Actions
 
-1. Inspect this app's repository, branch, status, and active conflicts before changing anything.
-2. Load and follow the source `prompts/adopt-existing.prompt.md`.
-3. Create or switch to the persistent `vibe` branch; never create a per-session branch.
-4. Copy source `templates/` into `.vibe/`.
-5. Install canonical source `agents/` and `prompts/` for the active AI tool. For Copilot, copy them into `.github/agents/` and `.github/prompts/`.
-6. Populate `.vibe/PROJECT_MANIFEST.md` from verified repository evidence only.
-7. Ask only for `scale_tier` (`niche | growth | enterprise`) if it is genuinely unclear.
-8. Replace this one-time bootstrap with `.vibe/ROOT_AGENTS.md`, or append its VIBE-PLAYBOOK block if a human-owned root `AGENTS.md` must be preserved.
-9. Record `Playbook mode: on` in `.vibe/PROJECT_MANIFEST.md`.
+1. Inspect this app's repository, branch, status, and active conflicts.
+2. Fetch/read the canonical source above. Do not assume it is checked out locally. Load `prompts/adopt-existing.prompt.md` from `main` and follow it.
+3. Create or switch to persistent `vibe`; never create a per-session branch.
+4. Install source `templates/` into `.vibe/`.
+5. Install canonical `agents/` and `prompts/` for the active tool. For Copilot, use `.github/agents/` and `.github/prompts/`.
+6. Populate `.vibe/PROJECT_MANIFEST.md` from verified evidence; ask only for unclear `scale_tier`.
+7. Verify copied paths and report `UNVERIFIED` items.
+8. Replace this bootstrap with `.vibe/ROOT_AGENTS.md`, or append its VIBE-PLAYBOOK block when preserving a human root `AGENTS.md`.
+9. Record `Playbook mode: on` and the installed source revision.
 
 ## After Bootstrap
 
@@ -37,4 +40,4 @@ Use `VIBE OFF` to suspend playbook behavior without deleting it, `VIBE ON` to re
 
 This root `AGENTS.md` is app-side vibe fluff. Keep it on persistent `vibe` and strip it from app `main` during promotion. Downstream `main` must remain clean and deployable.
 
-Auto-loading of `AGENTS.md` is tool-dependent. If it is not loaded automatically, provide the explicit app-adoption prompt from `README.md` or `prompts/adopt-existing.prompt.md`.
+Auto-loading is tool-dependent. If unavailable, give these same instructions explicitly to the AI tool. Never send secrets, credentials, private code, or PII externally; preserve project-owned instructions and ask only for missing adoption details.

@@ -22,6 +22,7 @@
 - Scoped local test credential/session authorization, software-development scope, human commit attribution, and upstream-first synchronization.
 - Optional clean `dev` integration promotion with conditional `vibe` -> `dev` -> `main` flow.
 - On-demand Product Architect for repository-grounded product, UX, frontend, backend, data, API, and operational design advice.
+- Self-contained drop-in bootstrap with canonical repository, branch, adoption prompt, and remote install sequence.
 - Documented that ordinary human intent is sufficient; a separate prompt-improver step is not required.
 - Added conditional Product Architect depth for visual/interaction design, backend/data/scale architecture, SPIKE comparison, and repeated architecture remediation.
 

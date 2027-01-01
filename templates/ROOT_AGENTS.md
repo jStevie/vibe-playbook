@@ -1,6 +1,12 @@
 <!-- VIBE-PLAYBOOK:START -->
 # Vibe Coding Pointer
 
+If `.vibe/` is missing, Fetch/read the canonical playbook from https://github.com/jStevie/vibe-playbook, branch `main`, then follow `prompts/adopt-existing.prompt.md`. Do not assume a local checkout exists.
+
+Install source `templates/` into `.vibe/`, copy canonical `agents/` and `prompts/` into the active tool's locations, verify the copied paths, and report `UNVERIFIED` items. Replace this bootstrap with `.vibe/ROOT_AGENTS.md`, or preserve its delimited block alongside human `AGENTS.md` content.
+
+Never send secrets, credentials, private code, or PII externally.
+
 Work on persistent `vibe`. Before any task, read:
 
 - `.vibe/AGENTS.md`
