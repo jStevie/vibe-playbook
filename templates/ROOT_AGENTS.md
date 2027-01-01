@@ -15,7 +15,7 @@ Work on persistent `vibe`. Before any task, read:
 - project-owned root and directory-local instructions that scope the task
 - `.github/agents/` when present; otherwise the configured `agents/`
 
-Honor `VIBE OFF` by suspending playbook behavior for later work without deleting files. `VIBE ON` verifies installation and resumes behavior; `VIBE STATUS` reports mode/revision/checkpoint.
+Honor `VIBE OFF` by suspending playbook behavior for later work without deleting files. `VIBE ON` verifies and resumes; `VIBE STATUS` reports mode/revision/checkpoint; `UNADOPT` is the confirmed removal workflow.
 
 Before commit/push, `git fetch origin` and integrate non-conflicting upstream before verification. On conflict, prefer upstream behavior and adapt local intent without history rewrite.
 

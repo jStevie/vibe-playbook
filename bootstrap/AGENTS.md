@@ -24,7 +24,7 @@ Read `.vibe/AGENTS.md`, `.vibe/PROJECT_MANIFEST.md`, recent `.vibe/PROMPT_JOURNA
 
 Accept ordinary human intent without requiring a separate prompt-improver step. Inspect the project, ask only missing questions, and convert the request into plan, build, verification, and gauntlet work; formal prompts remain optional for visibility or handoff.
 
-Use `VIBE OFF` to suspend playbook behavior without deleting it, `VIBE ON` to resume, `VIBE STATUS` to inspect state, and `UNADOPT` only for confirmed removal.
+Use `VIBE OFF` to suspend playbook behavior without deleting files, `VIBE ON` to resume, `VIBE STATUS` to inspect state, and `UNADOPT` only for confirmed removal.
 
 ## Safety
 

@@ -147,6 +147,8 @@ Scale it proportionally: `niche` uses local demo + seed/reset + smoke; `growth` 
 | `GAUNTLET:` | A slice is ready for review | Runs four reviewers in parallel, or sequentially in order when unavailable, then Gatekeeper; cap is 2 remediation cycles. |
 | Product Architect | Planning, spike, or review has a complex product/architecture decision | Advises frontend visual/interaction quality plus backend, data, API, operations, cost, and scale without changing the default gauntlet. |
 | `RECOVER:` | A crash, loop failure, or interrupted action occurs | Inspects Git/worktree/checkpoint state, reruns safe recorded verification, and recommends a non-destructive resume path. |
+| `VIBE OFF` / `VIBE ON` / `VIBE STATUS` | Control playbook enforcement | Suspend without deletion, resume after verification, or report mode/revision/checkpoint. |
+| `UNADOPT` | Leave the playbook | Inventories and confirms removal/archive of playbook-owned files only. |
 | `CHECKPOINT:` | Starting a meaningful AI action | Records a human-readable action label and starting hash for all action micro-commits. |
 | `UNDO:` | Reverting one completed named action | Shows recent actions, asks for confirmation, and reverts the full range in one commit; conflicts halt and are listed. |
 | `push vibe to main` | Release the current saved `vibe` state | Defluffs and pushes clean `main`, then switches back to `vibe`; permission denial routes to a confirmed PR fallback. |
