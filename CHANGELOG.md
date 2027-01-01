@@ -27,6 +27,7 @@
 - Added conditional Product Architect depth for visual/interaction design, backend/data/scale architecture, SPIKE comparison, and repeated architecture remediation.
 - Added a root-cause-first `DEBUG:` workflow with reproduction, hypothesis testing, regression evidence, and gauntlet validation.
 - Optional team collaboration mode with shared `vibe` truth, persistent workstream lanes, protected lane -> `vibe` -> `dev`/`main` governance, and owner-scoped journals/checkpoints.
+- Cheap per-prompt canonical playbook SHA checks and a safe automatic update workflow that preserves app-owned state.
 
 ## [1.0.0] - 2026-12-29
 

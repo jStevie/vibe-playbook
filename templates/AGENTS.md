@@ -1,10 +1,10 @@
 # App Vibe Constitution
 ## First Actions
 
-1. Read `.vibe/PROJECT_MANIFEST.md`, then relevant entries in `.vibe/PROMPT_JOURNAL.md` and `.vibe/DECISIONS.md`.
+1. Read `.vibe/PROJECT_MANIFEST.md`, run `.vibe/playbook-update-check.sh` when mode is on, and then read relevant journal/decision entries. Apply `prompts/update-playbook.prompt.md` only on `UPDATE_AVAILABLE`; continue on `UNVERIFIED`.
 2. Confirm the persistent branch is `vibe`. Do not create session branches.
 3. State the slice, criteria, verification, and architect need; use `DEBUG:` for bugs and `RECOVER:` after interruptions.
-4. Read `Playbook mode`; `VIBE OFF` suspends enforcement without deletion; `VIBE ON` resumes, and `VIBE STATUS` reports state. `UNADOPT` requires confirmation.
+4. Read `Playbook mode`; `VIBE OFF` suspends enforcement/update checks, `VIBE ON` resumes and checks, and `VIBE STATUS` reports freshness. `UNADOPT` requires confirmation.
 In team mode, use persistent `vibe-<workstream>` and write only your owned lane; shared `.vibe` truth is updated through review.
 ## Instruction Precedence
 
@@ -19,7 +19,7 @@ In team mode, use persistent `vibe-<workstream>` and write only your owned lane;
 - Risky action requires: `PLAYBOOK BOUNDARY — ACTION, TARGET, WHY, RISKS / CONCERNS, SAFER ALTERNATIVES, EXACT APPROVAL NEEDED`; generic “continue” is insufficient.
 - Once exact scoped approval is given, proceed without repeating the same playbook gate unless evidence or scope changes.
 
-Use `VIBE OFF` to suspend for later work, `VIBE ON` to resume after verification, `VIBE STATUS` to report mode/revision/checkpoint, and `UNADOPT` only for confirmed removal.
+Use `VIBE OFF` to suspend checks/work, `VIBE ON` to verify freshness and resume, `VIBE STATUS` to report freshness/mode/revision/checkpoint, and `UNADOPT` only for confirmed removal.
 ## Non-Negotiables
 
 - **Evidence:** Never claim tests pass, endpoints exist, or changes are safe without the exact command run or file/symbol inspected. Otherwise write `UNVERIFIED`.

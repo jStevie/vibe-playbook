@@ -39,3 +39,4 @@
 - Added `DEBUG:` for evidence-first bug reproduction, root-cause confirmation, regression tests, smallest fix, and gauntlet validation.
 - Made `bootstrap/AGENTS.md` and the root pointer self-contained for unrelated workspaces, with canonical source URL, main branch, remote adoption prompt, verification, and privacy preservation.
 - Added optional team collaboration mode with shared vibe truth, persistent workstream lanes, owner-scoped journals/checkpoints, and a protected lane -> vibe -> dev/main automation path.
+- Added one-shot per-prompt canonical SHA freshness checks and a change-only update workflow with project-owned-state preservation and rollback evidence.

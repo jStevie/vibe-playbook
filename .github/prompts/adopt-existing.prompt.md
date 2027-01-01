@@ -19,6 +19,7 @@ Adopt this existing repository into the Vibe Coding Playbook with gradual confor
 2. Copy the playbook's `templates/` contents into `.vibe/`, merging with any existing `.vibe/` files and preserving project-specific content.
 3. Move/copy `.vibe/smoke.sh` to `scripts/smoke.sh` only when absent. Copy `scripts/heavy-run.sh` and `scripts/heavy-run.ps1` into the app's `scripts/` only when absent; never overwrite existing helpers silently.
    Copy `.vibe/demo-benchmark.sh` to `scripts/demo-benchmark.sh` only when absent.
+   Keep `.vibe/playbook-update-check.sh`; verify it is executable in POSIX environments.
 4. Copy the playbook's canonical `agents/` and `prompts/` into the app's `.github/agents/` and `.github/prompts/` folders when Copilot auto-discovery is wanted. Copilot agent files must use `.agent.md`.
 5. Install `.vibe/ROOT_AGENTS.md` at the app root: copy it if no root `AGENTS.md` exists; replace a root file that is only the `# Vibe Coding App Bootstrap`; otherwise append the exact `<!-- VIBE-PLAYBOOK:START/END -->` block. Never overwrite unrelated human instructions. This root pointer is vibe-only and must be stripped from app `main`.
 6. Inspect verified repository files, scripts, configuration, architecture, tests, and git state. Populate `.vibe/PROJECT_MANIFEST.md` from that evidence only, including discovered instruction paths/scopes/owners; mark unknowns `UNVERIFIED`.
@@ -31,7 +32,7 @@ Adopt this existing repository into the Vibe Coding Playbook with gradual confor
 11. Inspect existing test/demo infrastructure. Define a non-production mode flag, launch URL, fictional seed/reset behavior, and smoke/critical-workflow thresholds by `scale_tier`; mark unavailable details `UNVERIFIED`.
 12. Do not create `dev` during adoption; it is created only by an explicit `push to dev` or `push vibe to dev` request.
 13. Record test credential/session source, environment, scope, expiry, and reset/cleanup in `.vibe/PROJECT_MANIFEST.md`.
-14. Record `Playbook mode: on`; explain that `VIBE OFF` suspends behavior without deleting files and `UNADOPT` is the confirmed removal workflow.
+14. Record `Playbook mode: on`, canonical source/branch, the exact installed canonical `main` revision, and UTC check timestamp. Explain that each new prompt runs the lightweight freshness check, `VIBE OFF` suspends behavior/checks without deleting files, and `UNADOPT` is the confirmed removal workflow.
 
 When playbook mode is `off`, do not run mandatory playbook workflows unless the user invokes them; continue to honor platform safety, authorization, privacy, and legal boundaries.
 

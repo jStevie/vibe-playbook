@@ -30,6 +30,7 @@ Reusable controls for software implementation, architecture, testing, verificati
 5. Add `.env.example`, fail-loud startup environment validation, and pinned dependencies before building.
 6. Copy `scripts/heavy-run.sh` and `scripts/heavy-run.ps1`; serialize heavy commands through the machine-wide `~/.vibe-heavy-lock`.
 7. Read `.vibe/AGENTS.md` and `.vibe/PROJECT_MANIFEST.md` at the start of every task.
+8. Run `.vibe/playbook-update-check.sh` once per new human prompt when playbook mode is on. It performs only a SHA comparison; `prompts/update-playbook.prompt.md` runs only for `UPDATE_AVAILABLE`, preserves app-owned state, verifies, reloads, and re-evaluates the prompt. Freshness failure is `UNVERIFIED`, not an app-task blocker.
 
 Apps expose an explicit non-production demo/test mode with idempotent fictional seed/reset, exact launch/benchmark commands and thresholds, and no real PII, production secrets, or external side effects. Niche requires local demo + smoke; growth adds isolated CI workflow verification; enterprise adds ephemeral load, security, and restoration benchmarks.
 
@@ -73,6 +74,8 @@ Natural-language route order: `push to main`, `push vibe to main`, `push to dev`
 Never force-push `dev` or `main`. Report their SHAs, stripped files, verification, and final `vibe` branch. Defluff `dev` exactly like app `main`, preserving real workflows and configuration.
 
 Direct push is on-demand, never completion-triggered. `VIBE OFF` suspends behavior without deletion; `VIBE STATUS` reports mode/revision/checkpoint; `UNADOPT` inventories and removes only confirmed playbook-owned files.
+
+Installed playbook identity is recorded in `.vibe/PROJECT_MANIFEST.md` as source, branch, installed revision, and last verified check timestamp. Every active session checks canonical `main` cheaply once per human prompt; only a changed revision triggers a temporary fetch and reconciled update. `VIBE OFF` suppresses the check, while `VIBE ON` and `VIBE STATUS` check freshness. Canonical instructions, agents, prompts, and the helper are update-owned; project values, decisions, journals, checkpoints, lanes, and local configuration are not.
 
 Team mode manifest fields are `collaboration mode`, `shared vibe branch`, `workstream branch`, and `context owner`. Persistent lane branches survive sessions; `TEAM INTEGRATE` preserves owner state, verifies the handoff, and uses a reviewed lane-to-shared `vibe` integration before dev/main promotion. The protected chain is `vibe-<workstream>` -> shared `vibe` -> optional `dev` -> `main`.
 
