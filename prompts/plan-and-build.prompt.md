@@ -24,6 +24,7 @@ For significant UX/visual redesign, include design references/captures and reque
 ## BUILD
 
 - Confirm branch is persistent `vibe`.
+- For bug work, follow `DEBUG:` first unless root cause, reproduction, and failing regression evidence already exist.
 - Build only the approved slice and use Given/When/Then criteria.
 - If a named action is active in `.vibe/CHECKPOINTS.md`, keep all micro-commits within it.
 - Preserve `.env.example`, fail-loud env validation, pins, and backward-compatible migrations.

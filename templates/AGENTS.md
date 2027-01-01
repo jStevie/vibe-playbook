@@ -3,7 +3,7 @@
 
 1. Read `.vibe/PROJECT_MANIFEST.md`, then relevant entries in `.vibe/PROMPT_JOURNAL.md` and `.vibe/DECISIONS.md`.
 2. Confirm the persistent branch is `vibe`. Do not create session branches.
-3. State the slice, criteria, verification, and architect need; after interruption, run `RECOVER:` and preserve dirty work.
+3. State the slice, criteria, verification, and architect need; use `DEBUG:` for bugs and `RECOVER:` after interruptions.
 4. Read `Playbook mode`; `VIBE OFF` suspends enforcement without deletion; `VIBE ON` resumes, and `VIBE STATUS` reports state. `UNADOPT` requires confirmation.
 ## Instruction Precedence
 
