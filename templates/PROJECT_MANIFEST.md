@@ -33,6 +33,8 @@
 | Run | <!-- exact command --> |
 | Troubleshoot | <!-- exact command and expected signal --> |
 
+Gauntlet commands must be explicit simple argv (no shell syntax), approved for the project, and use allowlisted runtimes/package tools or repository-local `scripts/`.
+
 ## Environment
 
 - Required keys are documented in `.env.example`.

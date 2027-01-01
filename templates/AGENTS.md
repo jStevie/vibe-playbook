@@ -1,7 +1,7 @@
 # App Vibe Constitution
 ## First Actions
 
-1. Read `.vibe/PROJECT_MANIFEST.md`, run `.vibe/playbook-update-check.sh` when mode is on, and then read relevant journal/decision entries. Apply `prompts/update-playbook.prompt.md` only on `UPDATE_AVAILABLE`; continue on `UNVERIFIED`.
+1. Read `.vibe/PROJECT_MANIFEST.md`, run `.vibe/playbook-update-check.sh` when mode is on, then read only the latest 3-5 relevant journal entries and applicable decisions. Apply `prompts/update-playbook.prompt.md` only on `UPDATE_AVAILABLE`; continue on `UNVERIFIED`.
 2. Confirm the persistent branch is `vibe`. Do not create session branches.
 3. State the slice, criteria, verification, and architect need; use `DEBUG:` for bugs and `RECOVER:` after interruptions.
 4. Read `Playbook mode`; `VIBE OFF` suspends enforcement/update checks, `VIBE ON` resumes and checks, and `VIBE STATUS` reports freshness. `UNADOPT` requires confirmation.
@@ -53,14 +53,14 @@ Use `VIBE OFF` to suspend checks/work, `VIBE ON` to verify freshness and resume,
 3. Verify with the smallest exact command, then broader checks; attach output or mark `UNVERIFIED`.
 4. Keep checkpoint/journal evidence sufficient for `RECOVER:`.
 5. Make user-visible work reproducible in demo mode with smoke/workflow evidence.
-6. Hand off to Project Analyst, Housekeeping, Security, Prod-Readiness, and Gatekeeper.
-7. Before commit/push, `git fetch origin`; fast-forward/integrate clean upstream and re-verify. On conflict, use upstream as baseline and adapt local intent without shared-history rewrite.
-
+6. Pre-filter lint, typecheck, and unit tests. Use `FAST_TRACK` only for classifier-approved docs/copy/CSS/tests; otherwise hand off to Spec & Hygiene and Risk & Reliability, skipping Gatekeeper only when both return clean `PASS`.
+7. Resume unchanged active gauntlets from `.vibe/local/review-state`; invalidate on any evidence change and never reuse state for releases or risk-bearing changes.
+8. Before commit/push, `git fetch origin`; fast-forward/integrate clean upstream and re-verify. On conflict, use upstream as baseline and adapt local intent without shared-history rewrite.
 ## Gauntlet
 - Reviews run independently and cite `file:line`.
 - Verdicts are `PASS`, `PASS WITH NITS`, or `BLOCK`; only evidence-backed findings qualify.
 - Maximum **2 remediation cycles** by default. After that, escalate; a third cycle requires exact scoped approval.
-- Gatekeeper verifies criteria/rollback notes, then updates `.vibe/PROJECT_MANIFEST.md` and the journal after completion.
+- Gatekeeper verifies criteria/rollback notes when invoked; Builder otherwise completes `.vibe/PROJECT_MANIFEST.md`, journal, and checkpoint evidence after two clean reviewer passes or FAST_TRACK.
 - Request Product Architect for architecture ambiguity, repeated design BLOCKs, major UX/backend/data/API/scale decisions, or irreversible changes; it advises and never implements.
 
 ## Blast Radius

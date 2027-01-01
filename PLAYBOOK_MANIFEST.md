@@ -7,6 +7,8 @@ Meta-memory rationale and decisions intentionally stay separate from app bootstr
 
 Reusable controls for software implementation, architecture, testing, verification, demo/reference environments, Git/review/release, and software documentation without turning `main` into an AI-workspace dump. This is not a general-purpose legal, medical, financial, administrative, or unrelated operational workflow.
 
+- **scale_tier:** `growth`
+
 ## Map
 
 | Path | Use |
@@ -65,9 +67,11 @@ Preserve configured human author identity; never add AI/tool co-author trailers 
 
 `.vibe/CHECKPOINTS.md` is append-only and remains on `vibe`; `PROMOTE` strips it with the rest of `.vibe/`.
 
-Claims without exact command/output or inspected `file:line` evidence are `UNVERIFIED`. Set `scale_tier` to `niche`, `growth`, or `enterprise`; use bounded `SPIKE:` work for uncertainty. The six-agent gauntlet has a 2-remediation-cycle cap and a documented sequential fallback when parallel invocation is unavailable.
+Claims without exact command/output or inspected `file:line` evidence are `UNVERIFIED`. Set `scale_tier` to `niche`, `growth`, or `enterprise`; use bounded `SPIKE:` work for uncertainty. The risk-tiered gauntlet has deterministic lint/typecheck/unit pre-filtering, two consolidated reviewers, a 2-remediation-cycle cap, and a documented sequential fallback.
 
-Product Architect is an on-demand planning/spike/review advisor for complex UX, frontend, backend, data, API, scale, cost, and competing-design choices. Consult it for major redesigns, backend/data/API/scale decisions, repeated architecture BLOCKs, and before irreversible architecture changes unless the reason is recorded. It does not implement or replace Gatekeeper; the default four-reviewer fan-out remains unchanged.
+Long-running gauntlets persist compact, ignored evidence-hash state through `.vibe/review-state.sh` so unchanged active work resumes without replay. Hash invalidation covers route, acceptance/check evidence, file contents, diff, playbook revision, scale, and environment; releases and risk-bearing scopes never reuse state. Reviewer inputs and outputs are bounded, and remediation rechecks only affected findings.
+
+Product Architect is an on-demand planning/spike/review advisor for complex UX, frontend, backend, data, API, scale, cost, and competing-design choices. Consult it for major redesigns, backend/data/API/scale decisions, repeated architecture BLOCKs, and before irreversible architecture changes unless the reason is recorded. It does not implement or replace the consolidated reviewers or Gatekeeper.
 
 Natural-language route order: `push to main`, `push vibe to main`, `push to dev`, and `push vibe to dev` are matched before `push` aliases. Team mode first integrates a lane into protected shared `vibe`; if `dev` exists, promotion verifies it and then targets `main`; if absent, it targets `main` directly without creating `dev`.
 

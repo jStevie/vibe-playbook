@@ -1,6 +1,6 @@
 ---
 description: Reproduce, diagnose, and fix a bug with root-cause and regression evidence.
-agent: Project Analyst
+agent: Spec & Hygiene Reviewer
 ---
 
 Run `DEBUG:` as an evidence-first investigation. Do not patch until the root cause is supported.
@@ -25,7 +25,7 @@ Run `DEBUG:` as an evidence-first investigation. Do not patch until the root cau
 1. Add or run a regression test that fails before the fix when feasible.
 2. Make the smallest code/config change that addresses the confirmed cause.
 3. Re-run the regression test, targeted tests, and relevant smoke/demo benchmark.
-4. Run the gauntlet; require Project Analyst to verify actual behavior and regression coverage.
+4. Run the gauntlet; require Spec & Hygiene Reviewer to verify actual behavior and regression coverage.
 
 ## Report
 

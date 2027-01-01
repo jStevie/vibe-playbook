@@ -28,6 +28,10 @@
 - Added a root-cause-first `DEBUG:` workflow with reproduction, hypothesis testing, regression evidence, and gauntlet validation.
 - Optional team collaboration mode with shared `vibe` truth, persistent workstream lanes, protected lane -> `vibe` -> `dev`/`main` governance, and owner-scoped journals/checkpoints.
 - Cheap per-prompt canonical playbook SHA checks and a safe automatic update workflow that preserves app-owned state.
+- Risk-tiered gauntlets with deterministic pre-filtering, consolidated Spec & Hygiene and Risk & Reliability review, and optional Gatekeeper bypass for two clean passes.
+- Compact evidence-hash state for long-running gauntlets, bounded reviewer context/output, and incremental remediation with mandatory fresh risk/release review.
+- Fail-closed prefilter command allowlisting, path containment, PowerShell parity, and platform/toolchain/target-environment review-state invalidation.
+- Review-state rollback: disable reuse, remove `.vibe/local/review-state/`, restore the pre-update playbook-owned paths from the recorded previous revision, and re-run verification; drain/revert marker lock helper changes before rollback.
 
 ## [1.0.0] - 2026-12-29
 

@@ -53,10 +53,8 @@ On `vibe`, summarize the current constraints and conventions. Keep `templates/` 
 |-- AGENTS.md                     # framework maintainer bootstrap; main + vibe
 |-- agents/                       # canonical; published
 |   |-- 01-builder.agent.md
-|   |-- 02-project-analyst.agent.md
-|   |-- 03-housekeeping.agent.md
-|   |-- 04-security.agent.md
-|   |-- 05-prod-readiness.agent.md
+|   |-- 02-spec-hygiene.agent.md
+|   |-- 03-risk-reliability.agent.md
 |   |-- 06-gatekeeper.agent.md
 |   `-- product-architect.agent.md
 |-- prompts/                      # canonical; published
@@ -71,10 +69,8 @@ On `vibe`, summarize the current constraints and conventions. Keep `templates/` 
 |-- .github/                      # exact Copilot mirror; vibe only
 |   |-- agents/
 |   |   |-- 01-builder.agent.md
-|   |   |-- 02-project-analyst.agent.md
-|   |   |-- 03-housekeeping.agent.md
-|   |   |-- 04-security.agent.md
-|   |   |-- 05-prod-readiness.agent.md
+|   |   |-- 02-spec-hygiene.agent.md
+|   |   |-- 03-risk-reliability.agent.md
 |   |   |-- 06-gatekeeper.agent.md
 |   |   `-- product-architect.agent.md
 |   `-- prompts/
@@ -102,12 +98,18 @@ On `vibe`, summarize the current constraints and conventions. Keep `templates/` 
 |   |-- PROJECT_MANIFEST.md
 |   |-- PROMPT_JOURNAL.md
 |   |-- playbook-update-check.sh
+|   |-- review-state.ps1
+|   |-- review-state.sh
 |   `-- smoke.sh
 |-- scripts/
 |   |-- heavy-run.ps1
 |   |-- heavy-run.sh
 |   |-- sync-copilot-mirror.sh
+|   |-- verify-heavy-prefilter.ps1
+|   |-- verify-heavy-prefilter.sh
 |   |-- verify-playbook-update.sh
+|   |-- verify-review-state.ps1
+|   |-- verify-review-state.sh
 |   `-- verify-recovery.sh
 |-- CHANGELOG.md
 |-- PLAYBOOK_MANIFEST.md
@@ -142,6 +144,12 @@ An adopted app checks the canonical repository once at the start of every new hu
 
 The update path owns only canonical templates, agents, prompts, and the update-check helper. Manifest values, decisions, journals, checkpoints, owner lanes, local commands, architecture, and app-specific additions are preserved. Direct or uncertain conflicts are recorded rather than overwritten.
 
+## Long-Running Gauntlet State
+
+The gauntlet stores compact local state under `.vibe/local/review-state/` using an evidence hash over route, acceptance/check evidence, explicit file blobs, and current diff. Unchanged active tasks resume without respawning reviewers. Any source, criteria, dependency, check-output, scale/environment, or playbook change invalidates the hash.
+
+Risk-bearing and promotion scopes are always reviewed fresh. State reuse is blocked for releases, auth/security/privacy, schema/data, public APIs/contracts, infrastructure, dependency/lockfile changes, `PASS WITH NITS`, `BLOCK`, ambiguity, and `UNVERIFIED` success. Reviewers receive bounded diff/evidence packages, return at most three compact findings, and remediation reviews receive only the unresolved finding, fix diff, and affected verification. Prefilter commands are explicit simple argv: shell operators/evaluation are blocked, executables are allowlisted, and manifest commands remain project-approved configuration. `.vibe/local/` remains untracked and contains no credentials or full private repository snapshots.
+
 ## Demo and Benchmark Contract
 
 Apps should expose a repeatable, explicitly non-production experience:
@@ -161,7 +169,7 @@ Scale it proportionally: `niche` uses local demo + seed/reset + smoke; `growth` 
 | `SPIKE:` | Technical uncertainty needs a bounded experiment | Creates throwaway evidence without entering production or `main`. |
 | `PLAN:` | A slice needs scope and proof criteria before code | Outputs files, schema, edge cases, Given/When/Then, verification, and rollback scope. |
 | `BUILD:` | Plan and acceptance criteria are clear | Builder implements one vertical slice and attaches real output or `UNVERIFIED`. |
-| `GAUNTLET:` | A slice is ready for review | Runs four reviewers in parallel, or sequentially in order when unavailable, then Gatekeeper; cap is 2 remediation cycles. |
+| `GAUNTLET:` | A slice is ready for review | Pre-filters checks, routes FAST_TRACK or two consolidated reviewers, and runs Gatekeeper only when required; cap is 2 remediation cycles. |
 | `DEBUG:` | A bug or unexpected behavior needs diagnosis | Reproduces, ranks hypotheses, confirms root cause, adds regression evidence, applies the smallest fix, then runs the gauntlet. |
 | Product Architect | Planning, spike, or review has a complex product/architecture decision | Advises frontend visual/interaction quality plus backend, data, API, operations, cost, and scale without changing the default gauntlet. |
 | `RECOVER:` | A crash, loop failure, or interrupted action occurs | Inspects Git/worktree/checkpoint state, reruns safe recorded verification, and recommends a non-destructive resume path. |
@@ -309,7 +317,7 @@ DEBUG: Reproduce the issue on an approved test/demo target. Capture expected/act
 ### Run the gauntlet
 
 ```text
-GAUNTLET: Run Project Analyst, Housekeeping, Security, and Prod-Readiness in parallel. If the harness cannot do that, run those roles sequentially in the same order and document the manual fallback. Require `PASS | PASS WITH NITS | BLOCK` verdicts with `file:line` evidence, then run Gatekeeper. Permit at most 2 remediation cycles before human escalation and update `.vibe/PROJECT_MANIFEST.md` plus `.vibe/PROMPT_JOURNAL.md`.
+GAUNTLET: Run configured lint, typecheck, and unit tests through `scripts/heavy-run.sh --prefilter` on POSIX or `scripts/heavy-run.ps1 --prefilter` on Windows. Use `FAST_TRACK` for deterministic low-risk slices; otherwise run Spec & Hygiene and Risk & Reliability in parallel (sequential fallback if needed). Require `PASS | PASS WITH NITS | BLOCK` with `file:line` evidence. Skip Gatekeeper only when both final verdicts are clean `PASS`; permit at most 2 remediation cycles and update `.vibe/PROJECT_MANIFEST.md` plus `.vibe/PROMPT_JOURNAL.md`.
 ```
 
 ### Recover interrupted work
