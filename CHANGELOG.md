@@ -32,6 +32,7 @@
 - Compact evidence-hash state for long-running gauntlets, bounded reviewer context/output, and incremental remediation with mandatory fresh risk/release review.
 - Fail-closed prefilter command allowlisting, path containment, PowerShell parity, and platform/toolchain/target-environment review-state invalidation.
 - Review-state rollback: disable reuse, remove `.vibe/local/review-state/`, restore the pre-update playbook-owned paths from the recorded previous revision, and re-run verification; drain/revert marker lock helper changes before rollback.
+- Framework `main` publishes `bootstrap/AGENTS.md` as root `AGENTS.md`; maintainer-only root guidance remains on `vibe`.
 
 ## [1.0.0] - 2026-12-29
 

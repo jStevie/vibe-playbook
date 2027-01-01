@@ -13,7 +13,7 @@ Reusable controls for software implementation, architecture, testing, verificati
 
 | Path | Use |
 | --- | --- |
-| `AGENTS.md` | Maintainer guidance for this framework repository. |
+| `AGENTS.md` | Vibe-only maintainer guidance; replaced by `bootstrap/AGENTS.md` on framework `main`. |
 | `bootstrap/AGENTS.md` | Intended drop-in app bootstrap; identifies canonical `jStevie/vibe-playbook` `main` and runs portable adoption. |
 | `templates/` | Copy to an app's `.vibe/` directory on `vibe`. |
 | `templates/ROOT_AGENTS.md` | Thin root pointer or delimited block installed on app `vibe`. |
@@ -55,7 +55,7 @@ Project-owned root and directory-local instructions govern architecture and impl
 - `dev` is optional and created only by its explicit dev promotion routes. It is a clean integration branch with no `.vibe/` working memory or session fluff—not another vibe workspace.
 - Shared `.vibe` truth is protected/curated: manifest, decisions, architecture, design, and integration status. Volatile journals/checkpoints belong to owner/workstream lanes.
 - `vibe-playbook` keeps canonical `agents/`, `prompts/`, and `templates/` on `main`; `.github/` and `.playbook/` remain on `vibe` for Copilot discovery and maintainer memory.
-- Playbook-repo promotion verifies the exact Copilot mirror, then strips `.github/` and `.playbook/` plus stray `.vibe/`, temporary test/scratch artifacts, and OS/editor noise (`.DS_Store`, `Thumbs.db`, swap/backup files). It preserves framework root `AGENTS.md`, `agents/`, `prompts/`, `bootstrap/`, `templates/`, `README.md`, `PLAYBOOK_MANIFEST.md`, and `CHANGELOG.md` on `main`.
+- Playbook-repo promotion verifies the exact Copilot mirror, strips `.github/` and `.playbook/`, and replaces root `AGENTS.md` with `bootstrap/AGENTS.md`. The maintainer root file remains only on `vibe`. It preserves `agents/`, `prompts/`, `bootstrap/`, `templates/`, `scripts/`, public docs, and the changelog on `main`.
 
 `AGENTS.md` auto-loading is tool-dependent. Keep explicit bootstrap prompts as the portable fallback.
 

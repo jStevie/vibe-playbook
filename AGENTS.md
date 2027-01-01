@@ -1,32 +1,44 @@
-# Vibe Playbook Maintainer
+# Vibe Coding App Bootstrap
 
-Work on persistent `vibe` while maintaining this repository.
+This file is a self-contained drop-in bootstrap for ordinary software-development work.
 
-## Start
+Canonical source: https://github.com/jStevie/vibe-playbook
+Canonical branch: `main`
+Portable adoption prompt: `prompts/adopt-existing.prompt.md`
 
-1. Read `PLAYBOOK_MANIFEST.md`, `.playbook/ORIGIN_SPEC.md`, and `.playbook/DECISIONS.md`.
-2. Read recent `.playbook/JOURNAL.md` entries and `CHANGELOG.md`.
-3. State the requested rule, agent, prompt, template, or documentation change before editing.
-4. Use this playbook only for software development, testing, review, release, and software documentation.
+## First Actions
 
-## Canonical Sources
+1. Inspect this app's repository, branch, status, and active conflicts.
+2. Fetch/read the canonical source above. Do not assume it is checked out locally. Load `prompts/adopt-existing.prompt.md` from `main` and follow it.
+3. Create or switch to persistent `vibe`; never create a per-session branch.
+4. Install source `templates/` into `.vibe/`.
+5. Install canonical `agents/` and `prompts/` for the active tool. For Copilot, use `.github/agents/` and `.github/prompts/`.
+6. Populate `.vibe/PROJECT_MANIFEST.md` from verified evidence; ask only for unclear `scale_tier`.
+7. Verify copied paths and report `UNVERIFIED` items.
+8. Replace this bootstrap with `.vibe/ROOT_AGENTS.md`, or append its VIBE-PLAYBOOK block when preserving a human root `AGENTS.md`.
+9. Record `Playbook mode: on`, canonical source/branch, and the installed source revision.
 
-- Treat `agents/` and `prompts/` as canonical, model-neutral sources.
-- Keep `.github/agents/` and `.github/prompts/` as exact Copilot mirrors.
-- After edits, run `sh scripts/sync-copilot-mirror.sh --sync` and `sh scripts/sync-copilot-mirror.sh --check`.
-- Keep `templates/` concise and free of playbook-maintainer meta-notes.
-- Preserve configured human commit identity; never add AI/tool co-author trailers unless a named human explicitly requests and supplies one.
+## After Bootstrap
 
-## Release Contract
+Read `.vibe/AGENTS.md`, `.vibe/PROJECT_MANIFEST.md`, recent `.vibe/PROMPT_JOURNAL.md`, and active `.vibe/CHECKPOINTS.md`. Treat `.vibe/AGENTS.md` as the always-on app constitution.
+At the start of every later human prompt, when playbook mode is on, run `.vibe/playbook-update-check.sh` once. On `UPDATE_AVAILABLE`, follow `prompts/update-playbook.prompt.md`, reload, and re-evaluate the prompt; on `UNVERIFIED`, continue using the installed revision.
 
-- This root `AGENTS.md` is retained on `vibe-playbook` `main` as public maintainer guidance.
-- `.github/` and `.playbook/` remain on `vibe` and are stripped from framework `main`.
-- Preserve `agents/`, `prompts/`, `bootstrap/`, `templates/`, public docs, and `scripts/` on `main`.
-- Never apply downstream app `.vibe/` stripping blindly to this framework repository.
-- Before commit/push, fetch `origin`, integrate non-conflicting upstream first, and re-verify; prefer upstream on conflicts while adapting local intent without history rewrite.
+Accept ordinary human intent without requiring a separate prompt-improver step. Inspect the project, ask only missing questions, and convert the request into plan, build, verification, and gauntlet work; formal prompts remain optional for visibility or handoff.
 
-## Evidence
+Use `VIBE OFF` to suspend playbook behavior/checks, `VIBE ON` to verify freshness and resume, `VIBE STATUS` to report freshness/state, and `UNADOPT` only for confirmed removal.
 
-Inspect relevant repository context before answering or editing. Use external research only when needed, cite authoritative sources, and mark unsupported work `UNVERIFIED`. Never expose code, secrets, credentials, PII, or private context externally.
+## Safety
 
-Use `RECOVER:` after interruptions, the gauntlet for completed slices, and `push to main` only through the documented promotion flow.
+- Never invent commands, architecture, invariants, risks, or setup details.
+- Mark missing or unperformed evidence `UNVERIFIED`.
+- Preserve existing work. Unexpected/production/unexplained credentials halt; documented local test credentials may be created/used/refreshed/deleted for the stated non-production task without exposing values.
+- Use gradual conformance: govern new or modified slices without mass-refactoring untouched legacy code.
+- If pushing is permission-denied, follow `prompts/git-push.prompt.md`; never force-push or publish through a fork/PR/issue without explicit confirmation.
+- Do not create `dev` during ordinary adoption or push. Only dev-specific routes create it; `push to main` uses `dev` only when it already exists.
+- Use this playbook for software-development, verification, release, and software-documentation workflows only.
+
+## Branch Rule
+
+This root `AGENTS.md` is app-side vibe fluff. Keep it on persistent `vibe` and strip it from app `main` during promotion. Downstream `main` must remain clean and deployable.
+
+Auto-loading is tool-dependent. If unavailable, give these same instructions explicitly to the AI tool. Never send secrets, credentials, private code, or PII externally; preserve project-owned instructions and ask only for missing adoption details.
