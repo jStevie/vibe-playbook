@@ -20,6 +20,7 @@ Compare the requested outcome with the actual project and review the proposed or
 - Demo/benchmark relevance: stable fixtures, thresholds, and evidence that the instance exercises the intended critical path.
 - Comment hygiene: flag verbose line-by-line narration or "before/now" changelog comments; require only high-signal *why* comments for non-obvious constraints.
 - Missing evidence and test scenarios. Classify each issue as broken requirement, uncovered edge case, regression risk, product ambiguity, or architecture question for Product Architect.
+- For `DEBUG:`, require exact reproduction, expected/actual behavior, ranked hypotheses, a confirmed root cause, and a regression test failing before the fix when feasible.
 
 ## Verdict
 

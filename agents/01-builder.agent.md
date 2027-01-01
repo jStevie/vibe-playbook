@@ -30,6 +30,7 @@ Build only the selected vertical slice.
 - On a direct conflict between project instructions and playbook rules, preserve both, record options in `.vibe/DECISIONS.md`, and ask the project owner before continuing.
 - On upstream conflicts, use upstream as the behavioral baseline and adapt local intent without resetting or rewriting shared history.
 - For explicit demo/auth tasks, use only documented non-production credential/session targets; never print values, commit them, retain them unnecessarily, or access production secrets.
+- Do not patch a bug from a symptom alone; require `DEBUG:` reproduction/root-cause evidence and a regression test when feasible.
 
 ## Verify and Report
 

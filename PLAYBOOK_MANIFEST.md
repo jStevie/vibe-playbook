@@ -45,6 +45,7 @@ Project-owned root and directory-local instructions govern architecture and impl
 - App `main` is pristine and deployable; no root `AGENTS.md`, `.vibe/`, sandbox, scratch, or release-local clutter.
 - `CHECKPOINT`: name an AI action and record its starting commit in `.vibe/CHECKPOINTS.md`.
 - `RECOVER:`: after a crash or interrupted loop, investigate Git/checkpoint/journal state read-only, rerun safe recorded verification, and require confirmation before resuming or changing repository state.
+- `DEBUG:`: reproduce on an approved target, rank hypotheses, confirm root cause, add regression evidence, apply the smallest fix, and run the gauntlet.
 - `BUILD`/`GAUNTLET`: close a finished action at its ending commit, grouping all micro-commits into one revertable exclusive-baseline range.
 - `UNDO`: show the last 3-5 named actions, confirm one, and `git revert` its full range into a single `revert: <action-name>` commit. Halt and list conflicts; never use `git reset --hard` without explicit approval.
 - `PUSH`: commit ordinary work to `vibe`; app `PROMOTE` verifies and squashes into clean `dev` and/or `main`, then requires `git switch vibe` and a verified `vibe` branch. Dirty state halts and reports cleanup.

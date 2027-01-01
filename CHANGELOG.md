@@ -25,6 +25,7 @@
 - Self-contained drop-in bootstrap with canonical repository, branch, adoption prompt, and remote install sequence.
 - Documented that ordinary human intent is sufficient; a separate prompt-improver step is not required.
 - Added conditional Product Architect depth for visual/interaction design, backend/data/scale architecture, SPIKE comparison, and repeated architecture remediation.
+- Added a root-cause-first `DEBUG:` workflow with reproduction, hypothesis testing, regression evidence, and gauntlet validation.
 
 ## [1.0.0] - 2026-12-29
 

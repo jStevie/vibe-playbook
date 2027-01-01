@@ -145,6 +145,7 @@ Scale it proportionally: `niche` uses local demo + seed/reset + smoke; `growth` 
 | `PLAN:` | A slice needs scope and proof criteria before code | Outputs files, schema, edge cases, Given/When/Then, verification, and rollback scope. |
 | `BUILD:` | Plan and acceptance criteria are clear | Builder implements one vertical slice and attaches real output or `UNVERIFIED`. |
 | `GAUNTLET:` | A slice is ready for review | Runs four reviewers in parallel, or sequentially in order when unavailable, then Gatekeeper; cap is 2 remediation cycles. |
+| `DEBUG:` | A bug or unexpected behavior needs diagnosis | Reproduces, ranks hypotheses, confirms root cause, adds regression evidence, applies the smallest fix, then runs the gauntlet. |
 | Product Architect | Planning, spike, or review has a complex product/architecture decision | Advises frontend visual/interaction quality plus backend, data, API, operations, cost, and scale without changing the default gauntlet. |
 | `RECOVER:` | A crash, loop failure, or interrupted action occurs | Inspects Git/worktree/checkpoint state, reruns safe recorded verification, and recommends a non-destructive resume path. |
 | `VIBE OFF` / `VIBE ON` / `VIBE STATUS` | Control playbook enforcement | Suspend without deletion, resume after verification, or report mode/revision/checkpoint. |
@@ -240,6 +241,12 @@ Consult Product Architect for new subsystems, design systems, API/schema/auth/da
 
 ```text
 BUILD: Use the Builder agent and the approved plan to implement one complete slice. Follow existing patterns, preserve documented invariants, and run the smallest exact verification command that proves it. Attach command output; otherwise mark the claim `UNVERIFIED`.
+```
+
+### Diagnose a bug
+
+```text
+DEBUG: Reproduce the issue on an approved test/demo target. Capture expected/actual behavior, evidence, ranked hypotheses, and the smallest controlled diagnostic. Confirm root cause before fixing; add a regression test, verify the fix and rollback risk, then run the gauntlet. Mark unsupported conclusions UNVERIFIED.
 ```
 
 ### Run the gauntlet

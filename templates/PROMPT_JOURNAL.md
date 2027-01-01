@@ -10,6 +10,7 @@ Append-only, session-independent handoff log. Do not rewrite prior entries.
 - **Verification:** Exact command and outcome, or `UNVERIFIED` with reason.
 - **Open loops:** Blockers, risks, follow-ups.
 - **Rollback:** Required notes for auth, secrets, or schema changes; otherwise `Not applicable`.
+- **Debug:** Root cause, reproduction, regression test, and residual risk for bug work; otherwise `Not applicable`.
 
 ## Rotation Rule
 
