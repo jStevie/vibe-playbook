@@ -15,9 +15,17 @@ Classify the work before any reviewer subagent starts:
 
 Read the exact lint, typecheck, and unit-test commands from `.vibe/PROJECT_MANIFEST.md`, then run them sequentially through:
 
-On POSIX run `scripts/heavy-run.sh --prefilter ...`; on Windows run `powershell -NoProfile -File scripts/heavy-run.ps1 --prefilter ...`. Pass the same three literal simple-argv commands.
+On POSIX run `scripts/heavy-run.sh --prefilter ...`; on Windows run `scripts/heavy-run.cmd --prefilter ...`. The `.cmd` launcher invokes PowerShell with process-scoped `ExecutionPolicy Bypass`; it does not change machine/user policy. Pass the same three literal simple-argv commands.
 
-Attach the command and output. Any missing command or failure returns immediately to `01-builder`; do not spawn reviewer subagents. `FAST_TRACK` continues only when all three pass and Builder's Given/When/Then evidence is complete; it skips consolidated reviewers and Gatekeeper. High-risk and promotion work always continues to `FULL`.
+Attach the command and output. Before spawning reviewers:
+
+- Missing `Lint`, `Typecheck`, or `Unit` manifest values are a `PREFILTER CONFIGURATION` failure. Inspect verified task/package scripts, populate or request only the missing command, and rerun.
+- A blocked/missing `.ps1` or `.cmd` launcher is also `PREFILTER CONFIGURATION`. Restore the canonical wrapper, then use the process-scoped `.cmd` launcher.
+- Configuration and wrapper errors use exit `64`; actual lint/typecheck/unit failures preserve their command exit status (including `2`) and return to Builder.
+- A configured command's lint/typecheck/test failure returns to `01-builder`; never bypass or classify it as tooling configuration.
+- If repair cannot proceed without changing persistent policy, admin setup, credentials, or ambiguous project commands, issue a `PLAYBOOK BOUNDARY`; report the exact blocker and `UNVERIFIED` evidence. Do not terminate silently.
+
+Do not spawn reviewer subagents until all three configured checks pass. `FAST_TRACK` continues only with complete Builder evidence; high-risk and promotion work continues to the configured reviewer route.
 
 ## Evidence State
 
@@ -70,11 +78,11 @@ Reviewers test different concerns but share these constraints:
 - Return at most 3 findings and no narrative restatement of the prompt or checks.
 - A reviewer may request only a bounded neighboring file/symbol and must name why it is required.
 
-Persist each compact verdict with:
+For eligible `FAST_TRACK` runs (`risk_scope=low`, `release=no`, no changed dependency or non-classified risk path), persist each compact verdict with:
 
 `.vibe/review-state.sh put <hash> <reviewer> <verdict-file> "<route>" "<task-id>" "<cycle-id>" "<scale_tier>" "<playbook-revision>"`
 
-On Windows use `.vibe/review-state.ps1` with the same arguments. Resume lookups use the matching `get` command plus the same route/task/cycle/scale/revision values; missing or mismatched metadata, verdict digest, branch, or HEAD returns `STATE_BYPASS`.
+On Windows use `.vibe/review-state.ps1` with the same arguments. Resume lookups use the matching `get` command plus the same route/task/cycle/scale/revision values; missing or mismatched metadata, verdict digest, branch, or HEAD returns `STATE_BYPASS`. For `FULL` and `PROMOTE` runs, `put`/`get` intentionally return `STATE_BYPASS` so risk-bearing and release approvals are never cached or reused—record those verdicts in the active run output, manifest, or journal instead.
 
 If a reviewer cannot reach a verdict because architecture is ambiguous, request an on-demand Product Architect consultation. The Architect advises only; it does not replace reviewer evidence.
 

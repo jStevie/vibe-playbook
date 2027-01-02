@@ -28,12 +28,16 @@
 | Seed demo | <!-- exact idempotent command --> |
 | Reset demo | <!-- exact destructive-to-demo-only command --> |
 | Benchmark | `.vibe/demo-benchmark.sh` |
+| Lint | <!-- exact simple-argv command; required for GAUNTLET --> |
+| Typecheck | <!-- exact simple-argv command; required for GAUNTLET --> |
+| Unit | <!-- exact simple-argv command; required for GAUNTLET --> |
 | Test | <!-- exact command --> |
 | Build | <!-- exact command --> |
 | Run | <!-- exact command --> |
 | Troubleshoot | <!-- exact command and expected signal --> |
 
 Gauntlet commands must be explicit simple argv (no shell syntax), approved for the project, and use allowlisted runtimes/package tools or repository-local `scripts/`.
+If a command is unavailable, record `UNVERIFIED` and run adoption/configuration repair before spawning reviewers; do not treat missing tooling as a passing check.
 
 ## Environment
 

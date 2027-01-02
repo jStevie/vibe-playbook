@@ -102,6 +102,7 @@ On `vibe`, summarize the current constraints and conventions. Keep `templates/` 
 |   |-- review-state.sh
 |   `-- smoke.sh
 |-- scripts/
+|   |-- heavy-run.cmd
 |   |-- heavy-run.ps1
 |   |-- heavy-run.sh
 |   |-- sync-copilot-mirror.sh
@@ -126,7 +127,7 @@ https://github.com/jStevie/vibe-playbook
 2. Copy the source repo's `templates/` contents into this app's `.vibe/`.
    Move/copy `.vibe/smoke.sh` and `.vibe/demo-benchmark.sh` to `scripts/`.
 3. Copy the source repo's canonical `agents/` and `prompts/` into the app's `.github/agents/` and `.github/prompts/` folders for Copilot. Other models can read the same Markdown directly from the canonical folders.
-   Copy `scripts/heavy-run.sh` and `scripts/heavy-run.ps1` into the app's `scripts/` unless already present.
+   Copy `scripts/heavy-run.sh`, `scripts/heavy-run.ps1`, and `scripts/heavy-run.cmd` into the app's `scripts/` unless already present.
 4. Inventory project instruction files and inspect this app's real files, configuration, scripts, and git state. Preserve project-owned guidance and record source paths/scopes in `.vibe/PROJECT_MANIFEST.md`; never invent facts, and mark anything unavailable `UNVERIFIED`.
 5. Ask me for `scale_tier` only if `niche | growth | enterprise` is genuinely unclear. Do not ask unrelated setup questions.
 6. Run `git switch vibe` or create/push it from the verified baseline. Do not create per-session branches.
@@ -184,7 +185,7 @@ Scale it proportionally: `niche` uses local demo + seed/reset + smoke; `growth` 
 | `push` / `push it up` / `push up` | Save completed work on the persistent branch | Pushes `origin/vibe` in solo mode or `origin/vibe-<workstream>` in team mode; protection denial uses the confirmed PR fallback. |
 | `promote` | Release verified work | Runs pre-flight checks, squashes to clean `main`, strips `.vibe/` and scratch files, tags, then returns to `vibe`. |
 
-Wrap heavy builds, full suites, compilers, Docker, and Playwright commands with `scripts/heavy-run.sh` or `scripts/heavy-run.ps1`. Light planning, edits, and reviews remain parallel. For frontend work, lock visuals with optional `design.md` or `.vibe/DESIGN_SYSTEM.md`; `.vibe/captures/` is gitignored.
+Wrap heavy commands with `scripts/heavy-run.sh` on POSIX or `scripts/heavy-run.cmd` on Windows. The Windows launcher uses process-scoped policy only. Light tasks remain parallel; frontend visual guidance stays optional.
 
 ## Permission-Safe Contribution Fallback
 
@@ -317,7 +318,7 @@ DEBUG: Reproduce the issue on an approved test/demo target. Capture expected/act
 ### Run the gauntlet
 
 ```text
-GAUNTLET: Run configured lint, typecheck, and unit tests through `scripts/heavy-run.sh --prefilter` on POSIX or `scripts/heavy-run.ps1 --prefilter` on Windows. Use `FAST_TRACK` for deterministic low-risk slices; otherwise run Spec & Hygiene and Risk & Reliability in parallel (sequential fallback if needed). Require `PASS | PASS WITH NITS | BLOCK` with `file:line` evidence. Skip Gatekeeper only when both final verdicts are clean `PASS`; permit at most 2 remediation cycles and update `.vibe/PROJECT_MANIFEST.md` plus `.vibe/PROMPT_JOURNAL.md`.
+GAUNTLET: Configure the manifest's `Lint`, `Typecheck`, and `Unit` commands. Run them through `scripts/heavy-run.sh --prefilter` on POSIX or `scripts/heavy-run.cmd --prefilter` on Windows. Missing configuration/wrappers are repaired first without changing persistent policy; actual check failures return to Builder. Use `FAST_TRACK` only for deterministic approved paths; otherwise run the consolidated reviewers. Skip Gatekeeper only for two clean reviewer passes outside release/rollback-sensitive work.
 ```
 
 ### Recover interrupted work

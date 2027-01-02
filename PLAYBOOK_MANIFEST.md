@@ -30,7 +30,7 @@ Reusable controls for software implementation, architecture, testing, verificati
 3. Replace template placeholders, choose `niche`, `growth`, or `enterprise`, and pin setup commands.
 4. Drop `bootstrap/AGENTS.md` into the app root for self-contained adoption, then install `templates/ROOT_AGENTS.md` as the lean pointer. The bootstrap fetches/reads the canonical source and does not assume a local checkout; human instructions are preserved with the delimited block.
 5. Add `.env.example`, fail-loud startup environment validation, and pinned dependencies before building.
-6. Copy `scripts/heavy-run.sh` and `scripts/heavy-run.ps1`; serialize heavy commands through the machine-wide `~/.vibe-heavy-lock`.
+6. Copy `scripts/heavy-run.sh`, `scripts/heavy-run.ps1`, and `scripts/heavy-run.cmd`; configure Lint/Typecheck/Unit and serialize heavy commands through the machine-wide lock.
 7. Read `.vibe/AGENTS.md` and `.vibe/PROJECT_MANIFEST.md` at the start of every task.
 8. Run `.vibe/playbook-update-check.sh` once per new human prompt when playbook mode is on. It performs only a SHA comparison; `prompts/update-playbook.prompt.md` runs only for `UPDATE_AVAILABLE`, preserves app-owned state, verifies, reloads, and re-evaluates the prompt. Freshness failure is `UNVERIFIED`, not an app-task blocker.
 

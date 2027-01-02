@@ -44,7 +44,7 @@ Use `VIBE OFF` to suspend checks/work, `VIBE ON` to verify freshness and resume,
 
 ## Resource and UI Locks
 
-- Wrap heavy commands with `scripts/heavy-run.sh` or `.ps1`; `~/.vibe-heavy-lock` serializes heavy work while light tasks remain parallel. For frontend work, lock visuals in `design.md`/`.vibe/DESIGN_SYSTEM.md` and ignore captures.
+- Wrap heavy commands with `scripts/heavy-run.sh` on POSIX or `scripts/heavy-run.cmd` on Windows; the shared lock serializes heavy work. For frontend work, lock visuals in `design.md`/`.vibe/DESIGN_SYSTEM.md` and ignore captures.
 
 ## Build Loop
 
@@ -53,7 +53,7 @@ Use `VIBE OFF` to suspend checks/work, `VIBE ON` to verify freshness and resume,
 3. Verify with the smallest exact command, then broader checks; attach output or mark `UNVERIFIED`.
 4. Keep checkpoint/journal evidence sufficient for `RECOVER:`.
 5. Make user-visible work reproducible in demo mode with smoke/workflow evidence.
-6. Pre-filter lint, typecheck, and unit tests. Use `FAST_TRACK` only for classifier-approved docs/copy/CSS/tests; otherwise hand off to Spec & Hygiene and Risk & Reliability, skipping Gatekeeper only when both return clean `PASS`.
+6. Pre-filter configured Lint/Typecheck/Unit commands. Repair missing configuration/wrappers first; use FAST_TRACK only for classifier-approved docs/copy/CSS/tests, otherwise hand off to Spec & Hygiene and Risk & Reliability.
 7. Resume unchanged active gauntlets from `.vibe/local/review-state`; invalidate on any evidence change and never reuse state for releases or risk-bearing changes.
 8. Before commit/push, `git fetch origin`; fast-forward/integrate clean upstream and re-verify. On conflict, use upstream as baseline and adapt local intent without shared-history rewrite.
 ## Gauntlet

@@ -8,7 +8,8 @@ $prefilter = $false
 $prefilterCommands = @()
 if ($Command[0] -eq '--prefilter') {
   if ($Command.Count -ne 4) {
-    throw 'PREFILTER ERROR: provide exactly the configured lint, typecheck, and unit-test commands.'
+    [Console]::Error.WriteLine('PREFILTER ERROR: provide exactly the configured lint, typecheck, and unit-test commands.')
+    exit 64
   }
   $prefilter = $true
   $prefilterCommands = $Command[1..3]
@@ -246,6 +247,7 @@ $heartbeat = Start-Job -ScriptBlock {
 
 try {
   function Invoke-CommandArgv([string]$Spec) {
+    $script:prefilterCheckExitCode = 0
     if ($Spec -match '[`;&|<>()$]' ) {
       throw 'PREFILTER BLOCK: shell syntax is not permitted.'
     }
@@ -270,18 +272,22 @@ try {
       if (-not $candidate.StartsWith($scriptsRoot + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
         throw "PREFILTER BLOCK: script escapes repository scripts directory: $executable"
       }
-      $item = Get-Item -LiteralPath $candidate -ErrorAction Stop
-      $ancestor = $item
+      try {
+        $item = Get-Item -LiteralPath $candidate -ErrorAction Stop
+      } catch {
+        throw "PREFILTER CONFIGURATION: script unavailable: $executable"
+      }
+      $ancestor = if ($item.PSIsContainer) { $item } else { $item.Directory }
       while ($null -ne $ancestor) {
         if ($ancestor.Attributes -band [IO.FileAttributes]::ReparsePoint) {
           throw "PREFILTER BLOCK: script reparse points are not permitted: $executable"
         }
-        if ($ancestor.FullName -eq $scriptsRoot) {
+        if ($ancestor.FullName -ieq $scriptsRoot) {
           break
         }
         $ancestor = $ancestor.Parent
       }
-      if ($null -eq $ancestor -or $ancestor.FullName -ne $scriptsRoot) {
+      if ($null -eq $ancestor -or $ancestor.FullName -ine $scriptsRoot) {
         throw "PREFILTER BLOCK: script is not contained by repository scripts directory: $executable"
       }
       $scriptPath = $item.FullName
@@ -294,9 +300,22 @@ try {
       $arguments = $tokens[1..($tokens.Count - 1)]
     }
     $resolvedExecutable = if ($null -ne $scriptPath) { $scriptPath } else { $executable }
-    Get-Command $resolvedExecutable -ErrorAction Stop | Out-Null
-    & $resolvedExecutable @arguments
+    try {
+      $commandInfo = Get-Command $resolvedExecutable -ErrorAction Stop
+    } catch {
+      throw "PREFILTER CONFIGURATION: executable unavailable: $resolvedExecutable"
+    }
+    if ($null -ne $scriptPath) {
+      & powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $resolvedExecutable @arguments
+    } else {
+      & $resolvedExecutable @arguments
+    }
     if (-not $?) {
+      $script:prefilterCheckExitCode = if ($commandInfo.CommandType -in @('Application', 'ExternalScript') -and $LASTEXITCODE -is [int]) {
+        $LASTEXITCODE
+      } else {
+        1
+      }
       throw "PREFILTER command failed: $Spec"
     }
   }
@@ -310,9 +329,20 @@ try {
         Invoke-CommandArgv $prefilterCommands[$i]
         Write-Output "PREFILTER $($labels[$i]) PASS"
       } catch {
-        Write-Output "PREFILTER $($labels[$i]) FAIL: $($_.Exception.Message)"
-        Write-Output 'PREFILTER ROUTE: return to 01-builder; do not spawn reviewers.'
-        $exitCode = 2
+        $message = $_.Exception.Message
+        if ($message -match '^PREFILTER (BLOCK|CONFIGURATION):') {
+          Write-Output "PREFILTER CONFIGURATION: $message"
+          Write-Output 'PREFILTER ROUTE: repair wrappers/manifest configuration, then rerun; do not spawn reviewers.'
+          $exitCode = 64
+        } else {
+          Write-Output "PREFILTER $($labels[$i]) FAIL: $message"
+          Write-Output 'PREFILTER ROUTE: return to 01-builder; do not spawn reviewers.'
+          $exitCode = if ($script:prefilterCheckExitCode -gt 0) {
+            $script:prefilterCheckExitCode
+          } else {
+            1
+          }
+        }
         $blocked = $true
         break
       }
