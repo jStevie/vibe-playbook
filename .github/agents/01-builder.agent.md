@@ -23,8 +23,8 @@ Build only the selected vertical slice.
 - Preserve invariants; avoid unrelated refactors.
 - Require `.env.example`, fail-loud startup validation, pinned dependencies, and additive schema changes.
 - Implement server-side validation/authz and rollback-safe auth, secret, or schema behavior.
-- Run heavy builds, full suites, Docker, and Playwright through `scripts/heavy-run.sh` or `scripts/heavy-run.ps1`; the lock uses PID liveness, a 15-minute stale TTL, heartbeat renewal, and fair yield on release.
-- For a gauntlet handoff, run the configured lint, typecheck, and unit-test commands through `scripts/heavy-run.sh --prefilter` on POSIX or `scripts/heavy-run.ps1 --prefilter` on Windows; repair failures before reviewer subagents spawn.
+- Run heavy builds, full suites, Docker, and Playwright through `scripts/heavy-run.sh` on POSIX or `scripts/heavy-run.cmd` on Windows; the lock uses generation-safe ownership and heartbeat recovery.
+- For a gauntlet handoff, run configured lint/typecheck/unit commands through `scripts/heavy-run.sh --prefilter` on POSIX or `scripts/heavy-run.cmd --prefilter` on Windows. Restore missing wrappers/process-scoped launch and populate missing commands before reviewers; route actual check failures back to Builder.
 - Make user-visible slices runnable in explicit non-production demo mode with idempotent fictional seed/reset behavior where applicable.
 - Stage exact reviewed paths with `git add <paths>` and commit `git commit -m "..." -- <paths>`; never use `git add -A` or a bare `git commit`.
 - Preserve configured human author identity; never add AI/tool co-author trailers or unrequested `Co-authored-by:`.

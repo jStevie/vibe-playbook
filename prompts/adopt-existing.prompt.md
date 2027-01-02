@@ -17,13 +17,13 @@ Adopt this existing repository into the Vibe Coding Playbook with gradual confor
 
 1. Run `git switch vibe` if the branch exists; otherwise run `git switch -c vibe` from the current verified HEAD. Do not rewrite `main`; push with `git push -u origin vibe` only after confirming the baseline is safe.
 2. Copy the playbook's `templates/` contents into `.vibe/`, merging with any existing `.vibe/` files and preserving project-specific content.
-3. Move/copy `.vibe/smoke.sh` to `scripts/smoke.sh` only when absent. Copy `scripts/heavy-run.sh` and `scripts/heavy-run.ps1` into the app's `scripts/` only when absent; never overwrite existing helpers silently.
+3. Move/copy `.vibe/smoke.sh` to `scripts/smoke.sh` only when absent. Copy `scripts/heavy-run.sh`, `scripts/heavy-run.ps1`, and `scripts/heavy-run.cmd` into the app's `scripts/` only when absent; never overwrite existing helpers silently.
    Copy `.vibe/demo-benchmark.sh` to `scripts/demo-benchmark.sh` only when absent.
    Keep `.vibe/playbook-update-check.sh`; verify it is executable in POSIX environments.
    Keep `.vibe/review-state.sh`; verify it is executable and `.vibe/local/` is ignored for compact gauntlet resume state.
 4. Copy the playbook's canonical `agents/` and `prompts/` into the app's `.github/agents/` and `.github/prompts/` folders when Copilot auto-discovery is wanted. Copilot agent files must use `.agent.md`.
 5. Install `.vibe/ROOT_AGENTS.md` at the app root: copy it if no root `AGENTS.md` exists; replace a root file that is only the `# Vibe Coding App Bootstrap`; otherwise append the exact `<!-- VIBE-PLAYBOOK:START/END -->` block. Never overwrite unrelated human instructions. This root pointer is vibe-only and must be stripped from app `main`.
-6. Inspect verified repository files, scripts, configuration, architecture, tests, and git state. Populate `.vibe/PROJECT_MANIFEST.md` from that evidence only, including discovered instruction paths/scopes/owners; mark unknowns `UNVERIFIED`.
+6. Inspect verified repository files, package/task manifests, scripts, configuration, architecture, tests, and git state. Populate `.vibe/PROJECT_MANIFEST.md` from that evidence only, including discovered instruction paths/scopes/owners. Populate the required `Lint`, `Typecheck`, and `Unit` commands from verified scripts/tasks; if no command exists or inference is ambiguous, mark each field `UNVERIFIED` and repair/configure it before GAUNTLET rather than spawning reviewers.
 7. Ask for `scale_tier` only if `niche | growth | enterprise` is genuinely unclear. Do not ask unrelated questions.
    Ask for `collaboration mode: solo | team`. Solo is default; in team mode, ask for the shared branch (`vibe` default), workstream branch, and context owner.
 8. Add an initial `baseline-adopted` entry to `.vibe/CHECKPOINTS.md` containing the timestamp, current commit baseline, files/scope summary, and `active` status.
@@ -34,6 +34,8 @@ Adopt this existing repository into the Vibe Coding Playbook with gradual confor
 12. Do not create `dev` during adoption; it is created only by an explicit `push to dev` or `push vibe to dev` request.
 13. Record test credential/session source, environment, scope, expiry, and reset/cleanup in `.vibe/PROJECT_MANIFEST.md`.
 14. Record `Playbook mode: on`, canonical source/branch, the exact installed canonical `main` revision, and UTC check timestamp. Explain that each new prompt runs the lightweight freshness check, `VIBE OFF` suspends behavior/checks without deleting files, and `UNADOPT` is the confirmed removal workflow.
+
+Verify `scripts/heavy-run.cmd` is present for Windows. It is the approved launcher: it starts PowerShell with process-scoped execution policy bypass and does not change machine/user policy.
 
 When playbook mode is `off`, do not run mandatory playbook workflows unless the user invokes them; continue to honor platform safety, authorization, privacy, and legal boundaries.
 

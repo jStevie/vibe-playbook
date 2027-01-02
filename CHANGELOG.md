@@ -32,6 +32,8 @@
 - Compact evidence-hash state for long-running gauntlets, bounded reviewer context/output, and incremental remediation with mandatory fresh risk/release review.
 - Fail-closed prefilter command allowlisting, path containment, PowerShell parity, and platform/toolchain/target-environment review-state invalidation.
 - Review-state rollback: disable reuse, remove `.vibe/local/review-state/`, restore the pre-update playbook-owned paths from the recorded previous revision, and re-run verification; drain/revert marker lock helper changes before rollback.
+- Added explicit gauntlet command configuration and a process-scoped Windows `.cmd` PowerShell launcher with configuration-repair behavior.
+- Clarified in `prompts/gauntlet.prompt.md` that `review-state` `put`/`get` caching applies only to eligible `FAST_TRACK` runs and `STATE_BYPASS` is expected for `FULL` and `PROMOTE` verdicts.
 - Framework `main` publishes `bootstrap/AGENTS.md` as root `AGENTS.md`; maintainer-only root guidance remains on `vibe`.
 
 ## [1.0.0] - 2026-12-29

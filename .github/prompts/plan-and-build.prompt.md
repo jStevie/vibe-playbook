@@ -30,7 +30,7 @@ For significant UX/visual redesign, include design references/captures and reque
 - If a named action is active in `.vibe/CHECKPOINTS.md`, keep all micro-commits within it.
 - Preserve `.env.example`, fail-loud env validation, pins, and backward-compatible migrations.
 - Run targeted verification, then report command, exit status, and relevant output.
-- Run configured lint, typecheck, and unit tests through `scripts/heavy-run.sh --prefilter` on POSIX or `scripts/heavy-run.ps1 --prefilter` on Windows before any reviewer subagent; failures return to Builder.
+- Run configured lint, typecheck, and unit tests through `scripts/heavy-run.sh --prefilter` on POSIX or `scripts/heavy-run.cmd --prefilter` on Windows before any reviewer subagent. Missing configuration/wrappers are repaired first; actual failures return to Builder.
 - Mark any unrun or unsupported result `UNVERIFIED`.
 - When this command completes the action, close its ledger entry at the final content commit before committing the closure update. If GAUNTLET is the remaining phase, leave it active for GAUNTLET to close.
 - Hand results to `FAST_TRACK`, `FULL`, or `PROMOTE` gauntlet routing.
