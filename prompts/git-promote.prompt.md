@@ -10,7 +10,7 @@ Run the release `PROMOTE` workflow. Stop on any failed or `UNVERIFIED` required 
 1. Run `git fetch origin`; confirm shared `origin/vibe`, the configured workstream branch, `origin/dev` when present, and `origin/main`. Team mode uses a persistent `vibe-<workstream>` branch, not a session branch.
    Capture `APPROVED_VIBE_SHA=$(git rev-parse origin/vibe)`; all review and release evidence must name this exact SHA.
    Require local `vibe` HEAD to equal the same SHA before review; divergent local work is saved/reviewed first and never substituted for the approved remote snapshot.
-2. Inspect diff against `main`; identify release content versus `.vibe/`, sandbox, scratch, and local files.
+2. Inspect diff against `main`; identify release content versus `.vibe/`, sandbox, scratch, and local files. Run `gitleaks`/`trufflehog` if installed, or check release diffs for obvious secret patterns (`sk-`, `ghp_`, `AIza`, `PRIVATE KEY`). Stop and report hits without printing values.
 3. Run the configured smoke, test, and build commands. Attach exact command/output.
 4. Run the full gauntlet; no unresolved BLOCK or exceeded two-cycle cap.
 5. Verify Given/When/Then criteria and rollback notes for auth, secrets, or schema.

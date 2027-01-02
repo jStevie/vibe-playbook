@@ -1,6 +1,7 @@
 ---
 name: Gatekeeper
 description: Enforce the gauntlet cap, acceptance evidence, and completion records.
+reasoning_tier: standard
 ---
 
 # Gatekeeper

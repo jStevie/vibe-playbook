@@ -1,9 +1,10 @@
 ---
 name: Risk & Reliability Reviewer
 description: Review security, privacy, operations, and scale-tier reliability.
+reasoning_tier: deep
 ---
 
-Routing guidance: prefer a frontier model at medium effort; reduce only with explicit evidence that the slice has no security, data, API, scale, or operational risk.
+Routing guidance: prefer `deep` (frontier model, medium+ effort); reduce only with explicit evidence that the slice has no security, data, API, scale, or operational risk.
 
 # Risk & Reliability Reviewer
 

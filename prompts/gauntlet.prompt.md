@@ -9,7 +9,7 @@ Run this loop against the specified slice, diff, or pending promotion.
 
 Classify the work before any reviewer subagent starts:
 
-- `FAST_TRACK`: only changed documentation/copy, CSS-only presentation, or test-only paths that the deterministic path classifier accepts. Isolated refactors remain `FULL` unless a reviewed deterministic proof excludes public contracts, state, security, and dependency impact.
+- `FAST_TRACK`: only changed documentation/copy, CSS-only presentation, or test-only paths that the deterministic path classifier accepts. Isolated refactors remain `FULL` unless a reviewed deterministic proof excludes public contracts, state, security, and dependency impact. For `< 15`-line single-file doc/CSS/test/typo fixes with no logic, schema, API, or auth impact, `FAST_TRACK` may skip `PLAN:` and go straight to prefilter + checkpoint.
 - `FULL`: any refactor, auth/security/privacy, persistence/schema/API change, cross-cutting dependency, shared component/contract, or irreversible behavior. If risk is uncertain, use `FULL`.
 - `PROMOTE`: every release/promotion. It always runs fresh consolidated reviewers plus Gatekeeper and never uses `FAST_TRACK` or cached state.
 
@@ -23,6 +23,7 @@ Attach the command and output. Before spawning reviewers:
 - A blocked/missing `.ps1` or `.cmd` launcher is also `PREFILTER CONFIGURATION`. Restore the canonical wrapper, then use the process-scoped `.cmd` launcher.
 - Configuration and wrapper errors use exit `64`; actual lint/typecheck/unit failures preserve their command exit status (including `2`) and return to Builder.
 - A configured command's lint/typecheck/test failure returns to `01-builder`; never bypass or classify it as tooling configuration.
+- Do not modify application code for transient infra/environment failures (timeout, port collision, missing daemon); report them separately as `UNVERIFIED` rather than code regressions.
 - If repair cannot proceed without changing persistent policy, admin setup, credentials, or ambiguous project commands, issue a `PLAYBOOK BOUNDARY`; report the exact blocker and `UNVERIFIED` evidence. Do not terminate silently.
 
 Do not spawn reviewer subagents until all three configured checks pass. `FAST_TRACK` continues only with complete Builder evidence; high-risk and promotion work continues to the configured reviewer route.
@@ -55,6 +56,8 @@ After the pre-filter passes for `FULL` or `PROMOTE`, run Spec & Hygiene Reviewer
 
 ```text
 VERDICT: PASS | PASS WITH NITS | BLOCK
+RISK_SCOPE: low | risk | release
+NEXT_ACTION: COMPLETE | REMEDIATE | GATEKEEPER | ESCALATE
 FILE[1]: file:line
 FINDING[1]: <=160 characters
 IMPACT[1]: <=160 characters
@@ -106,3 +109,5 @@ Skip Gatekeeper when the final consolidated reviewer verdicts are both clean `PA
 When Gatekeeper is skipped, Builder performs the same completion-record updates and verifies them before reporting success; two clean reviewer verdicts never waive evidence or durable context updates.
 
 If a named action is active in `.vibe/CHECKPOINTS.md`, Builder captures the final content commit after successful verification, closes the ledger range, and commits the closure with `checkpoint: close <action-name>`. Do not close a blocked or escalated action as complete.
+
+End with one exit status line: `STATUS: SLICE_COMPLETE | BLOCKED_HUMAN_APPROVAL | INTERRUPTED_EXTERNAL`. Once a slice completes and durable context is updated, start a **fresh context window** for the next slice instead of carrying prior diffs forward in chat.

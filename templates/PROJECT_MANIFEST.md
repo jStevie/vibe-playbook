@@ -81,6 +81,11 @@ If a command is unavailable, record `UNVERIFIED` and run adoption/configuration 
 - Direct dependencies remain pinned.
 - Schema changes are backward compatible and expand-before-contract.
 
+## Gotchas
+
+<!-- Cap at ~20 one-line repo-specific traps uncovered by DEBUG: or GAUNTLET:; prune obsolete items. -->
+- <!-- Example: command flag, circular import, or test quirk to avoid repeating. -->
+
 ## Decisions and Risks
 
 - Durable decisions: `.vibe/DECISIONS.md`

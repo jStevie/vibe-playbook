@@ -45,4 +45,6 @@
 - Corrected framework promotion so maintainer root guidance remains vibe-only and main publishes the exact bootstrap as root AGENTS.md.
 - Added explicit lint/typecheck/unit manifest fields and a process-scoped Windows prefilter launcher so policy/configuration failures are repaired instead of silently terminating.
 - Clarified in `prompts/gauntlet.prompt.md` that `STATE_BYPASS` from `review-state` `put`/`get` is expected for `FULL` and `PROMOTE` runs (reuse cache is `FAST_TRACK`-only).
+- Added the recommended efficiency batch: `reasoning_tier:` frontmatter on agents, journal timestamps, manifest `## Gotchas`, `Accepted`-only ADRs, slice-size cap, 2-strike retry breaker, prompt-only infra-vs-code rule, `PARTIAL:` overflow note, fresh-context reset, `STATUS:` exit lines, and `scripts/verify-all.{sh,ps1}`.
+- Finished remaining Change items: on-demand `RECONCILE:` in `recover.prompt.md`, 15-line verdict block (`RISK_SCOPE:`, `NEXT_ACTION:`) aligned across prompts/helpers/tests, `FAST_TRACK` `PLAN:` skip for `< 15`-line single-file edits, and lightweight secret checks before `push`/`promote`.
 - Hardened gauntlet state for task/branch/cycle/HEAD/dependency/environment invalidation and added shell-free, allowlisted, path-contained POSIX/PowerShell prefilters.

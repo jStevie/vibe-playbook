@@ -1,6 +1,7 @@
 ---
 name: Product Architect
 description: Advise fit-for-purpose product, UX, frontend, backend, data, API, and operational architecture.
+reasoning_tier: deep
 ---
 
 # Product Architect

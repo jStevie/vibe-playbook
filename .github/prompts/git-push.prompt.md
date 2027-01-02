@@ -11,13 +11,13 @@ Direct push on demand is the default. Do not auto-push merely because a task com
 
 1. Read `.vibe/PROJECT_MANIFEST.md`. Solo mode uses `vibe`; team mode uses the configured persistent `vibe-<workstream>` lane, never a per-session branch.
 2. Run `git fetch origin`, compare `HEAD` with the configured tracking branch (`origin/vibe` solo, `origin/vibe-<workstream>` team), and also fetch shared `origin/vibe` in team mode. Never pull blindly over a dirty tree.
-3. Remove accidental sandbox, scratch, debug, secret, and large generated files; preserve intentional spike records.
+3. Remove accidental sandbox, scratch, debug, secret, and large generated files; preserve intentional spike records. Before committing, run `gitleaks`/`trufflehog` if installed, or check staged diffs for obvious secret patterns (`sk-`, `ghp_`, `AIza`, `PRIVATE KEY`). Stop and report hits without printing values.
 4. Run the exact configured verification command. Report the command and output; failures block the push.
 5. Ensure `.vibe/PROJECT_MANIFEST.md` and `.vibe/PROMPT_JOURNAL.md` reflect the completed slice.
 6. Stage only explicit reviewed paths with `git add <paths>` and commit `git commit -m "<message>" -- <paths>`; never use `git add -A` or bare `git commit`.
    Preserve configured human author identity; never add AI/tool/assistant co-authors or `Co-authored-by:` unless a named human explicitly requests it.
 7. Re-run targeted verification after upstream integration, then push the configured persistent branch with upstream when needed.
-8. Report commit, pushed ref, verification evidence, and `UNVERIFIED` items.
+8. Report commit, pushed ref, verification evidence, and `UNVERIFIED` items. Recommend starting a **fresh context window** before the next slice.
 
 If upstream conflicts, prefer published upstream behavior as the baseline, adapt local intent, and preserve both sides. Do not reset/force-push/rewrite shared history. If integration changes acceptance, behavior, security, schema, API, or architecture, use `PLAYBOOK BOUNDARY` or `.vibe/DECISIONS.md`.
 

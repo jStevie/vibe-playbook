@@ -40,3 +40,9 @@ RECOMMENDED: one choice and why
 - For any destructive or state-changing recovery step, issue a `PLAYBOOK BOUNDARY` naming action, target paths/commit/branch, reason, risks, alternatives, and exact approval needed. After scoped approval, proceed without repeating the same gate and update the checkpoint/journal.
 
 No approval overrides platform security, authorization, privacy, or legal boundaries.
+
+## RECONCILE (On Demand)
+
+Run read-only after major refactors or before a release to check `.vibe/PROJECT_MANIFEST.md` against the real repository. Compare listed paths, commands, scripts, and demo URLs against the filesystem and package/task manifests; prune stale entries and mark anything missing `UNVERIFIED`.
+
+End with one exit status line: `STATUS: SLICE_COMPLETE | BLOCKED_HUMAN_APPROVAL | INTERRUPTED_EXTERNAL`.

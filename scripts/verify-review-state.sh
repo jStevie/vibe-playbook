@@ -86,6 +86,8 @@ release=no
 EOF
 cat > "$tmp/pass.txt" <<'EOF'
 VERDICT: PASS
+RISK_SCOPE: low
+NEXT_ACTION: COMPLETE
 FILE[1]: example:1
 FINDING[1]: none
 IMPACT[1]: none
@@ -102,13 +104,13 @@ EOF
 cat > "$tmp/too-large.txt" <<'EOF'
 VERDICT: PASS
 EOF
-for n in $(seq 2 14); do printf 'FIELD%s: value\n' "$n"; done >> "$tmp/too-large.txt"
+for n in $(seq 2 16); do printf 'FIELD%s: value\n' "$n"; done >> "$tmp/too-large.txt"
 cp "$tmp/pass.txt" "$tmp/blank.txt"
-sed -i '3cFINDING[1]:      ' "$tmp/blank.txt"
+sed -i '5cFINDING[1]:      ' "$tmp/blank.txt"
 cp "$tmp/pass.txt" "$tmp/overlong.txt"
-sed -i '3cFINDING[1]: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' "$tmp/overlong.txt"
+sed -i '5cFINDING[1]: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' "$tmp/overlong.txt"
 cp "$tmp/pass.txt" "$tmp/file-invalid.txt"
-sed -i '2cFILE[1]: nonsense' "$tmp/file-invalid.txt"
+sed -i '4cFILE[1]: nonsense' "$tmp/file-invalid.txt"
 awk '{ printf "%s\r\n", $0 }' "$tmp/pass.txt" > "$tmp/crlf.txt"
 head -c -1 "$tmp/pass.txt" > "$tmp/no-newline.txt"
 
