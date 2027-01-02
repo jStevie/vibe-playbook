@@ -29,7 +29,7 @@ Accept ordinary human intent; do not require prompt re-authoring. Inspect and cl
 
 Preserve project-owned instructions and use the more-local rules for each changed path. Evidence, security, Git-safety, and human-only boundaries remain mandatory; stop and ask on direct conflict.
 
-Clear user direction overrides playbook defaults, not platform security/authorization/privacy/legal boundaries. Risky actions use the `PLAYBOOK BOUNDARY` approval format with exact target, impact, alternatives, and required confirmation.
+Clear user direction overrides playbook defaults, not platform security/authorization/privacy/legal boundaries. Proceed without asking for ordinary, reversible steps needed to complete the task (reading, scoped edits, local checks, `.vibe/` updates, and remediation within the 2-cycle cap). Reserve `PLAYBOOK BOUNDARY` for destructive, irreversible, credential, direct-conflict, or post-cap actions.
 
 When paused, report:
 

@@ -36,6 +36,7 @@
 - Clarified in `prompts/gauntlet.prompt.md` that `review-state` `put`/`get` caching applies only to eligible `FAST_TRACK` runs and `STATE_BYPASS` is expected for `FULL` and `PROMOTE` verdicts.
 - Added efficiency/operability upgrades: vendor-neutral `reasoning_tier:` hints on canonical agents, journal entry timestamps (`HH:MMZ`), `## Gotchas` section in `PROJECT_MANIFEST.md`, `Accepted`-only ADR reading and slice-size cap in `PLAN:`, 2-strike retry breaker, infra-vs-code failure rule, `PARTIAL:` context-overflow handoff, fresh-session reset and `STATUS:` exit lines, and `scripts/verify-all.{sh,ps1}`.
 - Added on-demand `RECONCILE:` manifest check, extended the verdict schema to 15 lines (`RISK_SCOPE:`, `NEXT_ACTION:`) across prompts/helpers/tests, allowed `< 15`-line single-file `FAST_TRACK` edits to skip `PLAN:`, and added lightweight secret scanning before `push` and `promote`.
+- Added explicit autonomous-execution rule for ordinary reversible steps in `templates/AGENTS.md` and `templates/ROOT_AGENTS.md`; updated denied-push handling to fall back directly to a PR and pause pending instruction only if the PR fails.
 - Framework `main` publishes `bootstrap/AGENTS.md` as root `AGENTS.md`; maintainer-only root guidance remains on `vibe`.
 
 ## [1.0.0] - 2026-12-29

@@ -57,9 +57,7 @@ For `push to main`:
 
 In team mode, before release integrate the approved workstream into shared `vibe`, run the shared-context gauntlet, and verify shared `.vibe` decisions/manifest do not conflict with other active lanes. The release starts from that verified shared `vibe` snapshot.
 
-If direct `origin/vibe` or `origin/main` push is denied, use the permission-safe fallback in `prompts/git-push.prompt.md`: preserve local work, never force-push or bypass protection, prefer a confirmed fork/writable-remote PR, and otherwise ask about fork + issue marked **informal contribution**, `git format-patch`/patch export, maintainer-ready summary, or stop without publishing.
-
-When a PR is opened, report PR URL, base, head, commit SHA, and verification status. Require scoped confirmation before any fork, public publication, PR/issue, or sensitive/private attachment. Use the `PLAYBOOK BOUNDARY` format and record why the playbook pauses, concrete risks, alternatives, and exact approval needed. If no route is accepted, report `CONTRIBUTION UNAVAILABLE` with the exact error and keep local work intact.
+If direct `origin/vibe` or `origin/main` push is denied, use the permission-safe fallback in `prompts/git-push.prompt.md`: preserve local work, never force-push or bypass protection, and fall back directly to opening a PR against the protected base branch. Report PR URL, base, head, commit SHA, and verification status. Only if the PR fallback fails, terminate pending instruction with `CONTRIBUTION UNAVAILABLE`, the exact error, and manual options (fork + informal issue, patch export, maintainer summary, or stop) while keeping local work intact.
 
 Dirty-tree, branch-divergence, production-action, check-bypass, or non-default `dev` changes are overridable playbook defaults only after exact approval. Platform security, authorization, privacy, and legal boundaries remain non-overridable.
 

@@ -33,7 +33,7 @@ Use `VIBE OFF` to suspend playbook behavior/checks, `VIBE ON` to verify freshnes
 - Mark missing or unperformed evidence `UNVERIFIED`.
 - Preserve existing work. Unexpected/production/unexplained credentials halt; documented local test credentials may be created/used/refreshed/deleted for the stated non-production task without exposing values.
 - Use gradual conformance: govern new or modified slices without mass-refactoring untouched legacy code.
-- If pushing is permission-denied, follow `prompts/git-push.prompt.md`; never force-push or publish through a fork/PR/issue without explicit confirmation.
+- If pushing is denied, follow `prompts/git-push.prompt.md`: fall back directly to opening a PR against the target branch; never force-push. Stop for instruction only if the PR fallback also fails.
 - Do not create `dev` during ordinary adoption or push. Only dev-specific routes create it; `push to main` uses `dev` only when it already exists.
 - Use this playbook for software-development, verification, release, and software-documentation workflows only.
 
