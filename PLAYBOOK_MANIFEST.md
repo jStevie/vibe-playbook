@@ -87,7 +87,7 @@ Automated defluff may be configured with `workflow_dispatch` or approved post-me
 
 For team PR-only governance, apply branch rulesets to `vibe`, governed `vibe-*` lanes, and `dev`/`main`. Require PRs, desired approvals/checks, up-to-date branches, and blocked force push/deletion. Solo mode may keep direct `vibe` pushes. To apply PR-only to owners/admins too, include them in the rules and avoid bypass exemptions.
 
-If permissions or branch protection block a direct push, preserve local work and never force-push or bypass protection. Use a confirmed authorized fork/writable remote for a PR when possible; otherwise ask before fork + PR, fork + issue marked **informal contribution**, patch export, maintainer summary, or stop. Public fork/PR/issue and private attachment steps require explicit confirmation. No accepted route means `CONTRIBUTION UNAVAILABLE` plus exact error and manual next steps.
+If permissions or branch protection block a direct push, preserve local work, never force-push or bypass protection, and fall back directly to opening a PR against the protected base branch. Only if that PR fallback fails, stop pending instruction with `CONTRIBUTION UNAVAILABLE`, the exact error, and manual next steps (fork + informal issue, patch export, maintainer summary, or stop).
 
 ## Update and Prune
 

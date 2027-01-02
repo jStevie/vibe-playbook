@@ -182,7 +182,7 @@ Scale it proportionally: `niche` uses local demo + seed/reset + smoke; `growth` 
 | `push to main` | Save and then release | Solo pushes `vibe`; team mode integrates the lane into shared `vibe` first. Then publishes clean `main` directly or through configured protected PRs. |
 | `push vibe to dev` | Release verified `vibe` state to optional integration | Creates `dev` only when invoked, then defluffs, verifies, and publishes directly or through a protected PR. |
 | `push to dev` | Save and integrate | Solo saves `vibe`; team mode first integrates the lane into shared `vibe`. Then updates optional `dev` through its configured direct/PR path. |
-| `push` / `push it up` / `push up` | Save completed work on the persistent branch | Pushes `origin/vibe` in solo mode or `origin/vibe-<workstream>` in team mode; protection denial uses the confirmed PR fallback. |
+| `push` / `push it up` / `push up` | Save completed work on the persistent branch | Pushes `origin/vibe` in solo mode or `origin/vibe-<workstream>` in team mode; denied push falls back directly to a PR, stopping only if the PR fails. |
 | `promote` | Release verified work | Runs pre-flight checks, squashes to clean `main`, strips `.vibe/` and scratch files, tags, then returns to `vibe`. |
 
 Wrap heavy commands with `scripts/heavy-run.sh` on POSIX or `scripts/heavy-run.cmd` on Windows. The Windows launcher uses process-scoped policy only. Light tasks remain parallel; frontend visual guidance stays optional.

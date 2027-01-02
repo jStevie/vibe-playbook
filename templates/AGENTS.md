@@ -19,7 +19,7 @@ In team mode, use persistent `vibe-<workstream>` and write only your owned lane;
 - Risky action requires: `PLAYBOOK BOUNDARY — ACTION, TARGET, WHY, RISKS / CONCERNS, SAFER ALTERNATIVES, EXACT APPROVAL NEEDED`; generic “continue” is insufficient.
 - Once exact scoped approval is given, proceed without repeating the same playbook gate unless evidence or scope changes.
 
-Use `VIBE OFF` to suspend checks/work, `VIBE ON` to verify freshness and resume, `VIBE STATUS` to report freshness/mode/revision/checkpoint, and `UNADOPT` only for confirmed removal.
+- Proceed without asking for ordinary, reversible steps needed to finish the task (reading, scoped edits, local tests/builds/prefilters, `.vibe/` updates, and remediation within the 2-cycle cap). Reserve `PLAYBOOK BOUNDARY` for destructive, irreversible, credential, direct-conflict, or post-cap actions.
 ## Non-Negotiables
 
 - **Evidence:** Never claim tests pass, endpoints exist, or changes are safe without the exact command run or file/symbol inspected. Otherwise write `UNVERIFIED`.

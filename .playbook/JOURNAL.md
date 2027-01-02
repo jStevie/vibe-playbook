@@ -47,4 +47,5 @@
 - Clarified in `prompts/gauntlet.prompt.md` that `STATE_BYPASS` from `review-state` `put`/`get` is expected for `FULL` and `PROMOTE` runs (reuse cache is `FAST_TRACK`-only).
 - Added the recommended efficiency batch: `reasoning_tier:` frontmatter on agents, journal timestamps, manifest `## Gotchas`, `Accepted`-only ADRs, slice-size cap, 2-strike retry breaker, prompt-only infra-vs-code rule, `PARTIAL:` overflow note, fresh-context reset, `STATUS:` exit lines, and `scripts/verify-all.{sh,ps1}`.
 - Finished remaining Change items: on-demand `RECONCILE:` in `recover.prompt.md`, 15-line verdict block (`RISK_SCOPE:`, `NEXT_ACTION:`) aligned across prompts/helpers/tests, `FAST_TRACK` `PLAN:` skip for `< 15`-line single-file edits, and lightweight secret checks before `push`/`promote`.
+- Added explicit autonomous-execution rule for ordinary reversible task steps so autopilot stops over-triggering `PLAYBOOK BOUNDARY`; changed denied-push fallback to open a PR directly and pause only if the PR fails.
 - Hardened gauntlet state for task/branch/cycle/HEAD/dependency/environment invalidation and added shell-free, allowlisted, path-contained POSIX/PowerShell prefilters.

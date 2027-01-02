@@ -27,11 +27,9 @@ Never push this workflow directly to `dev` or `main`. In team mode, integrate sh
 
 If pushing the configured persistent branch is denied by permissions or branch protection (`vibe` in solo mode, `vibe-<workstream>` in team mode):
 
-1. Preserve the local commit/worktree. Force-push, protection bypass, or destructive retry requires a `PLAYBOOK BOUNDARY` with exact branch/SHA, impact, alternatives, and scoped approval.
-2. Detect an authorized fork or writable remote. With explicit human confirmation, push there and open a PR into the same protected base branch (`vibe` or the configured workstream branch); report PR URL, base, head, commit SHA, and verification status. For team release handoff, use `TEAM INTEGRATE` to target shared `vibe` rather than treating the workstream branch as the release source.
-3. If no writable path exists, ask the human to choose: fork + PR, fork + issue marked **informal contribution**, `git format-patch`/patch export, maintainer-ready summary, or stop without publishing.
-4. Require scoped confirmation before creating a fork, publishing repository content, opening a PR/issue, or attaching sensitive/private files; after approval, do not repeat the same gate.
-5. If no option is accepted, report `CONTRIBUTION UNAVAILABLE`, cite the exact permission/error output and manual next steps, and keep all local work intact.
+1. Preserve the local commit/worktree. Never force-push or bypass protection without a `PLAYBOOK BOUNDARY` and exact scoped approval.
+2. **Fall back directly to a PR** without asking first: push to an authorized fork or writable remote/PR branch and open a PR into the same protected base branch (`vibe` or the configured workstream branch). Report PR URL, base, head, commit SHA, and verification status. For team release handoff, use `TEAM INTEGRATE` to target shared `vibe`.
+3. Only if opening that PR fails (e.g., no writable remote, fork denied, or API/permission error), terminate pending instruction: report `CONTRIBUTION UNAVAILABLE`, cite the exact error, keep all local work intact, and offer next options (fork + issue marked **informal contribution**, `git format-patch`/patch export, maintainer summary, or stop).
 
 A fork + issue is review material, not a pull request.
 
