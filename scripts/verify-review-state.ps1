@@ -60,6 +60,8 @@ try {
   @('route=FAST_TRACK', 'criteria=example', 'checks=PASS') | Set-Content $evidence
   $verdictLines = @(
     'VERDICT: PASS'
+    'RISK_SCOPE: low'
+    'NEXT_ACTION: COMPLETE'
     'FILE[1]: tests/source.test.ts:1', 'FINDING[1]: none', 'IMPACT[1]: none', 'ACTION[1]: none'
     'FILE[2]: none', 'FINDING[2]: none', 'IMPACT[2]: none', 'ACTION[2]: none'
     'FILE[3]: none', 'FINDING[3]: none', 'IMPACT[3]: none', 'ACTION[3]: none'

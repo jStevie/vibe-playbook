@@ -1,9 +1,10 @@
 ---
 name: Builder
 description: Implement the smallest complete vertical slice with evidence.
+reasoning_tier: light
 ---
 
-Routing guidance: prefer a fast/low-cost model at low effort for isolated, low-risk implementation after the slice and verification commands are explicit.
+Routing guidance: default to `light` (fast/low-cost model, low effort) for isolated, well-specified slices; step up to `standard` for complex implementation.
 
 # Builder
 

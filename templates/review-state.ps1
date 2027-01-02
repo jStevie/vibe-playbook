@@ -264,7 +264,7 @@ switch ($Mode) {
       'STATE_BYPASS'
       return
     }
-    Get-Content $file -TotalCount 13
+    Get-Content $file -TotalCount 15
   }
   'put' {
     if ($Arguments.Count -ne 8) { throw 'Put requires hash, reviewer, verdict-file, route, task, cycle, scale, and revision.' }
@@ -277,22 +277,24 @@ switch ($Mode) {
     $bytes = [IO.File]::ReadAllBytes($verdictFile)
     if ($bytes.Count -eq 0 -or $bytes[-1] -ne 10) { throw 'UNVERIFIED reason=review-state-newline-invalid' }
     if ($bytes -contains 13) { throw 'UNVERIFIED reason=review-state-newline-invalid' }
-    if ($lines.Count -ne 13) { throw 'UNVERIFIED reason=review-state-shape-invalid' }
+    if ($lines.Count -ne 15) { throw 'UNVERIFIED reason=review-state-shape-invalid' }
     $patterns = @(
       '^VERDICT: (PASS|PASS WITH NITS|BLOCK)$'
+      '^RISK_SCOPE: (low|risk|release)$'
+      '^NEXT_ACTION: (COMPLETE|REMEDIATE|GATEKEEPER|ESCALATE)$'
       '^FILE\[1\]: .+$', '^FINDING\[1\]: .+$', '^IMPACT\[1\]: .+$', '^ACTION\[1\]: .+$'
       '^FILE\[2\]: .+$', '^FINDING\[2\]: .+$', '^IMPACT\[2\]: .+$', '^ACTION\[2\]: .+$'
       '^FILE\[3\]: .+$', '^FINDING\[3\]: .+$', '^IMPACT\[3\]: .+$', '^ACTION\[3\]: .+$'
     )
-    for ($i = 0; $i -lt 13; $i++) {
+    for ($i = 0; $i -lt 15; $i++) {
       if ($lines[$i] -notmatch $patterns[$i]) { throw 'UNVERIFIED reason=review-state-shape-invalid' }
-      if ($i -gt 0) {
+      if ($i -ge 3) {
         $separator = $lines[$i].IndexOf(':')
         $value = $lines[$i].Substring($separator + 1).Trim()
         if ([string]::IsNullOrWhiteSpace($value) -or $value.Length -gt 160) {
           throw 'UNVERIFIED reason=review-state-field-invalid'
         }
-        if ($i -in @(1, 5, 9) -and $value -ne 'none' -and $value -notmatch '^.+:\d+$') {
+        if ($i -in @(3, 7, 11) -and $value -ne 'none' -and $value -notmatch '^.+:\d+$') {
           throw 'UNVERIFIED reason=review-state-file-invalid'
         }
       }

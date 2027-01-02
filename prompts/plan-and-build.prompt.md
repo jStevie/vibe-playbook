@@ -7,9 +7,9 @@ Choose one mode from the invocation.
 
 ## PLAN
 
-Do not edit or generate production code. Return:
+Do not edit or generate production code. (Eligible `< 15`-line single-file `FAST_TRACK` doc/CSS/test/typo fixes may skip `PLAN:` and go straight to prefilter + checkpoint.) Read only `Accepted` entries in `.vibe/DECISIONS.md` and mark replaced decisions `Superseded`. Return:
 
-1. Objective and smallest vertical slice.
+1. Objective and smallest vertical slice. Keep each slice to ~5–8 modified files or ~400 changed lines; if larger, split into numbered sequential slices before invoking `BUILD:`.
 2. Files/symbols expected to change; no placeholders without a reason.
 3. Risk route: `FAST_TRACK` only for classifier-approved copy/docs, CSS-only presentation, or tests; otherwise `FULL`, including refactors, auth/security, persistence/schema/API, cross-cutting dependencies, shared contracts, and every non-release slice. Promotions use `PROMOTE`, never `FULL`.
 4. Data/schema and public-contract changes.
@@ -31,9 +31,13 @@ For significant UX/visual redesign, include design references/captures and reque
 - Preserve `.env.example`, fail-loud env validation, pins, and backward-compatible migrations.
 - Run targeted verification, then report command, exit status, and relevant output.
 - Run configured lint, typecheck, and unit tests through `scripts/heavy-run.sh --prefilter` on POSIX or `scripts/heavy-run.cmd --prefilter` on Windows before any reviewer subagent. Missing configuration/wrappers are repaired first; actual failures return to Builder.
+- Never alter application code for transient infra/environment failures (timeout, port collision, missing daemon); mark the check `UNVERIFIED` and report it separately from code regressions.
+- **2-strike retry breaker:** if the exact same command, test, or edit fails twice with the same error signature, stop retrying, mark the hypothesis `UNVERIFIED`, and pivot or escalate to `DEBUG:` / human review.
+- **Context overflow guard:** if context nears capacity or output truncates mid-edit, stop editing, leave a `PARTIAL:` note in `.vibe/CHECKPOINTS.md`, and hand off to `RECOVER:` in a fresh session.
 - Mark any unrun or unsupported result `UNVERIFIED`.
 - When this command completes the action, close its ledger entry at the final content commit before committing the closure update. If GAUNTLET is the remaining phase, leave it active for GAUNTLET to close.
 - Hand results to `FAST_TRACK`, `FULL`, or `PROMOTE` gauntlet routing.
+- End with one exit status line: `STATUS: SLICE_COMPLETE | BLOCKED_HUMAN_APPROVAL | INTERRUPTED_EXTERNAL`.
 
 ## SPIKE
 

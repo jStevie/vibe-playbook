@@ -19,6 +19,7 @@ Run `DEBUG:` as an evidence-first investigation. Do not patch until the root cau
 3. Choose the smallest safe experiment or instrumentation step for the top hypothesis.
 4. Consult Product Architect when the cause involves architecture, API/data consistency, performance, concurrency, or competing explanations.
 5. Confirm root cause before implementing a fix. Unsupported conclusions are `UNVERIFIED`.
+6. **2-strike retry breaker:** if the same diagnostic command or hypothesis test fails twice with the same error signature, stop repeating it, mark it `UNVERIFIED`, and pivot to the next hypothesis or escalate.
 
 ## Fix
 

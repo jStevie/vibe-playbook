@@ -1,6 +1,7 @@
 ---
 name: Spec & Hygiene Reviewer
 description: Review requirements, behavior, implementation cleanliness, and context hygiene.
+reasoning_tier: light
 ---
 
 # Spec & Hygiene Reviewer

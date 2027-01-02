@@ -340,7 +340,7 @@ case "$mode" in
       echo "STATE_BYPASS"
       exit 0
     }
-    sed -n '1,13p' "$file"
+    sed -n '1,15p' "$file"
     ;;
   put)
     [ "$#" -eq 9 ] || usage
@@ -358,7 +358,7 @@ case "$mode" in
     valid_token "$reviewer" || usage
     [ -f "$verdict_file" ] || usage
     lines=$(wc -l < "$verdict_file" | tr -d ' ')
-    [ "$lines" -eq 13 ] || {
+    [ "$lines" -eq 15 ] || {
       echo "UNVERIFIED reason=review-state-shape-invalid" >&2
       exit 2
     }
@@ -368,26 +368,28 @@ case "$mode" in
     fi
     awk '
       NR==1 && $0 !~ /^VERDICT: (PASS|PASS WITH NITS|BLOCK)$/ { exit 1 }
-      NR==2 && $0 !~ /^FILE\[1\]: / { exit 1 }
-      NR==3 && $0 !~ /^FINDING\[1\]: / { exit 1 }
-      NR==4 && $0 !~ /^IMPACT\[1\]: / { exit 1 }
-      NR==5 && $0 !~ /^ACTION\[1\]: / { exit 1 }
-      NR==6 && $0 !~ /^FILE\[2\]: / { exit 1 }
-      NR==7 && $0 !~ /^FINDING\[2\]: / { exit 1 }
-      NR==8 && $0 !~ /^IMPACT\[2\]: / { exit 1 }
-      NR==9 && $0 !~ /^ACTION\[2\]: / { exit 1 }
-      NR==10 && $0 !~ /^FILE\[3\]: / { exit 1 }
-      NR==11 && $0 !~ /^FINDING\[3\]: / { exit 1 }
-      NR==12 && $0 !~ /^IMPACT\[3\]: / { exit 1 }
-      NR==13 && $0 !~ /^ACTION\[3\]: / { exit 1 }
-      NR>=2 {
+      NR==2 && $0 !~ /^RISK_SCOPE: (low|risk|release)$/ { exit 1 }
+      NR==3 && $0 !~ /^NEXT_ACTION: (COMPLETE|REMEDIATE|GATEKEEPER|ESCALATE)$/ { exit 1 }
+      NR==4 && $0 !~ /^FILE\[1\]: / { exit 1 }
+      NR==5 && $0 !~ /^FINDING\[1\]: / { exit 1 }
+      NR==6 && $0 !~ /^IMPACT\[1\]: / { exit 1 }
+      NR==7 && $0 !~ /^ACTION\[1\]: / { exit 1 }
+      NR==8 && $0 !~ /^FILE\[2\]: / { exit 1 }
+      NR==9 && $0 !~ /^FINDING\[2\]: / { exit 1 }
+      NR==10 && $0 !~ /^IMPACT\[2\]: / { exit 1 }
+      NR==11 && $0 !~ /^ACTION\[2\]: / { exit 1 }
+      NR==12 && $0 !~ /^FILE\[3\]: / { exit 1 }
+      NR==13 && $0 !~ /^FINDING\[3\]: / { exit 1 }
+      NR==14 && $0 !~ /^IMPACT\[3\]: / { exit 1 }
+      NR==15 && $0 !~ /^ACTION\[3\]: / { exit 1 }
+      NR>=4 {
         value=$0
         sub(/^[A-Z]+\[[123]\]: /, "", value)
         gsub(/^[[:space:]]+|[[:space:]]+$/, "", value)
         if (length(value) == 0 || length(value) > 160) exit 1
-        if ((NR == 2 || NR == 6 || NR == 10) && value != "none" && value !~ /^.+:[0-9]+$/) exit 1
+        if ((NR == 4 || NR == 8 || NR == 12) && value != "none" && value !~ /^.+:[0-9]+$/) exit 1
       }
-      END { if (NR != 13) exit 1 }
+      END { if (NR != 15) exit 1 }
     ' "$verdict_file" || {
       echo "UNVERIFIED reason=review-state-shape-invalid" >&2
       exit 2
